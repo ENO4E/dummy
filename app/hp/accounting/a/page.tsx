@@ -1,9 +1,7 @@
 import Link from "next/link";
 import styles from "./hp.module.css";
-import { news, services, stats, strengths } from "../_shared/data";
+import { news, services, strengths } from "../_shared/data";
 import Illust from "../../_shared/Illust";
-import Reveal from "../../_shared/Reveal";
-import CountUp from "../../_shared/CountUp";
 
 export default function HpTop() {
   return (
@@ -29,46 +27,20 @@ export default function HpTop() {
               </Link>
             </div>
           </div>
-          <div className={styles.heroArt}>
-            <span className={styles.blob} aria-hidden="true" />
-            <span className={styles.blob2} aria-hidden="true" />
-            <Illust src="accounting/consult" alt="税理士と経営者が打ち合わせをしている様子" className={styles.heroIllust} />
-            <span className={`${styles.chip} ${styles.chip1}`} aria-hidden="true">✓ 決算・申告</span>
-            <span className={`${styles.chip} ${styles.chip2}`} aria-hidden="true">✓ 月次の相談</span>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.stats}>
-        <div className={`${styles.inner} ${styles.statsGrid}`}>
-          {stats.map((st, i) => (
-            <Reveal key={st.label} variant="up" delay={i * 120}>
-              <div className={styles.stat}>
-                <p className={styles.statValue}>
-                  <CountUp to={st.value} />
-                  <small>{st.unit}</small>
-                </p>
-                <p className={styles.statLabel}>{st.label}</p>
-              </div>
-            </Reveal>
-          ))}
+          <Illust src="accounting/consult" alt="税理士と経営者が打ち合わせをしている様子" className={styles.heroIllust} />
         </div>
       </section>
 
       <section className={styles.section}>
         <div className={styles.inner}>
-          <Reveal variant="left">
-            <h2 className={styles.h2}>サービス</h2>
-          </Reveal>
+          <h2 className={styles.h2}>サービス</h2>
           <div className={styles.grid3}>
             {services.map((s, i) => (
-              <Reveal key={s.title} variant="up" delay={(i % 3) * 120} className={styles.cell}>
-                <div className={`${styles.card} ${styles.lift}`}>
-                  <span className={styles.cardIcon} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.summary}</p>
-                </div>
-              </Reveal>
+              <div key={s.title} className={styles.card}>
+                <span className={styles.cardIcon} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{s.title}</h3>
+                <p>{s.summary}</p>
+              </div>
             ))}
           </div>
           <p className={styles.more}>
@@ -79,18 +51,14 @@ export default function HpTop() {
 
       <section className={`${styles.section} ${styles.sectionAlt}`}>
         <div className={styles.inner}>
-          <Reveal variant="left">
-            <h2 className={styles.h2}>選ばれる理由</h2>
-          </Reveal>
+          <h2 className={styles.h2}>選ばれる理由</h2>
           <div className={styles.grid3}>
             {strengths.map((s, i) => (
-              <Reveal key={s.title} variant="zoom" delay={i * 180}>
-                <div className={`${styles.strength} ${styles.lift}`}>
-                  <span className={styles.num}>0{i + 1}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </div>
-              </Reveal>
+              <div key={s.title} className={styles.strength}>
+                <span className={styles.num}>0{i + 1}</span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -98,17 +66,13 @@ export default function HpTop() {
 
       <section className={styles.section}>
         <div className={styles.inner}>
-          <Reveal variant="left">
-            <h2 className={styles.h2}>お知らせ</h2>
-          </Reveal>
+          <h2 className={styles.h2}>お知らせ</h2>
           <ul className={styles.news}>
-            {news.map((n, i) => (
-              <li key={n.title}>
-                <Reveal variant="fade" delay={i * 100} className={styles.newsRow}>
-                  <time>{n.date}</time>
-                  <span className={styles.tag}>{n.label}</span>
-                  <span>{n.title}</span>
-                </Reveal>
+            {news.map((n) => (
+              <li key={n.title} className={styles.newsRow}>
+                <time>{n.date}</time>
+                <span className={styles.tag}>{n.label}</span>
+                <span>{n.title}</span>
               </li>
             ))}
           </ul>
@@ -116,14 +80,13 @@ export default function HpTop() {
       </section>
 
       <section className={styles.cta}>
-        <span className={styles.ctaBlob} aria-hidden="true" />
-        <Reveal variant="up" className={styles.inner}>
+        <div className={styles.inner}>
           <h2>初回のご相談は無料です</h2>
           <p>顧問契約の切り替えや、設立前のご相談もお気軽にどうぞ。</p>
           <Link href="/hp/accounting/a/contact/" className={styles.btnLight}>
             お問い合わせ
           </Link>
-        </Reveal>
+        </div>
       </section>
     </>
   );

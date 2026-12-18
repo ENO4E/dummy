@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import s from "./hp.module.css";
-import { industries } from "./_shared/catalog";
+import { industries, tiers } from "./_shared/catalog";
 
 export const metadata: Metadata = { title: "ホームページのデモ一覧" };
 
@@ -40,6 +40,18 @@ export default function HpIndex() {
           <p className={s.lead}>業種を選び、デザイン案（A〜E）をクリックしてください。表示される事業者・人物・連絡先はすべて架空です。</p>
         </header>
 
+        <ul className={s.tiers} aria-label="価格帯">
+          {Object.entries(tiers).map(([id, t]) => (
+            <li key={id}>
+              <span className={s.tierId}>{id.toUpperCase()}</span>
+              <strong>{t.name}</strong>
+              <span className={s.tierPrice}>{t.price}</span>
+              <small>{t.note}</small>
+            </li>
+          ))}
+        </ul>
+        <p className={s.tierNote}>※金額は税別の目安です。ページ数・原稿・写真撮影の有無で変わります。</p>
+
         <div className={s.grid}>
           {industries.map((ind, i) => (
             <section key={ind.id} className={s.card} style={{ animationDelay: `${i * 120}ms` }}>
@@ -59,6 +71,10 @@ export default function HpIndex() {
                       <span className={s.dText}>
                         <strong>{d.name}</strong>
                         <small>{d.text}</small>
+                      </span>
+                      <span className={s.price}>
+                        <small>{tiers[d.id].name}</small>
+                        {tiers[d.id].price}
                       </span>
                       <span className={s.go} aria-hidden="true">
                         →

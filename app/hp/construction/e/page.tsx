@@ -1,21 +1,17 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { Bebas_Neue, Noto_Sans_JP, Oswald } from "next/font/google";
 import s from "./e.module.css";
-import DemoBar from "../../_shared/DemoBar";
 import Reveal from "../../_shared/Reveal";
 import CountUp from "../../_shared/CountUp";
 import Illust from "../../_shared/Illust";
-import Cursor from "./Cursor";
 import ScrollShift from "./ScrollShift";
+import Spotlight from "./Spotlight";
+import Shell, { H2 } from "./Shell";
+import { base } from "./nav";
 import { company, flow, news, services, stats, strengths, works } from "../_shared/data";
 
 export const metadata: Metadata = { title: "E案 Night Kinetic | 株式会社テラス建設（デモ）" };
-
-const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-display" });
-const oswald = Oswald({ weight: ["400", "600"], subsets: ["latin"], display: "swap", variable: "--font-sub" });
-const noto = Noto_Sans_JP({ weight: ["400", "700", "900"], subsets: ["latin"], preload: false, display: "swap" });
 
 const lines = ["BUILD", "THE CITY."];
 const row1 = ["BUILD THE CITY", "CONCRETE", "STEEL", "SINCE 1978", "SAFETY FIRST"];
@@ -36,32 +32,21 @@ function JumpText({ text, start }: { text: string; start: number }) {
 
 export default function DesignE() {
   return (
-    <div className={`${s.site} ${noto.className} ${bebas.variable} ${oswald.variable}`}>
-      <DemoBar industry="construction" current="e" />
-      <Cursor className={s.cursor} bigClass={s.cursorBig} />
-
-      <header className={s.header}>
-        <Link href="/hp/construction/e/" className={s.logo}>
-          TERRACE<span>/</span>CONSTRUCTION
-        </Link>
-        <nav className={s.nav}>
-          <a href="#service">SERVICE</a>
-          <a href="#works">WORKS</a>
-          <a href="#flow">FLOW</a>
-          <a href="#news">NEWS</a>
-        </nav>
-        <a href="#contact" className={s.headBtn}>CONTACT</a>
-      </header>
-
+    <Shell current="top" introWord="TERRACE">
       {/* ヒーロー：巨大な英字が一文字ずつ跳ね上がる */}
       <section className={s.hero}>
         <p className={s.heroMeta}>
           <span>EST. {company.founded.replace("年", "")}</span>
           <span>TOKYO / SAMPLE-KU</span>
         </p>
+        <div className={s.heroBeams} aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <span key={i} style={{ "--b": i } as CSSProperties} />
+          ))}
+        </div>
         <h1 className={s.heroTitle}>
           {lines.map((l, i) => (
-            <JumpText key={l} text={l} start={0.2 + i * 0.35} />
+            <JumpText key={l} text={l} start={2.2 + i * 0.35} />
           ))}
         </h1>
         <div className={s.heroFoot}>
@@ -104,12 +89,7 @@ export default function DesignE() {
 
       {/* 事業内容 */}
       <section id="service" className={s.section}>
-        <Reveal variant="zoom">
-          <h2 className={s.h2}>
-            <span className={s.h2En}>SERVICE</span>
-            <span className={s.h2Ja}>事業内容</span>
-          </h2>
-        </Reveal>
+        <H2 en="SERVICE" ja="事業内容" />
         <div className={s.svcList}>
           {services.map((v, i) => (
             <Reveal key={v.no} delay={i * 90} variant="left">
@@ -127,6 +107,12 @@ export default function DesignE() {
             </Reveal>
           ))}
         </div>
+        <p className={s.moreRow}>
+          <Link href={`${base}services/`} className={s.more} data-cursor>
+            <span>VIEW SERVICES</span>
+            <i aria-hidden="true">→</i>
+          </Link>
+        </p>
       </section>
 
       {/* 数字 */}
@@ -145,12 +131,7 @@ export default function DesignE() {
       {/* 施工実績：スクロールで横にずれる重なりカード */}
       <section id="works" className={s.worksSec}>
         <div className={s.section}>
-          <Reveal variant="zoom">
-            <h2 className={s.h2}>
-              <span className={s.h2En}>WORKS</span>
-              <span className={s.h2Ja}>施工実績</span>
-            </h2>
-          </Reveal>
+          <H2 en="WORKS" ja="施工実績" />
         </div>
         <ScrollShift className={s.shift}>
           <div className={s.stack}>
@@ -169,24 +150,25 @@ export default function DesignE() {
             ))}
           </div>
         </ScrollShift>
+        <p className={`${s.moreRow} ${s.section}`}>
+          <Link href={`${base}works/`} className={s.more} data-cursor>
+            <span>ALL WORKS</span>
+            <i aria-hidden="true">→</i>
+          </Link>
+        </p>
       </section>
 
       {/* 強み */}
       <section className={s.section}>
-        <Reveal variant="zoom">
-          <h2 className={s.h2}>
-            <span className={s.h2En}>WHY TERRACE</span>
-            <span className={s.h2Ja}>選ばれる理由</span>
-          </h2>
-        </Reveal>
+        <H2 en="WHY TERRACE" ja="選ばれる理由" />
         <div className={s.strGrid}>
           {strengths.map((v, i) => (
             <Reveal key={v.title} delay={i * 140} variant="up">
-              <div className={s.str} data-cursor>
+              <Spotlight className={s.str}>
                 <span className={s.strNo}>0{i + 1}</span>
                 <h3>{v.title}</h3>
                 <p>{v.text}</p>
-              </div>
+              </Spotlight>
             </Reveal>
           ))}
         </div>
@@ -195,12 +177,7 @@ export default function DesignE() {
       {/* 流れ */}
       <section id="flow" className={s.flowSec}>
         <div className={s.section}>
-          <Reveal variant="zoom">
-            <h2 className={s.h2}>
-              <span className={s.h2En}>FLOW</span>
-              <span className={s.h2Ja}>ご相談から引き渡しまで</span>
-            </h2>
-          </Reveal>
+          <H2 en="FLOW" ja="ご相談から引き渡しまで" />
           <ol className={s.flow}>
             {flow.map((f, i) => (
               <li key={f.step}>
@@ -215,14 +192,18 @@ export default function DesignE() {
         </div>
       </section>
 
+      {/* 採用への導線 */}
+      <section className={s.recruitBand}>
+        <Link href={`${base}recruit/`} className={s.recruitLink} data-cursor>
+          <span className={s.recruitEn}>JOIN OUR TEAM</span>
+          <span className={s.recruitJa}>施工管理・技能職を募集しています</span>
+          <i aria-hidden="true">→</i>
+        </Link>
+      </section>
+
       {/* お知らせ */}
       <section id="news" className={s.section}>
-        <Reveal variant="zoom">
-          <h2 className={s.h2}>
-            <span className={s.h2En}>NEWS</span>
-            <span className={s.h2Ja}>お知らせ</span>
-          </h2>
-        </Reveal>
+        <H2 en="NEWS" ja="お知らせ" />
         <ul className={s.news}>
           {news.map((n, i) => (
             <li key={n.title}>
@@ -236,31 +217,6 @@ export default function DesignE() {
           ))}
         </ul>
       </section>
-
-      {/* 問い合わせ */}
-      <section id="contact" className={s.cta}>
-        <Reveal variant="zoom">
-          <p className={s.ctaBig}>
-            LET&apos;S <span>BUILD.</span>
-          </p>
-          <p className={s.ctaLead}>工事のご相談・お見積りはお電話で。現場の担当者がお答えします。</p>
-          <a href="#contact" className={s.ctaTel} data-cursor>
-            <small>TEL</small>
-            {company.tel}
-          </a>
-          <p className={s.ctaHours}>{company.hours}</p>
-        </Reveal>
-      </section>
-
-      <footer className={s.footer}>
-        <p className={s.footerLogo}>TERRACE CONSTRUCTION</p>
-        <div className={s.footerInfo}>
-          <p>{company.name}</p>
-          <p>{company.address}</p>
-          <p>{company.license}</p>
-        </div>
-        <p className={s.demoNote}>※デモ用の架空の会社です。社名・所在地・電話番号・実績はすべて架空のものです。</p>
-      </footer>
-    </div>
+    </Shell>
   );
 }

@@ -1,46 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Zen_Maru_Gothic } from "next/font/google";
 import s from "./d.module.css";
-import DemoBar from "../_shared/DemoBar";
 import DummyPhoto from "../_shared/DummyPhoto";
 import { flow, jobs, services, station, voices } from "../_shared/data";
+import { Marquee, Wave } from "./parts";
 
 export const metadata: Metadata = { title: "D案 Organic" };
 
-const maru = Zen_Maru_Gothic({ weight: ["500", "700", "900"], subsets: ["latin"], preload: false, display: "swap" });
-
-const words = ["医療的ケア", "リハビリ", "ターミナルケア", "小児訪問看護", "精神科訪問看護", "24時間対応"];
 const svcColors = ["#ffe39a", "#c8ecd5", "#ffd3c8", "#ffd9e0"];
-
-function Wave({ fill, flip = false }: { fill: string; flip?: boolean }) {
-  return (
-    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className={s.wave} style={flip ? { transform: "scaleY(-1)" } : undefined} aria-hidden="true">
-      <path d="M0 40 C 240 90 480 -10 720 40 S 1200 90 1440 40 V80 H0 Z" fill={fill} />
-    </svg>
-  );
-}
 
 export default function DesignD() {
   return (
-    <div className={`${s.site} ${maru.className}`}>
-      <DemoBar current="d" />
-      <header className={s.header}>
-        <Link href="/hp/nursing/d/" className={s.logo}>
-          <span className={s.logoSun} aria-hidden="true" />
-          <span>
-            <small>訪問看護ステーション</small>
-            るみな
-          </span>
-        </Link>
-        <nav className={s.nav}>
-          <a href="#services">できること</a>
-          <a href="#team">スタッフ</a>
-          <a href="#flow">ご利用の流れ</a>
-          <a href="#recruit" className={s.navRecruit}>採用情報</a>
-        </nav>
-      </header>
-
+    <>
       <section className={s.hero}>
         <div className={s.heroText}>
           <p className={s.bubble}>こんにちは、訪問看護です！</p>
@@ -65,13 +36,7 @@ export default function DesignD() {
         </div>
       </section>
 
-      <div className={s.marquee} aria-hidden="true">
-        <div className={s.marqueeTrack}>
-          {[...words, ...words].map((w, i) => (
-            <span key={i}>{w}<i>✿</i></span>
-          ))}
-        </div>
-      </div>
+      <Marquee />
 
       <section id="services" className={s.section}>
         <h2 className={s.h2}><span>おうちでできること</span></h2>
@@ -84,6 +49,7 @@ export default function DesignD() {
             </article>
           ))}
         </div>
+        <p className={s.more}><Link href="/hp/nursing/d/services/" className={s.moreBtn}>できることを、もっとくわしく →</Link></p>
       </section>
 
       <Wave fill="#fff4dc" />
@@ -101,6 +67,7 @@ export default function DesignD() {
             </figure>
           ))}
         </div>
+        <p className={s.more}><Link href="/hp/nursing/d/about/" className={s.moreBtn}>ステーションとなかまを見る →</Link></p>
       </section>
       <Wave fill="#fff4dc" flip />
 
@@ -137,10 +104,6 @@ export default function DesignD() {
         </div>
       </section>
 
-      <footer className={s.footer}>
-        <p><strong>ルミナ訪問看護ステーション</strong></p>
-        <p>{station.address}</p>
-      </footer>
-    </div>
+    </>
   );
 }

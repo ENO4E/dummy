@@ -1,0 +1,55 @@
+import type { CSSProperties } from "react";
+import Link from "next/link";
+import s from "./d.module.css";
+import InView from "./InView";
+
+export const kanji = ["一", "二", "三", "四", "五", "六"];
+
+// 縦書きの見出し。一文字ずつ現れる（delay はミリ秒）
+export function Tate({ text, base = 0, step = 110, className = "" }: { text: string; base?: number; step?: number; className?: string }) {
+  return (
+    <span className={`${s.tate} ${className}`} aria-label={text}>
+      {Array.from(text).map((c, i) => (
+        <span key={i} aria-hidden="true" className={s.ch} style={{ animationDelay: `${base + i * step}ms` } as CSSProperties}>
+          {c}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+export function SecHead({ ja, en }: { ja: string; en: string }) {
+  return (
+    <InView className={s.secHead} onClass={s.on}>
+      <Tate text={ja} />
+      <span className={s.secEn}>{en}</span>
+      <span className={s.secSeal} aria-hidden="true">印</span>
+    </InView>
+  );
+}
+
+// 下層ページの見出し（墨のにじみ＋青海波＋縦書きの題）
+export function PageHero({ title, en, kicker, lead, crumb }: { title: string; en: string; kicker: string; lead: string; crumb: string }) {
+  return (
+    <section className={s.pageHero}>
+      <div className={s.seigaiha} aria-hidden="true" />
+      <div className={`${s.ink} ${s.ink1}`} aria-hidden="true" />
+      <div className={`${s.ink} ${s.ink2}`} aria-hidden="true" />
+      <div className={s.pageHeroInner}>
+        <div>
+          <p className={s.crumb}>
+            <Link href="/hp/accounting/d/">トップ</Link>
+            <span aria-hidden="true">／</span>
+            {crumb}
+          </p>
+          <p className={s.heroKicker}>{kicker}</p>
+          <p className={s.pageEn}>{en}</p>
+          <p className={s.heroLead}>{lead}</p>
+        </div>
+        <h1 className={s.pageTitle}>
+          <Tate text={title} base={200} step={120} />
+        </h1>
+      </div>
+    </section>
+  );
+}

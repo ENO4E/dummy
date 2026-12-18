@@ -33,7 +33,7 @@ export const industries: Industry[] = [
     text: "看護師がご自宅に伺う訪問看護ステーションのサイト。暖色系3案と、若い世代向けのクール系2案。",
     extra: { href: "/hp/nursing/recruit/", label: "採用ページ" },
     designs: [
-      { id: "a", name: "Editorial", text: "暖色系。縦書きの明朝体と余白の雑誌風", color: "#8a6f4e" },
+      { id: "a", name: "Editorial", text: "暖色系。明朝体の落ち着いた定型レイアウト", color: "#8a6f4e" },
       { id: "b", name: "Bento Cool", text: "クール系・若者向け。タイル状のポップなUI", color: "#3b6cff" },
       { id: "c", name: "Cinematic", text: "暖色系。全画面のイラストと夕暮れの色", color: "#5a2a17" },
       { id: "d", name: "Organic", text: "暖色系。やわらかい曲線と丸文字", color: "#e0a400" },
@@ -46,7 +46,7 @@ export const industries: Industry[] = [
     en: "Construction",
     text: "建築・土木・リフォームを手がける建設会社のサイト。全案クール系で、施工実績と現場の力強さを伝える。",
     designs: [
-      { id: "a", name: "Steel Industrial", text: "黒×シアン、斜めストライプと太い文字", color: "#0891b2" },
+      { id: "a", name: "Steel Industrial", text: "黒×シアンの定型的なコーポレートサイト", color: "#0891b2" },
       { id: "b", name: "Architect", text: "白とスレートの細い線、建築事務所風", color: "#475569" },
       { id: "c", name: "Stone & Forest", text: "石と森の青緑、やさしい工務店", color: "#2f7d73" },
       { id: "d", name: "Civil Blue", text: "信頼の青と数字。土木・公共工事向け", color: "#1d4ed8" },
@@ -56,3 +56,12 @@ export const industries: Industry[] = [
 ];
 
 export const industryById = (id: IndustryId) => industries.find((i) => i.id === id)!;
+
+// 価格帯。A〜E の順に安い→高い。各案のクオリティ(動き・ページ数)もこれに合わせてある。金額は税別の目安
+export const tiers = {
+  a: { name: "エコノミー", price: "約15万円〜", note: "テンプレート型・動きなし" },
+  b: { name: "ライト", price: "約25万円〜", note: "1ページ・控えめな動き" },
+  c: { name: "スタンダード", price: "約40万円〜", note: "1ページ・スクロール演出" },
+  d: { name: "ハイ", price: "約60万円〜", note: "リッチな演出＋下層2ページ" },
+  e: { name: "プレミアム", price: "約90万円〜", note: "フル演出＋下層3〜4ページ" },
+} as const;
