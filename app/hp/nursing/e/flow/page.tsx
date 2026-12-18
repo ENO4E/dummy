@@ -28,7 +28,7 @@ export default function DesignEFlow() {
           <article key={f.step} className={u.step}>
             <span className={u.stepBig}>{String(i + 1).padStart(2, "0")}</span>
             <div className={u.stepBody}>
-              <span className={s.mono}>{f.step}</span>
+              <span className={`${s.mono} ${u.lab}`}>{f.step}</span>
               <Reveal variant="left"><h2>{f.title}</h2></Reveal>
               <Reveal variant="up" delay={120}><p>{f.text}</p></Reveal>
               <Reveal variant="up" delay={200}><p className={u.stepNote}>→ {stepNotes[i]}</p></Reveal>
@@ -48,7 +48,7 @@ export default function DesignEFlow() {
             <Reveal key={x.q} variant="up" delay={i * 70}>
               <details className={u.qa}>
                 <summary>
-                  <span className={s.mono}>Q.{String(i + 1).padStart(2, "0")}</span>
+                  <span className={`${s.mono} ${u.lab}`}>Q.{String(i + 1).padStart(2, "0")}</span>
                   <span>{x.q}</span>
                   <i aria-hidden="true" />
                 </summary>
@@ -60,7 +60,7 @@ export default function DesignEFlow() {
       </section>
 
       <section className={u.contact}>
-        <p className={s.mono}>Contact</p>
+        <p className={`${s.mono} ${u.lab}`}>Contact</p>
         <h2 className={u.contactTitle}>
           <span className={s.mask}><Reveal variant="up" className={s.rise}>CALL US</Reveal></span>
         </h2>
@@ -70,7 +70,7 @@ export default function DesignEFlow() {
         </div>
       </section>
 
-      <NextPage href="/hp/nursing/e/services/" en="SERVICES" jp="サービスの詳細へ戻る" />
+      <NextPage href="/hp/nursing/e/news/" en="NEWS" jp="お知らせへ" />
     </>
   );
 }

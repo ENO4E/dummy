@@ -25,7 +25,7 @@ export default function DesignEAbout() {
       <PageHead no="02" en="ABOUT" jp="ステーション案内" lead="ルミナは、サンプル区・デモ市を訪問エリアとする訪問看護ステーションです。小さなチームだからこそ、利用者さん一人ひとりの情報を全員で共有し、24時間の連絡体制を保っています。" />
 
       <section className={u.statement}>
-        <p className={s.mono}>Our statement</p>
+        <p className={`${s.mono} ${u.lab}`}>Our statement</p>
         <h2 className={u.statementText}>
           {statement.map((line, i) => (
             <span key={line} className={s.mask}>
@@ -40,7 +40,7 @@ export default function DesignEAbout() {
           <Reveal variant="up" delay={200}>
             <p className={u.body}>処置の正確さと同じくらい、その人の暮らしのリズムを大切にしています。台所の様子、窓からの景色、ご家族の会話。病院では見えなかったことが、ご自宅では見えてきます。</p>
             <p className={u.body}>主治医・ケアマネジャー・ヘルパーと情報をつなぎ、「家で過ごしたい」という気持ちを、チームで支えます。</p>
-            <p className={u.sign}>管理者・看護師 Dさん<span className={s.mono}>（架空の人物）</span></p>
+            <p className={u.sign}>管理者・看護師 Dさん<span className={`${s.mono} ${u.lab}`}>（架空の人物）</span></p>
           </Reveal>
         </div>
       </section>
@@ -57,7 +57,7 @@ export default function DesignEAbout() {
           {figures.map((f, i) => (
             <Reveal key={f.label} variant="up" delay={i * 100}>
               <div className={u.figure}>
-                <span className={s.mono}>{f.label}</span>
+                <span className={`${s.mono} ${u.lab}`}>{f.label}</span>
                 <b><CountUp to={f.to} duration={1400 + i * 200} /><small>{f.unit}</small></b>
                 <span>{f.text}</span>
               </div>
@@ -85,7 +85,7 @@ export default function DesignEAbout() {
               ["職種", "看護師・理学療法士・作業療法士"],
             ].map(([k, v], i) => (
               <Reveal key={k} variant="up" delay={i * 60}>
-                <div><dt className={s.mono}>{k}</dt><dd>{v}</dd></div>
+                <div><dt className={`${s.mono} ${u.lab}`}>{k}</dt><dd>{v}</dd></div>
               </Reveal>
             ))}
           </dl>
@@ -114,7 +114,7 @@ export default function DesignEAbout() {
             <li key={n.title}>
               <Reveal variant="up" delay={i * 90}>
                 <div className={s.newsRow}>
-                  <time className={s.mono}>{n.date}</time>
+                  <time className={`${s.mono} ${u.lab}`}>{n.date}</time>
                   <span className={s.newsTag}>{n.label}</span>
                   <span>{n.title}</span>
                 </div>

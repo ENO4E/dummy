@@ -7,7 +7,7 @@ import { station } from "../_shared/data";
 
 const maru = Zen_Maru_Gothic({ weight: ["500", "700", "900"], subsets: ["latin"], preload: false, display: "swap" });
 
-// D案（トップ・できること・ステーション案内）に共通のヘッダーとフッター
+// D案（トップ＋下層4ページ：できること・ステーション案内・なかまたち・ご利用の流れ）に共通のヘッダーとフッター
 export default function DesignDLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className={`${s.site} ${maru.className}`}>
@@ -28,7 +28,8 @@ export default function DesignDLayout({ children }: { children: React.ReactNode 
           <Link href="/hp/nursing/d/">トップ</Link>
           <Link href="/hp/nursing/d/services/">できること</Link>
           <Link href="/hp/nursing/d/about/">ステーション案内</Link>
-          <Link href="/hp/nursing/d/#flow">ご利用の流れ</Link>
+          <Link href="/hp/nursing/d/staff/">なかまたち</Link>
+          <Link href="/hp/nursing/d/flow/">ご利用の流れ・Q&amp;A</Link>
           <Link href="/hp/nursing/recruit/">採用情報</Link>
         </nav>
         <p><strong>{station.name}</strong></p>

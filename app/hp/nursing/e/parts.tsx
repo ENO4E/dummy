@@ -65,3 +65,17 @@ export function NextPage({ href, en, jp }: { href: string; en: string; jp: strin
     </Link>
   );
 }
+
+// スクロールに合わせて横へ流れる巨大な白抜き文字。accent の語だけ青で塗る
+export function ScrollWord({ words, accent }: { words: string[]; accent?: string }) {
+  const list = [...words, ...words];
+  return (
+    <div className={s.scrollWord} aria-hidden="true">
+      <span>
+        {list.map((w, i) => (
+          <span key={i}>{w === accent ? <b>{w}</b> : w}{" — "}</span>
+        ))}
+      </span>
+    </div>
+  );
+}

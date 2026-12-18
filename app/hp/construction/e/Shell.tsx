@@ -5,7 +5,9 @@ import s from "./e.module.css";
 import DemoBar from "../../_shared/DemoBar";
 import Reveal from "../../_shared/Reveal";
 import Cursor from "./Cursor";
+import Magnetic from "./Magnetic";
 import Menu from "./Menu";
+import Scramble from "./Scramble";
 import ScrollProgress from "./ScrollProgress";
 import { base, navItems, type NavKey } from "./nav";
 import { company } from "../_shared/data";
@@ -49,7 +51,9 @@ export default function Shell({ current, introWord, children }: { current: NavKe
             </Link>
           ))}
         </nav>
-        <a href="#contact" className={s.headBtn}>CONTACT</a>
+        <Magnetic className={s.mag}>
+          <a href="#contact" className={s.headBtn}>CONTACT</a>
+        </Magnetic>
         <Menu current={current} />
       </header>
 
@@ -61,10 +65,12 @@ export default function Shell({ current, introWord, children }: { current: NavKe
             LET&apos;S <span>BUILD.</span>
           </p>
           <p className={s.ctaLead}>工事のご相談・お見積りはお電話で。現場の担当者がお答えします。</p>
-          <a href={`tel:${company.tel}`} className={s.ctaTel} data-cursor>
-            <small>TEL</small>
-            {company.tel}
-          </a>
+          <Magnetic className={s.mag} strength={0.25}>
+            <a href={`tel:${company.tel}`} className={s.ctaTel} data-cursor>
+              <small>TEL</small>
+              {company.tel}
+            </a>
+          </Magnetic>
           <p className={s.ctaHours}>{company.hours}</p>
         </Reveal>
       </section>
@@ -134,7 +140,7 @@ export function H2({ en, ja }: { en: string; ja: string }) {
   return (
     <Reveal variant="zoom">
       <h2 className={s.h2}>
-        <span className={s.h2En}>{en}</span>
+        <Scramble text={en} className={s.h2En} delay={200} />
         <span className={s.h2Ja}>{ja}</span>
       </h2>
     </Reveal>

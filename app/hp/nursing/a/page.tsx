@@ -1,99 +1,156 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Shippori_Mincho } from "next/font/google";
 import s from "./a.module.css";
-import DemoBar from "../_shared/DemoBar";
 import DummyPhoto from "../_shared/DummyPhoto";
-import { news, services, station } from "../_shared/data";
+import Reveal from "../../_shared/Reveal";
+import { Rule, VerticalTitle, slow } from "./parts";
+import { flow, jobs, services, station, voices } from "../_shared/data";
 
 export const metadata: Metadata = { title: "A案 Editorial" };
 
-const mincho = Shippori_Mincho({ weight: ["500", "700"], subsets: ["latin"], preload: false, display: "swap" });
+const titleLines = ["住み慣れた家で、", "その人らしく。"];
 
-// エコノミー：定型的な1ページ。動きはホバーで色が変わる程度
 export default function DesignA() {
   return (
-    <div className={`${s.site} ${mincho.className}`}>
-      <DemoBar current="a" />
-      <header className={s.header}>
-        <Link href="/hp/nursing/a/" className={s.logo}>
-          ルミナ<small>訪問看護ステーション</small>
-        </Link>
-        <nav className={s.nav}>
-          <a href="#services">サービス</a>
-          <a href="#about">事業所概要</a>
-          <a href="#news">お知らせ</a>
-          <a href="#contact" className={s.navContact}>お問い合わせ</a>
-        </nav>
-      </header>
-
+    <>
       <section className={s.hero}>
-        <div className={s.heroText}>
-          <p className={s.kicker}>Home Nursing Station</p>
-          <h1 className={s.heroTitle}>
-            住み慣れた家で、
-            <br />
-            その人らしく。
-          </h1>
-          <p className={s.heroLead}>
-            ルミナは、看護師とリハビリ職がご自宅に伺う訪問看護ステーションです。医療的ケアから看取りまで、暮らしの場で支えます。
-          </p>
-          <a href="#contact" className={s.btn}>お問い合わせ</a>
+        <VerticalTitle lines={titleLines} />
+        <div className={s.heroArt}>
+          <Reveal variant="clip" delay={200} style={{ transitionDuration: "1.8s" }}>
+            <DummyPhoto label="窓辺で利用者さんと話す看護師" tone="sand" className={s.heroPhoto} />
+          </Reveal>
+          <svg className={s.seal} viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <path id="a-seal" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" />
+            </defs>
+            <text>
+              <textPath href="#a-seal">HOME NURSING STATION · LUMINA · CARE AT HOME ·</textPath>
+            </text>
+            <circle cx="60" cy="60" r="3" />
+          </svg>
         </div>
-        <DummyPhoto label="窓辺で利用者さんと話す看護師" tone="sand" className={s.heroPhoto} />
+        <Reveal variant="fade" delay={900} style={slow} className={s.heroSide}>
+          <p className={s.heroKicker}>Home Nursing Station</p>
+          <p className={s.heroLead}>
+            ルミナは、看護師とリハビリ職がご自宅に伺う
+            <strong>訪問看護ステーション</strong>
+            です。医療的ケアから看取りまで、暮らしの場で支えます。
+          </p>
+          <dl className={s.heroFacts}>
+            <div><dt>対応</dt><dd>24時間 365日</dd></div>
+            <div><dt>職種</dt><dd>看護師・PT・OT</dd></div>
+            <div><dt>地域</dt><dd>{station.area}</dd></div>
+          </dl>
+        </Reveal>
       </section>
 
-      <section id="services" className={s.section}>
-        <h2 className={s.h2}>サービス内容</h2>
-        <ul className={s.cards}>
-          {services.map((v) => (
-            <li key={v.no} className={s.card}>
-              <span className={s.cardNo}>{v.no}</span>
-              <h3>{v.title}</h3>
-              <p>{v.text}</p>
+      <section id="about" className={s.about}>
+        <Rule />
+        <p className={s.num}>01 — About</p>
+        <div className={s.aboutGrid}>
+          <Reveal variant="fade" style={slow}>
+            <h2 className={s.h2}>
+              家には、
+              <br />
+              その人の物語がある。
+            </h2>
+          </Reveal>
+          <Reveal variant="up" delay={300} style={slow}>
+            <p>訪問看護は、看護師などがご自宅に伺い、主治医の指示のもとで看護やリハビリを行うサービスです。医療保険・介護保険のどちらでもご利用いただけます。</p>
+            <p>処置の正確さと同じくらい、その人の暮らしのリズムを大切に。台所の匂いや窓からの景色まで含めて、看護だと考えています。</p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="services" className={s.services}>
+        <Rule />
+        <p className={s.num}>02 — Services</p>
+        <Reveal variant="fade" style={slow}>
+          <h2 className={s.h2}>ご自宅でできること</h2>
+        </Reveal>
+        <Rule dark />
+        <ol className={s.list}>
+          {services.map((v, i) => (
+            <li key={v.no}>
+              <Reveal variant="fade" delay={i * 160} style={slow}>
+                <div className={s.listRow}>
+                  <span className={s.listNo}>{v.no}</span>
+                  <h3>{v.title}</h3>
+                  <p>{v.text}</p>
+                </div>
+              </Reveal>
+              <Rule delay={i * 160 + 200} />
             </li>
           ))}
-        </ul>
+        </ol>
+        <Reveal variant="fade" delay={300} style={slow}>
+          <Link href="/hp/nursing/a/services/" className={s.more}>ひとつずつ、詳しく読む</Link>
+        </Reveal>
       </section>
 
-      <section id="about" className={`${s.section} ${s.alt}`}>
-        <h2 className={s.h2}>事業所概要</h2>
-        <dl className={s.table}>
-          <div><dt>事業所名</dt><dd>{station.name}</dd></div>
-          <div><dt>所在地</dt><dd>{station.address}</dd></div>
-          <div><dt>電話番号</dt><dd>{station.tel}</dd></div>
-          <div><dt>営業時間</dt><dd>{station.hours}</dd></div>
-          <div><dt>訪問エリア</dt><dd>{station.area}</dd></div>
-          <div><dt>職種</dt><dd>看護師・理学療法士・作業療法士</dd></div>
-          <div><dt>採用情報</dt><dd>看護師・理学療法士・作業療法士を募集しています。詳しくはお電話でお問い合わせください。</dd></div>
-        </dl>
+      <section className={s.team}>
+        <Reveal variant="clip" style={{ transitionDuration: "1.6s" }}>
+          <DummyPhoto label="朝のミーティング" tone="mono" className={s.teamPhoto1} />
+        </Reveal>
+        <Reveal variant="fade" delay={400} style={{ transitionDuration: "2s" }}>
+          <figure className={s.quote}>
+            <blockquote>{voices[0].text}</blockquote>
+            <figcaption>— {voices[0].name}（{voices[0].years}）</figcaption>
+          </figure>
+        </Reveal>
+        <Reveal variant="clip" delay={700} style={{ transitionDuration: "1.6s" }} className={s.teamEnd}>
+          <DummyPhoto label="訪問カバンを手にするスタッフ" tone="sand" className={s.teamPhoto2} />
+        </Reveal>
       </section>
 
-      <section id="news" className={s.section}>
-        <h2 className={s.h2}>お知らせ</h2>
-        <ul className={s.news}>
-          {news.map((n) => (
-            <li key={n.title}>
-              <time>{n.date}</time>
-              <span className={s.label}>{n.label}</span>
-              <span>{n.title}</span>
+      <section id="flow" className={s.flow}>
+        <Rule />
+        <p className={s.num}>03 — Flow</p>
+        <Reveal variant="fade" style={slow}>
+          <h2 className={s.h2}>ご利用の流れ</h2>
+        </Reveal>
+        <ol className={s.flowList}>
+          {flow.map((f, i) => (
+            <li key={f.step}>
+              <Reveal variant="up" delay={i * 220} style={slow}>
+                <span>{f.step}</span>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </Reveal>
             </li>
           ))}
-        </ul>
+        </ol>
+        <Reveal variant="fade" delay={300} style={slow}>
+          <Link href="/hp/nursing/a/about/" className={s.more}>ステーションの場所と、私たちのこと</Link>
+        </Reveal>
       </section>
 
-      <section id="contact" className={s.contact}>
-        <h2 className={s.h2}>お問い合わせ</h2>
-        <p>ご利用のご相談は、お電話で承ります。ケアマネジャーの方からのご相談も受け付けています。</p>
-        <p className={s.tel}>TEL {station.tel}</p>
-        <p className={s.small}>{station.hours}</p>
+      <section id="recruit" className={s.recruit}>
+        <div className={s.recruitText}>
+          <p className={s.num}>04 — Recruit</p>
+          <Reveal variant="fade" style={slow}>
+            <h2 className={s.h2}>
+              病院の外にも、
+              <br />
+              看護の仕事がある。
+            </h2>
+          </Reveal>
+          <ul className={s.jobs}>
+            {jobs.map((j) => (
+              <li key={j.role + j.type}>
+                <span>{j.role}（{j.type}）</span>
+                <span>{j.salary}</span>
+              </li>
+            ))}
+          </ul>
+          <p className={s.small}>※ 給与はデモ用の例示です。</p>
+          <Link href="/hp/nursing/recruit/" className={s.btn}>採用情報を見る</Link>
+        </div>
+        <Reveal variant="clip" style={{ transitionDuration: "1.8s" }} className={s.recruitArt}>
+          <DummyPhoto label="同行訪問に向かう二人" tone="peach" className={s.recruitPhoto} />
+        </Reveal>
       </section>
 
-      <footer className={s.footer}>
-        <p className={s.footerLogo}>{station.name}</p>
-        <p>{station.address}　TEL {station.tel}</p>
-        <p className={s.small}>※デモ用の架空の事業所です</p>
-      </footer>
-    </div>
+    </>
   );
 }

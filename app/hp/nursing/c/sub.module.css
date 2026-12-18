@@ -1,0 +1,126 @@
+/* C案 下層ページ（できること・ステーション・ストーリー）。配色は c.module.css の .site を引き継ぐ */
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 120px 24px; }
+.center { text-align: center; }
+.lead { color: #dccdc1; line-height: 2.2; margin: 0 auto; max-width: 46em; }
+@media (max-width: 760px) { .wrap { padding: 88px 20px; } }
+
+/* シーン：大きな写真と文が左右に並ぶ（写真はゆっくり寄る・ホバーで明るくなる） */
+.scene { display: grid; grid-template-columns: 1.15fr 1fr; min-height: 560px; border-top: 1px solid #4a372c; scroll-margin-top: 24px; }
+.sceneRev > :first-child { order: 2; }
+.sceneArt { position: relative; overflow: hidden; min-height: 360px; }
+.scenePhoto { position: absolute !important; inset: 0; border-radius: 0 !important; filter: brightness(0.82) saturate(0.9); transition: filter 1.2s; }
+.scenePhoto img { animation: kenburns 30s ease-in-out infinite alternate; transform-origin: 40% 50%; }
+@keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.16) translate(-2%, -1%); } }
+.scene:hover .scenePhoto { filter: none; }
+.sceneArt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 60%, rgba(31, 21, 17, 0.9)); pointer-events: none; }
+.sceneRev .sceneArt::after { background: linear-gradient(270deg, transparent 60%, rgba(31, 21, 17, 0.9)); }
+.sceneText { padding: 72px 56px; display: flex; flex-direction: column; justify-content: center; }
+.sceneLabel { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; letter-spacing: 0.3em; color: #f2b27c; margin: 0 0 16px; }
+.sceneText h2, .sceneText h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.5; margin: 0 0 18px; font-weight: 800; }
+.sceneText p { color: #dccdc1; line-height: 2.1; margin: 0 0 20px; }
+.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid #4a372c; }
+.items li { padding: 12px 0 12px 22px; border-bottom: 1px solid #4a372c; position: relative; font-size: 0.93rem; transition: padding 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.4s; }
+.items li::before { content: ""; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #ffcf7a; box-shadow: 0 0 8px 2px rgba(255, 190, 100, 0.5); }
+.items li:hover { padding-left: 32px; color: #f2b27c; }
+.caption { font-size: 0.78rem !important; color: var(--sub) !important; margin: 16px 0 0 !important; }
+@media (max-width: 860px) {
+  .scene, .sceneRev { grid-template-columns: 1fr; min-height: 0; }
+  .sceneRev > :first-child { order: 0; }
+  .sceneArt { min-height: 280px; }
+  .sceneArt::after, .sceneRev .sceneArt::after { background: linear-gradient(180deg, transparent 55%, rgba(31, 21, 17, 0.95)); }
+  .sceneText { padding: 40px 20px 64px; }
+}
+
+/* タイムコードの帯（1回の訪問） */
+.codes { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #4a372c; }
+.codes > li { padding: 28px 24px 8px 0; position: relative; }
+.codes > li::before { content: ""; position: absolute; left: 0; top: -4px; width: 7px; height: 7px; border-radius: 50%; background: #f2b27c; box-shadow: 0 0 12px 3px rgba(242, 178, 124, 0.5); animation: glow 2.4s ease-in-out infinite; }
+.codes > li:nth-child(2)::before { animation-delay: 0.6s; }
+.codes > li:nth-child(3)::before { animation-delay: 1.2s; }
+.codes > li:nth-child(4)::before { animation-delay: 1.8s; }
+@keyframes glow { 50% { opacity: 0.3; transform: scale(0.6); } }
+.codes time { font-family: ui-monospace, Menlo, monospace; color: #f2b27c; font-size: 1.4rem; letter-spacing: 0.06em; }
+.codes h3 { margin: 10px 0 8px; font-size: 1.1rem; }
+.codes p { margin: 0; color: var(--sub); line-height: 1.8; font-size: 0.9rem; }
+@media (max-width: 860px) { .codes { grid-template-columns: 1fr 1fr; row-gap: 24px; } }
+@media (max-width: 480px) { .codes { grid-template-columns: 1fr; } }
+
+/* 明るいセクション（保険・概要） */
+.light { background: #f4f1ec; color: #2e1f18; }
+.light .lead { color: #6e5d52; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #ddd6cb; border: 1px solid #ddd6cb; margin-top: 24px; }
+.compare > * { display: flex; background: #f4f1ec; }
+.compare > * > * { flex: 1; }
+.compareCol { padding: 40px 32px; transition: background 0.6s; }
+.compareCol:hover { background: #fbf3e8; }
+.compareCol h3 { margin: 0 0 20px; font-size: 1.3rem; }
+.dl { margin: 0; }
+.dl > div { display: grid; grid-template-columns: 6em 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid #ddd6cb; font-size: 0.93rem; line-height: 1.8; }
+.dl dt { color: #b4693a; font-family: ui-monospace, Menlo, monospace; font-size: 0.82rem; letter-spacing: 0.1em; padding-top: 2px; }
+.dl dd { margin: 0; }
+.note { font-size: 0.8rem; color: #8a786b; margin: 20px 0 0; }
+@media (max-width: 760px) { .compare { grid-template-columns: 1fr; } .compareCol { padding: 32px 20px; } .dl > div { grid-template-columns: 5em 1fr; gap: 10px; } }
+
+/* 数字（あかり色で数え上がる） */
+.stats { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-left: 1px solid #4a372c; }
+.stats > li { border-right: 1px solid #4a372c; padding: 8px 24px; }
+.stats b { display: block; font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.1; color: #fff; text-shadow: 0 0 24px rgba(242, 178, 124, 0.45); }
+.stats b small { font-size: 0.4em; margin-left: 4px; color: #f2b27c; }
+.stats span { display: block; margin-top: 8px; color: var(--sub); font-size: 0.88rem; }
+@media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; row-gap: 28px; } }
+
+/* 地図（夜の街の線画。対応ブラウザでは道順の光がスクロールで伸びる） */
+.access { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; margin-top: 24px; }
+.map { width: 100%; height: auto; display: block; background: #2a1d17; border: 1px solid #4a372c; }
+.mapRoad { stroke: #3f2e25; stroke-width: 10; fill: none; }
+.mapRiver { stroke: #24343b; stroke-width: 18; fill: none; stroke-linecap: round; }
+.mapWin { fill: #ffcf7a; animation: flicker 3.5s ease-in-out infinite; }
+.mapWin:nth-of-type(2n) { animation-duration: 4.6s; animation-delay: 1s; }
+.mapWin:nth-of-type(3n) { animation-duration: 2.8s; animation-delay: 0.5s; }
+@keyframes flicker { 0%, 100% { opacity: 0.9; } 30% { opacity: 0.35; } 60% { opacity: 1; } 75% { opacity: 0.2; } }
+.mapRoute { stroke: #f2b27c; stroke-width: 2.5; fill: none; stroke-dasharray: 6 6; filter: drop-shadow(0 0 4px rgba(242, 178, 124, 0.8)); }
+@supports (animation-timeline: view()) {
+  .mapRoute { stroke-dasharray: 520; stroke-dashoffset: 520; animation: draw linear both; animation-timeline: view(); animation-range: entry 10% cover 50%; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+}
+.mapStation { fill: #f4f1ec; }
+.mapLabel { font-size: 13px; fill: #f4f1ec; letter-spacing: 0.12em; }
+.mapLabelDark { font-size: 12px; fill: #1f1511; letter-spacing: 0.1em; }
+.mapPin { fill: #f2b27c; }
+.mapPulse { fill: none; stroke: #f2b27c; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: pulse 3s ease-out infinite; }
+@keyframes pulse { from { transform: scale(0.6); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+.darkDl > div { border-bottom-color: #4a372c; }
+.darkDl dt { color: #f2b27c; }
+.darkDl dd { color: #dccdc1; }
+@media (max-width: 860px) { .access { grid-template-columns: 1fr; gap: 32px; } }
+
+/* お知らせ */
+.news { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid #4a372c; }
+.news > li { border-bottom: 1px solid #4a372c; }
+.newsRow { display: grid; grid-template-columns: 120px 110px 1fr; gap: 16px; padding: 22px 8px; align-items: baseline; position: relative; transition: padding 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.6s; }
+.newsRow:hover { padding-left: 20px; background: linear-gradient(90deg, rgba(242, 178, 124, 0.12), transparent 70%); }
+.newsRow time { font-family: ui-monospace, Menlo, monospace; color: #f2b27c; font-size: 0.85rem; }
+.newsLabel { font-size: 0.75rem; border: 1px solid #6b5243; padding: 2px 10px; border-radius: 999px; justify-self: start; color: #dccdc1; }
+@media (max-width: 760px) { .newsRow { grid-template-columns: auto 1fr; } .newsRow > :last-child { grid-column: 1 / -1; } }
+
+/* スタッフの声（縦長のポートレートが並ぶ） */
+.cast { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+.castCard { margin: 0; }
+.castArt { position: relative; overflow: hidden; }
+.castPhoto { height: 420px; border-radius: 4px !important; filter: grayscale(0.6) brightness(0.85); transition: filter 1s; }
+.castPhoto img { transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.castCard:hover .castPhoto { filter: none; }
+.castCard:hover .castPhoto img { transform: scale(1.06); }
+.castQuote { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 24px 24px; margin: 0; background: linear-gradient(180deg, transparent, rgba(31, 21, 17, 0.92)); line-height: 1.9; font-weight: 700; transform: translateY(30%); opacity: 0; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.8s; }
+.castCard:hover .castQuote { transform: none; opacity: 1; }
+.castCard figcaption { padding-top: 16px; display: grid; gap: 4px; }
+.castCard figcaption small { font-family: ui-monospace, Menlo, monospace; color: #f2b27c; font-size: 0.78rem; }
+.castText { color: var(--sub); font-size: 0.88rem; line-height: 1.8; margin: 6px 0 0; }
+@media (hover: none), (max-width: 860px) { .castQuote { display: none; } }
+@media (max-width: 860px) { .cast { grid-template-columns: 1fr; } .castPhoto { height: 300px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scenePhoto img, .codes > li::before, .mapWin, .mapPulse, .mapRoute { animation: none; }
+  .mapRoute { stroke-dashoffset: 0; }
+}

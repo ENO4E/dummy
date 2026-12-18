@@ -7,6 +7,8 @@ import CountUp from "../../_shared/CountUp";
 import Illust from "../../_shared/Illust";
 import ScrollShift from "./ScrollShift";
 import Spotlight from "./Spotlight";
+import Magnetic from "./Magnetic";
+import Scramble from "./Scramble";
 import Shell, { H2 } from "./Shell";
 import { base } from "./nav";
 import { company, flow, news, services, stats, strengths, works } from "../_shared/data";
@@ -36,13 +38,14 @@ export default function DesignE() {
       {/* ヒーロー：巨大な英字が一文字ずつ跳ね上がる */}
       <section className={s.hero}>
         <p className={s.heroMeta}>
-          <span>EST. {company.founded.replace("年", "")}</span>
-          <span>TOKYO / SAMPLE-KU</span>
+          <Scramble text={`EST. ${company.founded.replace("年", "")}`} delay={2300} />
+          <Scramble text="TOKYO / SAMPLE-KU" delay={2450} />
         </p>
         <div className={s.heroBeams} aria-hidden="true">
           {[0, 1, 2, 3, 4].map((i) => (
             <span key={i} style={{ "--b": i } as CSSProperties} />
           ))}
+          <i className={s.heroFloor} />
         </div>
         <h1 className={s.heroTitle}>
           {lines.map((l, i) => (
@@ -108,10 +111,12 @@ export default function DesignE() {
           ))}
         </div>
         <p className={s.moreRow}>
-          <Link href={`${base}services/`} className={s.more} data-cursor>
-            <span>VIEW SERVICES</span>
-            <i aria-hidden="true">→</i>
-          </Link>
+          <Magnetic className={s.mag}>
+            <Link href={`${base}services/`} className={s.more} data-cursor>
+              <span>VIEW SERVICES</span>
+              <i aria-hidden="true">→</i>
+            </Link>
+          </Magnetic>
         </p>
       </section>
 
@@ -151,10 +156,12 @@ export default function DesignE() {
           </div>
         </ScrollShift>
         <p className={`${s.moreRow} ${s.section}`}>
-          <Link href={`${base}works/`} className={s.more} data-cursor>
-            <span>ALL WORKS</span>
-            <i aria-hidden="true">→</i>
-          </Link>
+          <Magnetic className={s.mag}>
+            <Link href={`${base}works/`} className={s.more} data-cursor>
+              <span>ALL WORKS</span>
+              <i aria-hidden="true">→</i>
+            </Link>
+          </Magnetic>
         </p>
       </section>
 
@@ -190,6 +197,15 @@ export default function DesignE() {
             ))}
           </ol>
         </div>
+      </section>
+
+      {/* 技術・DX への導線 */}
+      <section className={s.recruitBand}>
+        <Link href={`${base}technology/`} className={`${s.recruitLink} ${s.techBand}`} data-cursor>
+          <span className={s.recruitEn}>DIGITAL SITE</span>
+          <span className={s.recruitJa}>ICT建機・ドローン・BIM。現場を変える技術</span>
+          <i aria-hidden="true">→</i>
+        </Link>
       </section>
 
       {/* 採用への導線 */}

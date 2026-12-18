@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
-import { M_PLUS_Rounded_1c, Zen_Maru_Gothic } from "next/font/google";
+import Link from "next/link";
 import s from "./c.module.css";
-import DemoBar from "../../_shared/DemoBar";
+import Shell, { Hill, Leaves, base } from "./Shell";
 import Reveal from "../../_shared/Reveal";
 import CountUp from "../../_shared/CountUp";
 import Illust from "../../_shared/Illust";
 import { company, flow, news, services, stats, strengths, works } from "../_shared/data";
 
 export const metadata: Metadata = { title: "C案 Stone & Forest | 株式会社テラス建設（デモ）" };
-
-const rounded = M_PLUS_Rounded_1c({ weight: ["400", "500", "700", "800"], subsets: ["latin"], preload: false, display: "swap", variable: "--font-rounded" });
-const maru = Zen_Maru_Gothic({ weight: ["400", "500", "700"], subsets: ["latin"], preload: false, display: "swap" });
 
 // 家づくり・リフォームを先に見せる並び
 const svcOrder = ["03", "04", "01", "02"];
@@ -20,63 +16,14 @@ const svcLabel: Record<string, string> = { "03": "家づくり", "04": "住ま�
 const svcColor = ["#e3ecea", "#e5e9ec", "#dde8ee", "#e8eef0"];
 const homeWorks = [...works].sort((a, b) => Number(["住宅", "リフォーム"].includes(b.cat)) - Number(["住宅", "リフォーム"].includes(a.cat)));
 
-const leaves = [
-  { left: "6%", dur: "13s", delay: "0s", size: 26, color: "#2f7d73" },
-  { left: "22%", dur: "17s", delay: "-6s", size: 20, color: "#5aa69b" },
-  { left: "41%", dur: "15s", delay: "-2s", size: 30, color: "#1f5f5b" },
-  { left: "58%", dur: "19s", delay: "-11s", size: 22, color: "#2f7d73" },
-  { left: "74%", dur: "14s", delay: "-4s", size: 28, color: "#7fb8c4" },
-  { left: "90%", dur: "18s", delay: "-9s", size: 20, color: "#5aa69b" },
-];
-
-function Leaf({ color }: { color: string }) {
-  return (
-    <svg viewBox="0 0 40 40" aria-hidden="true">
-      <path d="M20 2 C 34 10 36 26 20 38 C 4 26 6 10 20 2 Z" fill={color} />
-      <path d="M20 6 V36 M20 16 L28 11 M20 23 L12 17 M20 29 L27 24" stroke="rgba(255,255,255,0.55)" strokeWidth="1.4" fill="none" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function Hill({ fill, top = false }: { fill: string; top?: boolean }) {
-  return (
-    <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className={s.hill} style={top ? { transform: "scaleY(-1)" } : undefined} aria-hidden="true">
-      <path d="M0 60 C 200 10 380 10 560 50 S 900 100 1100 40 S 1340 20 1440 50 V90 H0 Z" fill={fill} />
-    </svg>
-  );
-}
-
 export default function ConstructionC() {
   return (
-    <div className={`${s.site} ${rounded.variable} ${maru.className}`}>
-      <DemoBar industry="construction" current="c" />
-
-      <header className={s.header}>
-        <a href="#top" className={s.logo}>
-          <span className={s.logoHouse} aria-hidden="true">
-            <svg viewBox="0 0 40 40"><path d="M4 20 L20 6 L36 20 V36 H4 Z" /><path d="M16 36 V26 H24 V36" /></svg>
-          </span>
-          <span>
-            <small>森と暮らす家づくり</small>
-            テラス建設
-          </span>
-        </a>
-        <nav className={s.nav}>
-          <a href="#services">できること</a>
-          <a href="#works">施工例</a>
-          <a href="#flow">家づくりの流れ</a>
-          <a href="#news">おしらせ</a>
-        </nav>
-        <a href="#contact" className={s.headBtn}>見学会・ご相談</a>
-      </header>
-
+    <Shell current="top">
       <section id="top" className={s.hero}>
-        <div className={s.leaves} aria-hidden="true">
-          {leaves.map((l, i) => (
-            <span key={i} className={s.leaf} style={{ left: l.left, width: l.size, height: l.size, "--dur": l.dur, "--delay": l.delay } as CSSProperties}>
-              <Leaf color={l.color} />
-            </span>
-          ))}
+        <Leaves />
+        <div className={s.clouds} aria-hidden="true">
+          <span className={s.cloud} />
+          <span className={`${s.cloud} ${s.cloud2}`} />
         </div>
         <div className={s.heroText}>
           <p className={s.heroSub}>
@@ -84,11 +31,9 @@ export default function ConstructionC() {
             創業 {company.founded}
           </p>
           <h1 className={s.heroTitle}>
-            森のやすらぎと、
-            <br />
-            <span className={s.mark}>48年の手しごと</span>で
-            <br />
-            家をつくる。
+            <span className={s.line}>森のやすらぎと、</span>
+            <span className={s.line}><span className={s.mark}>48年の手しごと</span>で</span>
+            <span className={s.line}>家をつくる。</span>
           </h1>
           <p className={s.heroLead}>
             注文住宅・木造の店舗・リフォーム。構造見学会で「見えなくなる部分」までご覧いただける家づくりを、まちの隣で続けています。
@@ -99,6 +44,14 @@ export default function ConstructionC() {
           </div>
         </div>
         <div className={s.heroArt}>
+          <svg className={s.sun} viewBox="0 0 200 200" aria-hidden="true">
+            <g className={s.sunRays}>
+              {Array.from({ length: 12 }).map((_, i) => (
+                <rect key={i} x="97" y="6" width="6" height="26" rx="3" transform={`rotate(${i * 30} 100 100)`} />
+              ))}
+            </g>
+            <circle cx="100" cy="100" r="44" />
+          </svg>
           <div className={s.blobBack} aria-hidden="true" />
           <Illust src="construction/house" alt="木造2階建ての住まい" className={s.blobMain} />
           <Illust src="construction/renovation" alt="リフォーム中の室内" className={s.houseShape} />
@@ -119,12 +72,13 @@ export default function ConstructionC() {
           <div className={s.svc}>
             {svcList.map((v, i) => (
               <Reveal key={v.no} variant="up" delay={i * 120}>
-                <article className={s.svcCard} style={{ background: svcColor[i] }}>
+                <Link href={`${base}services/#svc-${v.no}`} className={s.svcCard} style={{ background: svcColor[i] }}>
                   <Illust src={`construction/${v.img}`} alt={v.title} className={s.svcPhoto} />
                   <p className={s.svcTag}>{svcLabel[v.no]}</p>
                   <h3>{v.title}</h3>
                   <p>{v.text}</p>
-                </article>
+                  <span className={s.svcPill} aria-hidden="true">くわしく →</span>
+                </Link>
               </Reveal>
             ))}
           </div>
@@ -157,6 +111,7 @@ export default function ConstructionC() {
                 </Reveal>
               ))}
             </div>
+            <Link href={`${base}company/`} className={`${s.btnLine} ${s.msgLink}`}>会社案内・スタッフ紹介へ</Link>
           </div>
         </div>
         <div className={s.stats}>
@@ -185,16 +140,20 @@ export default function ConstructionC() {
           <div className={s.works}>
             {homeWorks.map((w, i) => (
               <Reveal key={w.title} variant="up" delay={(i % 3) * 120}>
-                <article className={s.work}>
+                <Link href={`${base}works/`} className={s.work}>
                   <Illust src={`construction/${w.img}`} alt={w.title} className={s.workPhoto} />
+                  <span className={s.workStamp} aria-hidden="true">見る</span>
                   <div className={s.workBody}>
                     <span className={s.workCat}>{w.cat}</span>
                     <h3>{w.title}</h3>
                     <p>{w.year}年 完成</p>
                   </div>
-                </article>
+                </Link>
               </Reveal>
             ))}
+          </div>
+          <div className={s.more}>
+            <Link href={`${base}works/`} className={s.btnWhite}>施工例とお客様の声をもっと見る</Link>
           </div>
         </div>
       </section>
@@ -241,26 +200,6 @@ export default function ConstructionC() {
         </div>
       </section>
 
-      <Hill fill="#2f7d73" />
-      <section id="contact" className={s.cta}>
-        <div className={s.ctaInner}>
-          <Reveal variant="zoom">
-            <p className={s.ctaSub}>まずはお気軽に</p>
-            <h2 className={s.ctaTitle}>家づくりのこと、<br />お茶でも飲みながら話しませんか。</h2>
-            <p className={s.ctaText}>構造見学会・完成見学会を毎月ひらいています。土地探しやリフォームのご相談もどうぞ。</p>
-            <p className={s.ctaTel}>☎ {company.tel}</p>
-            <p className={s.ctaHours}>{company.hours}</p>
-            <a href={`tel:${company.tel}`} className={s.btnWood}>電話で予約する</a>
-          </Reveal>
-        </div>
-      </section>
-
-      <footer className={s.footer}>
-        <p className={s.footName}>{company.name}</p>
-        <p>{company.address}　TEL {company.tel}</p>
-        <p>{company.license}</p>
-        <p className={s.demo}>※デモ用の架空の会社です。掲載の会社名・住所・電話番号・施工例はすべて架空のものです。</p>
-      </footer>
-    </div>
+    </Shell>
   );
 }

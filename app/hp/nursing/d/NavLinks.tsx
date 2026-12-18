@@ -7,7 +7,8 @@ import s from "./d.module.css";
 const items = [
   { href: "/hp/nursing/d/services/", label: "できること" },
   { href: "/hp/nursing/d/about/", label: "ステーション案内" },
-  { href: "/hp/nursing/d/#flow", label: "ご利用の流れ" },
+  { href: "/hp/nursing/d/staff/", label: "なかまたち" },
+  { href: "/hp/nursing/d/flow/", label: "ご利用の流れ" },
 ];
 
 // 今いるページのリンクに、ぷっくりした目印を付ける

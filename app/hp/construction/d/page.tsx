@@ -6,6 +6,8 @@ import Reveal from "../../_shared/Reveal";
 import CountUp from "../../_shared/CountUp";
 import Illust from "../../_shared/Illust";
 import InView from "./InView";
+import Tilt from "./Tilt";
+import { Crane } from "./parts";
 import { areas } from "./areas";
 import { company, flow, news, services, stats, strengths, works } from "../_shared/data";
 
@@ -36,6 +38,7 @@ export default function DesignD() {
             </div>
           </div>
           <div className={s.heroArt}>
+            <Crane />
             <Illust src="construction/civil" alt="道路改良工事の現場（仮のイラスト）" className={s.heroPhoto} />
             <div className={s.heroBadge}>
               <strong>
@@ -76,6 +79,7 @@ export default function DesignD() {
         <div className={s.svcGrid}>
           {services.map((v, i) => (
             <Reveal key={v.no} delay={i * 110}>
+              <Tilt className={s.tilt}>
               <article className={s.svcCard}>
                 <Illust src={`construction/${v.img}`} alt={`${v.title}のイメージ（仮のイラスト）`} className={s.svcPhoto} />
                 <div className={s.svcBody}>
@@ -87,6 +91,7 @@ export default function DesignD() {
                   <p>{v.text}</p>
                 </div>
               </article>
+              </Tilt>
             </Reveal>
           ))}
         </div>
@@ -137,6 +142,9 @@ export default function DesignD() {
             </Reveal>
           ))}
         </div>
+        <p className={s.more}>
+          <Link href={`${base}safety/`} className={s.moreLink}>安全・品質への取り組み <span aria-hidden="true">→</span></Link>
+        </p>
       </section>
 
       {/* 対応エリア */}
@@ -184,6 +192,7 @@ export default function DesignD() {
         <div className={s.workGrid}>
           {works.map((w, i) => (
             <Reveal key={w.title} delay={(i % 3) * 120} variant="zoom">
+              <Tilt className={s.tilt}>
               <article className={s.work}>
                 <Illust src={`construction/${w.img}`} alt={`${w.title}（仮のイラスト）`} className={s.workPhoto} />
                 <div className={s.workBody}>
@@ -194,9 +203,13 @@ export default function DesignD() {
                   <h3>{w.title}</h3>
                 </div>
               </article>
+              </Tilt>
             </Reveal>
           ))}
         </div>
+        <p className={s.more}>
+          <Link href={`${base}works/`} className={s.moreLink}>施工実績をすべて見る <span aria-hidden="true">→</span></Link>
+        </p>
       </section>
 
       {/* 流れ */}

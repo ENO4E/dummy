@@ -4,6 +4,7 @@ import { BIZ_UDPGothic, Inter } from "next/font/google";
 import s from "./d.module.css";
 import DemoBar from "../../_shared/DemoBar";
 import Reveal from "../../_shared/Reveal";
+import RoadProgress from "./RoadProgress";
 import { company } from "../_shared/data";
 
 const biz = BIZ_UDPGothic({ weight: ["400", "700"], subsets: ["latin"], preload: false, display: "swap" });
@@ -11,14 +12,14 @@ const inter = Inter({ weight: ["500", "700", "800"], subsets: ["latin"], display
 
 export const base = "/hp/construction/d/";
 
-type NavKey = "top" | "services" | "company";
+type NavKey = "top" | "services" | "works" | "safety" | "company";
 
-const navItems: { key: NavKey | "anchor"; href: string; label: string }[] = [
+const navItems: { key: NavKey; href: string; label: string }[] = [
   { key: "top", href: base, label: "トップ" },
   { key: "services", href: `${base}services/`, label: "事業内容" },
-  { key: "anchor", href: `${base}#works`, label: "施工実績" },
+  { key: "works", href: `${base}works/`, label: "施工実績" },
+  { key: "safety", href: `${base}safety/`, label: "安全・品質" },
   { key: "company", href: `${base}company/`, label: "会社概要・アクセス" },
-  { key: "anchor", href: `${base}#news`, label: "お知らせ" },
 ];
 
 // D案の全ページ共通：DemoBar・ヘッダー・問い合わせ帯・フッター
@@ -43,6 +44,7 @@ export default function Shell({ current, children }: { current: NavKey; children
           ))}
         </nav>
         <a href="#contact" className={s.headBtn}>お問い合わせ</a>
+        <RoadProgress className={s.roadBar} truckClass={s.truck} />
       </header>
 
       {children}
@@ -72,6 +74,7 @@ export default function Shell({ current, children }: { current: NavKey; children
             {navItems.map((n) => (
               <Link key={n.href} href={n.href}>{n.label}</Link>
             ))}
+            <Link href={`${base}#news`}>お知らせ</Link>
           </nav>
           <div>
             <p>創業 {company.founded}</p>

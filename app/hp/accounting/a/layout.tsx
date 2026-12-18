@@ -5,7 +5,7 @@ import { office } from "../_shared/data";
 import DemoBar from "../../_shared/DemoBar";
 
 export const metadata: Metadata = {
-  title: { default: office.name, template: `%s | ${office.name}` },
+  title: { default: `A案 Clean Green | ${office.name}（デモ）`, template: `%s | A案 Clean Green | ${office.name}（デモ）` },
   description: "税務顧問・決算申告・会社設立・相続まで、中小企業と個人事業主を支える会計事務所です。（デモサイト）",
 };
 
@@ -45,6 +45,14 @@ export default function HpLayout({ children }: { children: React.ReactNode }) {
               TEL {office.tel}　{office.hours}
             </p>
           </div>
+          <nav className={styles.footerNav} aria-label="フッターのナビ">
+            {nav.map((n) => (
+              <Link key={n.href} href={n.href}>
+                {n.label}
+              </Link>
+            ))}
+          </nav>
+          <p className={styles.demoNote}>※デモ用の架空の会社です。掲載の名称・住所・電話番号・人物・料金はすべて架空のものです。</p>
           <p className={styles.copy}>© {office.nameEn}（デモ）</p>
         </div>
       </footer>

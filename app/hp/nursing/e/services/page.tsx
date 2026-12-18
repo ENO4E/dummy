@@ -34,7 +34,7 @@ export default function DesignEServices() {
             <div className={u.svcSide}>
               <div className={u.svcSticky}>
                 <span className={u.svcNo}>{v.no}</span>
-                <span className={s.mono}>{d.en}</span>
+                <span className={`${s.mono} ${u.lab}`}>{d.en}</span>
               </div>
             </div>
             <div className={u.svcBody}>
@@ -76,7 +76,7 @@ export default function DesignEServices() {
               <div className={u.tableRow}>
                 <span className={u.tableKey}>{r.k}</span>
                 <span>{r.who}</span>
-                <span className={s.mono}>{r.note}</span>
+                <span className={`${s.mono} ${u.lab}`}>{r.note}</span>
               </div>
             </Reveal>
           ))}

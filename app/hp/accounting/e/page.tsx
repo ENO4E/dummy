@@ -189,7 +189,7 @@ export default function DesignE() {
         <div className={s.svc}>
           {services.map((v, i) => (
             <Reveal key={v.title} variant="up" delay={i * 80}>
-              <article className={s.card} data-spot>
+              <article className={`${s.card} ${s.tilt}`} data-spot data-tilt>
                 <div className={s.cardTop}>
                   <span className={s.cardNo}>SVC_{String(i + 1).padStart(2, "0")}</span>
                   <span className={s.cardTag}>{svcTags[i]}</span>
@@ -227,6 +227,7 @@ export default function DesignE() {
             </ul>
             <p className={s.moreRow}>
               <Link href="/hp/accounting/e/about/" className={s.moreLink}>事務所・スタッフを見る</Link>
+              <Link href="/hp/accounting/e/cases/" className={s.moreLink}>導入事例を見る</Link>
             </p>
           </div>
         </div>
@@ -237,7 +238,7 @@ export default function DesignE() {
         <div className={s.prices}>
           {prices.map((p, i) => (
             <Reveal key={p.plan} variant="zoom" delay={i * 120}>
-              <div className={`${s.card} ${s.price} ${i === 1 ? s.priceHot : ""}`} data-spot>
+              <div className={`${s.card} ${s.tilt} ${s.price} ${i === 1 ? s.priceHot : ""}`} data-spot data-tilt>
                 {i === 1 && <span className={s.badge}>POPULAR</span>}
                 <p className={s.cardNo}>PLAN_{String.fromCharCode(65 + i)}</p>
                 <h3>{p.plan}</h3>
@@ -303,6 +304,7 @@ export default function DesignE() {
               </ul>
             </div>
             <p className={s.moreRow}>
+              <Link href="/hp/accounting/e/insights/" className={s.moreLink}>お知らせ・コラム一覧</Link>
               <Link href="/hp/accounting/e/faq/" className={s.moreLink}>よくあるご質問</Link>
             </p>
           </Reveal>

@@ -4,16 +4,18 @@ import s from "../d.module.css";
 import u from "../sub.module.css";
 import DummyPhoto from "../../_shared/DummyPhoto";
 import { news, station, voices } from "../../_shared/data";
-import { Marquee, Wave } from "../parts";
+import CountUp from "../../../_shared/CountUp";
+import { Bubbles, Marquee, Wave } from "../parts";
+import Pop from "../Pop";
 
 export const metadata: Metadata = { title: "ステーション案内 | D案 Organic" };
 
 // 数字はすべてデモ用の例示
 const numbers = [
-  { value: "8", unit: "人", label: "看護師", color: "#ffc83d" },
-  { value: "4", unit: "人", label: "リハビリの先生", color: "#c8ecd5" },
-  { value: "24", unit: "h", label: "電話がつながる", color: "#ff8a73" },
-  { value: "120", unit: "件", label: "ひと月の訪問", color: "#ffd9e0" },
+  { value: 8, unit: "人", label: "看護師", color: "#ffc83d" },
+  { value: 4, unit: "人", label: "リハビリの先生", color: "#c8ecd5" },
+  { value: 24, unit: "h", label: "電話がつながる", color: "#ff8a73" },
+  { value: 120, unit: "件", label: "ひと月の訪問", color: "#ffd9e0" },
 ];
 
 export default function DesignDAbout() {
@@ -37,13 +39,14 @@ export default function DesignDAbout() {
           <DummyPhoto label="訪問カバンの準備" tone="lemon" className={s.blobSmall} />
           <span className={`${s.sticker} ${s.st2} ${u.float}`}>地域に<br />ねざして</span>
           <svg className={s.spark} viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2v36M2 20h36M7 7l26 26M33 7 7 33" /></svg>
+          <Bubbles />
         </div>
       </section>
 
       <Marquee words={["朝のミーティング", "電動自転車で出発", "おうちでケア", "記録はタブレットで", "チームで相談", "また明日！"]} />
 
       <section className={s.section}>
-        <div className={u.message}>
+        <Pop className={u.message}>
           <DummyPhoto label="笑顔のスタッフ" tone="peach" className={u.messagePhoto} />
           <div>
             <p className={s.bubble}>管理者からひとこと</p>
@@ -53,7 +56,7 @@ export default function DesignDAbout() {
             </p>
             <p className={u.sign}>管理者・看護師 Dさん（架空の人物です）</p>
           </div>
-        </div>
+        </Pop>
       </section>
 
       <section className={`${s.section} ${u.numSection}`}>
@@ -61,7 +64,7 @@ export default function DesignDAbout() {
         <ul className={u.numbers}>
           {numbers.map((n, i) => (
             <li key={n.label} style={{ background: n.color, animationDelay: `${i * -1.1}s` }}>
-              <b>{n.value}<small>{n.unit}</small></b>
+              <b><CountUp to={n.value} duration={1200 + i * 250} /><small>{n.unit}</small></b>
               <span>{n.label}</span>
             </li>
           ))}
@@ -74,14 +77,16 @@ export default function DesignDAbout() {
         <h2 className={s.h2}><span>なかまたち</span></h2>
         <div className={s.team}>
           {voices.map((v, i) => (
-            <figure key={v.name} className={`${s.member} ${u.memberTilt}`}>
-              <DummyPhoto label={`${v.name}の写真`} tone={(["peach", "rose", "apricot"] as const)[i]} className={s.memberPhoto} />
-              <figcaption>
-                <strong>{v.name}</strong>
-                <small>{v.years}</small>
-                <p>{v.text}</p>
-              </figcaption>
-            </figure>
+            <Pop key={v.name} delay={i * 140} className={u.memberTilt}>
+              <figure className={s.member}>
+                <DummyPhoto label={`${v.name}の写真`} tone={(["peach", "rose", "apricot"] as const)[i]} className={s.memberPhoto} />
+                <figcaption>
+                  <strong>{v.name}</strong>
+                  <small>{v.years}</small>
+                  <p>{v.text}</p>
+                </figcaption>
+              </figure>
+            </Pop>
           ))}
         </div>
       </section>
@@ -129,7 +134,7 @@ export default function DesignDAbout() {
           <p className={s.small}>見学・カジュアル面談だけでも大歓迎です</p>
           <div className={u.ctaBtns}>
             <Link href="/hp/nursing/recruit/" className={s.btn}>採用情報をみる</Link>
-            <Link href="/hp/nursing/d/services/" className={u.btnGhost}>できることを見る</Link>
+            <Link href="/hp/nursing/d/staff/" className={u.btnGhost}>なかまたちを見る</Link>
           </div>
         </div>
       </section>

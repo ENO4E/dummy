@@ -1,5 +1,6 @@
-/* E案 Swiss Cool の下層ページ（サービス・ステーション・スタッフ・ご利用の流れ）。色の変数は e.module.css の .site から引き継ぐ */
+/* E案 Swiss Cool の下層ページ（サービス・ステーション・スタッフ・ご利用の流れ・お知らせ・お問い合わせ）。色の変数は e.module.css の .site から引き継ぐ */
 @keyframes spin { to { transform: rotate(360deg); } }
+/* .lab は sub.module.css 側のラベル用クラス（s.mono と並べて付ける）。別モジュールの .mono はここのセレクタでは一致しないため */
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(31, 75, 255, 0.55); } 100% { box-shadow: 0 0 0 28px rgba(31, 75, 255, 0); } }
 @keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(400%); } }
 
@@ -56,8 +57,8 @@
 .figure::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); transform: translateY(101%); transition: transform 0.5s var(--ease); }
 .figure:hover { color: #fff; }
 .figure:hover::before { transform: none; }
-.figure .mono { color: var(--accent); }
-.figure:hover .mono { color: var(--cyan); }
+.figure .lab { color: var(--accent); }
+.figure:hover .lab { color: var(--cyan); }
 .figure b { font-size: clamp(3rem, 7vw, 5.6rem); font-weight: 900; line-height: 1; letter-spacing: -0.06em; }
 .figure b small { font-size: 0.35em; letter-spacing: 0; margin-left: 4px; }
 .figure > span:last-child { font-size: 0.88rem; }
@@ -96,7 +97,7 @@
 .personText { padding: 32px 32px 40px; display: flex; flex-direction: column; gap: 12px; position: relative; }
 .personNo { font-size: clamp(4rem, 10vw, 8rem); font-weight: 900; line-height: 0.85; letter-spacing: -0.07em; color: transparent; -webkit-text-stroke: 1.5px var(--ink); transition: color 0.5s var(--ease), -webkit-text-stroke-color 0.5s; }
 .person:hover .personNo { color: var(--accent); -webkit-text-stroke-color: var(--accent); }
-.personText .mono { color: var(--accent); }
+.personText .lab { color: var(--accent); }
 .quote { margin: auto 0 0; font-size: clamp(1.3rem, 2.6vw, 2rem); font-weight: 900; line-height: 1.5; letter-spacing: -0.02em; }
 .personName { margin: 0; font-weight: 700; border-top: 1px solid var(--line); padding-top: 12px; }
 @media (max-width: 860px) {
@@ -137,7 +138,7 @@
 .stepBig { padding: 20px 24px; font-size: clamp(5rem, 16vw, 14rem); font-weight: 900; line-height: 0.8; letter-spacing: -0.08em; border-right: 1px solid var(--line); color: transparent; -webkit-text-stroke: 1.5px var(--ink); transition: color 0.5s var(--ease), -webkit-text-stroke-color 0.5s; }
 .step:hover .stepBig { color: var(--accent); -webkit-text-stroke-color: var(--accent); }
 .stepBody { padding: 28px 24px 36px; display: flex; flex-direction: column; gap: 10px; justify-content: flex-end; }
-.stepBody .mono { color: var(--accent); }
+.stepBody .lab { color: var(--accent); }
 .stepBody h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; letter-spacing: -0.03em; }
 .stepBody p { margin: 0; line-height: 1.9; }
 .stepNote { color: var(--sub); font-size: 0.9rem; }
@@ -160,7 +161,7 @@
 @media (max-width: 760px) { .qa summary { grid-template-columns: 1fr 24px; } .qa summary > span:first-child { grid-column: 1 / -1; } .qa p { margin-left: 0; } }
 
 .contact { background: var(--ink); color: #fff; padding: 32px 24px 48px; }
-.contact .mono { color: var(--cyan); }
+.contact .lab { color: var(--cyan); }
 .contactTitle { margin: 8px 0 24px; font-size: clamp(3.6rem, 15vw, 14rem); line-height: 0.85; font-weight: 900; letter-spacing: -0.06em; }
 .contactGrid { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; border-top: 1px solid rgba(255, 255, 255, 0.4); padding-top: 24px; }
 .contactTel { font-size: clamp(1.8rem, 5vw, 3.4rem); font-weight: 900; letter-spacing: -0.03em; text-decoration: none; background: linear-gradient(var(--cyan), var(--cyan)) no-repeat left bottom / 0 3px; transition: background-size 0.5s var(--ease), color 0.3s; }
@@ -171,4 +172,149 @@
 @media (prefers-reduced-motion: reduce) {
   .mapPin, .mapScan, .qa p { animation: none; }
   .svcItem, .svcPhoto img, .tableRow, .tableRow::before, .figure, .figure::before, .personPhoto img, .personNo, .tlRow, .tlRow::before, .step::after, .stepBig, .qa summary, .qa summary i { transition: none; }
+}
+
+/* ===================== 追加の下層ページ（お知らせ・お問い合わせ） ===================== */
+@keyframes rowIn { from { opacity: 0; transform: translateY(18px); } }
+
+/* --- お知らせ：ピックアップ --- */
+.pick { display: grid; grid-template-columns: 1.1fr 1fr; border-bottom: 1px solid var(--line); }
+.pickPhoto { min-height: 440px; border-right: 1px solid var(--line); overflow: hidden; }
+.pickPhoto img { filter: grayscale(0.5); transition: filter 0.8s, transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.pick:hover .pickPhoto img { filter: none; transform: scale(1.05); }
+.pickBody { padding: 32px 24px 40px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.pickBody > .lab { color: var(--accent); }
+.pickTitle { margin: 8px 0 8px; font-size: clamp(1.8rem, 4vw, 3.2rem); font-weight: 900; line-height: 1.2; letter-spacing: -0.03em; }
+@media (max-width: 860px) { .pick { grid-template-columns: 1fr; } .pickPhoto { min-height: 240px; border-right: none; border-bottom: 1px solid var(--line); } .pickBody { padding: 24px 16px 32px; } }
+
+/* --- お知らせ：絞り込みタブ（青い線がすべる）と一覧 --- */
+.tabs { --tab-count: 4; --tab-i: 0; position: relative; display: grid; grid-template-columns: repeat(var(--tab-count), 1fr); border-bottom: 1px solid #dfe4ee; margin-top: 24px; }
+.tab { appearance: none; background: none; border: none; border-right: 1px solid #dfe4ee; font: inherit; color: inherit; cursor: pointer; padding: 18px 16px; text-align: left; display: flex; gap: 10px; align-items: baseline; font-weight: 700; transition: background 0.3s, color 0.3s; }
+.tab:last-of-type { border-right: none; }
+.tab .lab { color: var(--sub); }
+.tab small { margin-left: auto; font-family: ui-monospace, Menlo, monospace; font-weight: 400; color: var(--sub); }
+.tab:hover { background: #f3f6ff; }
+.tabOn { color: var(--accent); }
+.tabOn .lab { color: var(--accent); }
+.tabBar { position: absolute; left: 0; bottom: -1px; height: 3px; width: calc(100% / var(--tab-count)); background: var(--accent); transform: translateX(calc(100% * var(--tab-i))); transition: transform 0.55s var(--ease); }
+.newsAll { list-style: none; margin: 0; padding: 0; }
+.newsItem {
+  display: grid; grid-template-columns: 130px 110px 1fr auto; gap: 20px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid #dfe4ee;
+  position: relative; animation: rowIn 0.6s var(--ease) backwards; transition: padding 0.4s var(--ease), background 0.4s;
+}
+.newsItem::before { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--accent); transition: width 0.6s var(--ease); }
+.newsItem:hover { padding-left: 12px; padding-right: 12px; background: #f3f6ff; }
+.newsItem:hover::before { width: 100%; }
+.newsLabel { justify-self: start; font-size: 0.75rem; font-weight: 700; border: 1px solid var(--ink); padding: 2px 10px; }
+.newsTitle { display: grid; gap: 4px; }
+.newsTitle b { font-size: 1.08rem; }
+.newsTitle small { color: var(--sub); line-height: 1.7; font-size: 0.88rem; }
+.newsArrow { font-size: 1.3rem; transition: transform 0.4s var(--ease), color 0.3s; }
+.newsItem:hover .newsArrow { transform: translateX(6px); color: var(--accent); }
+@media (max-width: 760px) {
+  .tabs { grid-template-columns: 1fr 1fr; }
+  .tab { border-bottom: 1px solid #dfe4ee; padding: 14px 12px; }
+  .tab:nth-of-type(even) { border-right: none; }
+  .tabOn { background: var(--ink); color: #fff; }
+  .tabOn .lab, .tabOn small { color: var(--cyan); }
+  .tabBar { display: none; }
+  .newsItem { grid-template-columns: auto 1fr; gap: 8px 14px; }
+  .newsTitle { grid-column: 1 / -1; }
+  .newsArrow { display: none; }
+}
+
+/* --- 地域活動レポート --- */
+.reports { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-left: 1px solid #dfe4ee; margin-top: 32px; }
+.report { padding: 0 20px 8px; border-right: 1px solid #dfe4ee; display: grid; gap: 8px; align-content: start; }
+.reportPhoto { height: 300px; overflow: hidden; margin-bottom: 8px; }
+.reportPhoto img { filter: grayscale(1); transition: filter 0.8s, transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.report:hover .reportPhoto img { filter: none; transform: scale(1.06); }
+.report > .lab { color: var(--accent); }
+.report h3 { margin: 0; font-size: 1.5rem; font-weight: 900; letter-spacing: -0.02em; }
+.report p { margin: 0; line-height: 1.9; color: var(--sub); }
+@media (max-width: 760px) { .reports { grid-template-columns: 1fr; border-left: none; gap: 32px; } .report { padding: 0; border-right: none; } .reportPhoto { height: 220px; } }
+
+/* --- ステーション通信：ホバーで黒が下から満ちる --- */
+.issues { display: grid; grid-template-columns: repeat(4, 1fr); border-left: 1px solid #dfe4ee; margin-top: 24px; }
+.issue { height: 100%; display: grid; gap: 10px; align-content: start; padding: 20px; border-right: 1px solid #dfe4ee; position: relative; overflow: hidden; isolation: isolate; transition: color 0.4s; }
+.issue::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent); transform: translateY(101%); transition: transform 0.5s var(--ease); }
+.issue:hover { color: #fff; }
+.issue:hover::before { transform: none; }
+.issue > .lab { color: var(--accent); transition: color 0.4s; }
+.issue:hover > .lab { color: var(--cyan); }
+.issueVol { font-size: clamp(3.4rem, 7vw, 5.6rem); font-weight: 900; line-height: 0.9; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1.5px currentColor; }
+.issueVol::before { content: "Vol."; font-size: 0.22em; letter-spacing: 0; -webkit-text-stroke: 0; color: currentColor; margin-right: 4px; vertical-align: top; }
+.issueTitle { font-weight: 700; line-height: 1.6; }
+@media (max-width: 860px) { .issues { grid-template-columns: 1fr 1fr; } }
+
+/* --- お問い合わせ：上段（受付状況） --- */
+.callTop { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.callTop > .lab { margin: 0; }
+
+/* --- 受付時間：24時間の軸に、窓口の時間帯のバーが左から伸びる --- */
+.hours { margin-top: 24px; }
+.hoursAxis, .hoursRow { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; }
+.hoursScale { position: relative; height: 22px; font-family: ui-monospace, Menlo, monospace; font-size: 0.72rem; color: var(--sub); }
+.hoursScale i { position: absolute; top: 0; font-style: normal; transform: translateX(-50%); }
+.hoursScale i:first-child { transform: none; }
+.hoursScale i:last-child { transform: translateX(-100%); }
+.hoursRow { padding: 10px 0; border-bottom: 1px solid #dfe4ee; transition: background 0.3s; }
+.hoursRow:hover { background: #f3f6ff; }
+.hoursDay { display: flex; gap: 10px; align-items: baseline; }
+.hoursDay b { font-size: 1.3rem; font-weight: 900; }
+.hoursDay .lab { color: var(--sub); }
+.hoursTrack { position: relative; height: 36px; background: linear-gradient(90deg, #e6eaf2 1px, transparent 1px) 0 0 / calc(100% / 24) 100%; }
+.hoursCall { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 10px); opacity: 0.5; }
+.hoursBarWrap { position: absolute; top: 4px; bottom: 4px; }
+.hoursBar { display: flex; align-items: center; height: 100%; padding: 0 10px; background: var(--accent); color: #fff; font-family: ui-monospace, Menlo, monospace; font-size: 0.75rem; white-space: nowrap; overflow: hidden; transition: background 0.3s; }
+.hoursRow:hover .hoursBar { background: var(--ink); }
+.hoursOff { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #fff; padding: 0 10px; font-size: 0.8rem; color: var(--sub); white-space: nowrap; }
+.hoursLegend { display: flex; gap: 24px; flex-wrap: wrap; margin: 16px 0 0; font-size: 0.85rem; color: var(--sub); }
+.hoursLegend > span { display: inline-flex; gap: 8px; align-items: center; }
+.legendBar { width: 24px; height: 12px; background: var(--accent); }
+.legendLine { width: 24px; height: 2px; background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 10px); }
+@media (max-width: 760px) {
+  .hoursAxis, .hoursRow { grid-template-columns: 56px 1fr; gap: 10px; }
+  .hoursDay .lab { display: none; }
+  .hoursBar { font-size: 0.68rem; padding: 0 6px; }
+}
+
+/* --- ご相談の窓口 --- */
+.deskList { border-top: 1px solid #dfe4ee; margin-top: 24px; }
+.deskRow {
+  display: grid; grid-template-columns: 60px 220px 1fr 260px; gap: 20px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #dfe4ee;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat left / 0 100%; transition: background-size 0.5s var(--ease), padding 0.35s var(--ease), color 0.3s;
+}
+.deskRow > .lab { color: var(--accent); transition: color 0.3s; }
+.deskRow:hover { background-size: 100% 100%; color: #fff; padding-left: 16px; padding-right: 16px; }
+.deskRow:hover > .lab { color: var(--cyan); }
+.deskWho { font-size: 1.4rem; font-weight: 900; letter-spacing: -0.02em; }
+.deskHow { font-size: 0.88rem; color: var(--sub); transition: color 0.3s; }
+.deskRow:hover .deskHow { color: #dfe6ff; }
+@media (max-width: 860px) { .deskRow { grid-template-columns: auto 1fr; gap: 6px 14px; } .deskRow > span:nth-child(n + 3) { grid-column: 1 / -1; } }
+
+/* --- お電話の前に --- */
+.prepare { list-style: none; margin: 24px 0 0; padding: 0; counter-reset: none; }
+.prepareRow { display: grid; grid-template-columns: 90px 1fr 1fr; gap: 20px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid #dfe4ee; transition: padding 0.4s var(--ease); }
+.prepareRow:hover { padding-left: 12px; }
+.prepareNo { font-size: 2.4rem; font-weight: 900; line-height: 1; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.2px var(--ink); transition: color 0.4s, -webkit-text-stroke-color 0.4s; }
+.prepareRow:hover .prepareNo { color: var(--accent); -webkit-text-stroke-color: var(--accent); }
+.prepareRow b { font-size: 1.1rem; }
+.prepareRow > span:last-child { color: var(--sub); }
+@media (max-width: 760px) { .prepareRow { grid-template-columns: 56px 1fr; gap: 4px 12px; } .prepareRow > span:last-child { grid-column: 2; } .prepareNo { font-size: 1.8rem; } }
+
+/* --- 訪問エリア --- */
+.areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #dfe4ee; border: 1px solid #dfe4ee; margin-top: 24px; }
+.area { height: 100%; background: #fff; padding: 28px 20px; display: grid; gap: 8px; position: relative; overflow: hidden; isolation: isolate; transition: color 0.4s; }
+.area::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); clip-path: circle(0 at 100% 0); transition: clip-path 0.7s var(--ease); }
+.area:hover { color: #fff; }
+.area:hover::before { clip-path: circle(150% at 100% 0); }
+.area > .lab { color: var(--accent); }
+.area:hover > .lab { color: var(--cyan); }
+.area b { font-size: clamp(1.2rem, 2.4vw, 1.7rem); font-weight: 900; letter-spacing: -0.02em; }
+@media (max-width: 760px) { .areas { grid-template-columns: 1fr 1fr; } .area { padding: 20px 14px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .newsItem { animation: none; }
+  .pickPhoto img, .tab, .tabBar, .newsItem, .newsItem::before, .newsArrow, .reportPhoto img, .issue, .issue::before, .hoursRow, .hoursBar, .deskRow, .prepareRow, .prepareNo, .area, .area::before { transition: none; }
 }
