@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import styles from "../nursing.module.css";
+import styles from "./recruit.module.css";
 
 // デモ用のため送信はしない。送信ボタンで完了表示に切り替えるだけ
 export default function EntryForm() {
