@@ -17,6 +17,20 @@ const demos = [
     ),
   },
   {
+    href: "/nursing/",
+    label: "Website",
+    title: "訪問看護のホームページ",
+    text: "訪問看護ステーションの公開サイト。事業内容・スタッフの雰囲気・ご利用の流れと採用情報。",
+    tags: ["2ページ", "採用ページ", "写真はダミー"],
+    accent: "teal",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" />
+        <path d="M12 17s-3-1.8-3-3.7a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8C15 15.2 12 17 12 17z" />
+      </svg>
+    ),
+  },
+  {
     href: "/intranet/",
     label: "Intranet",
     title: "イントラネット",
