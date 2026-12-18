@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Shippori_Mincho } from "next/font/google";
 import s from "./a.module.css";
-import DemoBar from "../../_nursing-shared/DemoBar";
-import DummyPhoto from "../../_nursing-shared/DummyPhoto";
-import { flow, jobs, services, station, voices } from "../../nursing/data";
+import DemoBar from "../_shared/DemoBar";
+import DummyPhoto from "../_shared/DummyPhoto";
+import { flow, jobs, services, station, voices } from "../_shared/data";
 
 export const metadata: Metadata = { title: "A案 Editorial" };
 
@@ -15,7 +15,7 @@ export default function DesignA() {
     <div className={`${s.site} ${mincho.className}`}>
       <DemoBar current="a" />
       <header className={s.header}>
-        <Link href="/nursing-designs/a/" className={s.logo}>
+        <Link href="/hp/nursing/a/" className={s.logo}>
           ルミナ<small>訪問看護ステーション</small>
         </Link>
         <nav className={s.nav}>
@@ -116,7 +116,7 @@ export default function DesignA() {
             ))}
           </ul>
           <p className={s.small}>※ 給与はデモ用の例示です。</p>
-          <Link href="/nursing/recruit/" className={s.btn}>採用情報を見る</Link>
+          <Link href="/hp/nursing/recruit/" className={s.btn}>採用情報を見る</Link>
         </div>
         <DummyPhoto label="同行訪問に向かう二人" tone="peach" className={s.recruitPhoto} />
       </section>

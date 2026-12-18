@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import s from "./b.module.css";
-import DemoBar from "../../_nursing-shared/DemoBar";
-import DummyPhoto from "../../_nursing-shared/DummyPhoto";
-import { flow, jobs, services, station, voices } from "../../nursing/data";
+import DemoBar from "../_shared/DemoBar";
+import DummyPhoto from "../_shared/DummyPhoto";
+import { flow, jobs, services, station, voices } from "../_shared/data";
 
 export const metadata: Metadata = { title: "B案 Bento" };
 
@@ -14,7 +14,7 @@ export default function DesignB() {
     <div className={s.site}>
       <DemoBar current="b" />
       <header className={s.header}>
-        <Link href="/nursing-designs/b/" className={s.logo}>
+        <Link href="/hp/nursing/b/" className={s.logo}>
           <span className={s.logoDot} />
           Lumina<span className={s.logoJp}>訪問看護ステーション</span>
         </Link>
@@ -36,7 +36,7 @@ export default function DesignB() {
           </h1>
           <p>看護師とリハビリ職がご自宅を訪問し、医療的ケア・リハビリ・看取りまで、住み慣れた家での暮らしを支えます。</p>
         </div>
-        <DummyPhoto label="ご自宅で利用者さんの手を取る看護師" tone="sky" className={`${s.tile} ${s.tPhoto}`} />
+        <DummyPhoto label="ご自宅で利用者さんの手を取る看護師" tone="rose" className={`${s.tile} ${s.tPhoto}`} />
         <div className={`${s.tile} ${s.t24}`}>
           <span className={s.big}>24<small>h</small></span>
           <p>365日、緊急時の電話相談と訪問に対応</p>
@@ -77,7 +77,7 @@ export default function DesignB() {
       <section id="team" className={s.section}>
         <h2 className={s.h2}>チームの雰囲気</h2>
         <div className={s.teamGrid}>
-          <DummyPhoto label="朝のミーティング" tone="sage" className={s.tg1} />
+          <DummyPhoto label="朝のミーティング" tone="apricot" className={s.tg1} />
           <div className={`${s.card} ${s.tgQuote}`}>
             <p className={s.quote}>「{voices[1].text}」</p>
             <p className={s.who}>{voices[1].name}・{voices[1].years}</p>
@@ -110,7 +110,7 @@ export default function DesignB() {
             <span className={s.live}>● 募集中</span>
             <h2>あなたの看護を、地域の暮らしの中で。</h2>
             <p>同行訪問は1〜3か月。直行直帰・時短・週3日パートなど、働き方を選べます。</p>
-            <Link href="/nursing/recruit/" className={s.btn}>採用ページへ</Link>
+            <Link href="/hp/nursing/recruit/" className={s.btn}>採用ページへ</Link>
           </div>
           <div className={s.recruitJobs}>
             {jobs.map((j) => (

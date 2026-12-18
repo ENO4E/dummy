@@ -17,9 +17,9 @@ const demos = [
     ),
   },
   {
-    href: "/nursing/",
+    href: "/hp/nursing/f/",
     label: "Website",
-    title: "訪問看護のホームページ",
+    title: "訪問看護のホームページ（F案・採用ページ）",
     text: "訪問看護ステーションの公開サイト。事業内容・スタッフの雰囲気・ご利用の流れと採用情報。",
     tags: ["2ページ", "採用ページ", "写真はダミー"],
     accent: "teal",
@@ -31,11 +31,11 @@ const demos = [
     ),
   },
   {
-    href: "/nursing-designs/",
+    href: "/hp/nursing/",
     label: "Design",
     title: "訪問看護HP デザイン案",
-    text: "同じ内容で見た目だけを変えた5案（Editorial・Bento・Cinematic・Organic・Swiss）。",
-    tags: ["5案", "比較用"],
+    text: "同じ内容で見た目だけを変えた6案（Editorial・Bento・Cinematic・Organic・Swiss・Warm Soft）。暖色系。",
+    tags: ["6案", "比較用"],
     accent: "blue",
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">

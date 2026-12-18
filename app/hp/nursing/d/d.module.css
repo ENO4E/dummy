@@ -1,5 +1,5 @@
 /* D案 Organic：ひまわり色＋若葉色＋コーラル。丸ゴシック・有機的な曲線 */
-.site { --ink: #2d3a4a; --sub: #5f6b78; --sun: #ffc83d; --leaf: #4caf7a; --coral: #ff8a73; background: #fffdf6; color: var(--ink); min-height: 100vh; overflow-x: hidden; }
+.site { --ink: #4a3328; --sub: #7d6658; --sun: #ffc83d; --leaf: #d9643a; --coral: #ff8a73; background: #fffdf6; color: var(--ink); min-height: 100vh; overflow-x: hidden; }
 .site a { color: inherit; }
 
 .header { display: flex; justify-content: space-between; align-items: center; padding: 18px 32px; gap: 12px; flex-wrap: wrap; }
@@ -20,10 +20,10 @@
 .bubble::after { content: ""; position: absolute; left: 28px; bottom: -9px; width: 14px; height: 14px; background: #fff; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); }
 .heroTitle { font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.35; margin: 0 0 24px; font-weight: 900; }
 .u1 { background: linear-gradient(transparent 60%, #ffe39a 60%); }
-.u2 { background: linear-gradient(transparent 60%, #c8ecd5 60%); }
+.u2 { background: linear-gradient(transparent 60%, #ffdcbc 60%); }
 .heroLead { line-height: 2.1; color: var(--sub); margin: 0; font-weight: 500; }
 .heroArt { position: relative; height: 520px; }
-.blobBack { position: absolute; inset: 20px 0 0 30px; background: #c8ecd5; border-radius: 58% 42% 46% 54% / 52% 44% 56% 48%; animation: morph 12s ease-in-out infinite; }
+.blobBack { position: absolute; inset: 20px 0 0 30px; background: #ffdcbc; border-radius: 58% 42% 46% 54% / 52% 44% 56% 48%; animation: morph 12s ease-in-out infinite; }
 .blobPhoto { position: absolute !important; inset: 0 40px 70px 0; border-radius: 46% 54% 42% 58% / 56% 46% 54% 44% !important; animation: morph 14s ease-in-out infinite reverse; }
 .blobSmall { position: absolute !important; right: 0; bottom: 0; width: 200px; height: 200px; min-height: 0 !important; border-radius: 50% !important; border: 6px solid #fffdf6; }
 .sticker {
@@ -87,5 +87,5 @@
 .recruitPhoto { height: 380px; border-radius: 48% 52% 40% 60% / 55% 45% 55% 45% !important; }
 @media (max-width: 860px) { .recruitInner { grid-template-columns: 1fr; } .recruitPhoto { height: 280px; } .recruit { border-radius: 36px 36px 0 0; } }
 
-.footer { background: var(--leaf); color: #eafaf0; text-align: center; padding: 0 20px 48px; font-size: 0.85rem; }
+.footer { background: var(--leaf); color: #fff0e6; text-align: center; padding: 0 20px 48px; font-size: 0.85rem; }
 .footer p { margin: 0 0 4px; }

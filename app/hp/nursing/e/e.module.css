@@ -1,5 +1,5 @@
 /* E案 Swiss：白黒＋鮮やかなグリーン1色。巨大な文字・罫線のグリッド・等幅のラベル */
-.site { --ink: #0a0a0a; --line: #0a0a0a; --green: #00a86b; --sub: #555; background: #fff; color: var(--ink); min-height: 100vh; font-feature-settings: "palt"; }
+.site { --ink: #1c130e; --line: #1c130e; --green: #f05a22; --sub: #6a5a50; background: #fffaf3; color: var(--ink); min-height: 100vh; font-feature-settings: "palt"; }
 .site a { color: inherit; }
 .mono { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
 
@@ -32,7 +32,7 @@
 .secHead small { display: block; font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; font-weight: 400; color: var(--sub); letter-spacing: 0.04em; text-transform: uppercase; }
 
 .rows { list-style: none; margin: 0; padding: 0; }
-.rows li { display: grid; grid-template-columns: 1fr 1fr 1.6fr auto; gap: 24px; align-items: baseline; padding: 28px 0; border-bottom: 1px solid #ddd; transition: background 0.15s, padding 0.15s; }
+.rows li { display: grid; grid-template-columns: 1fr 1fr 1.6fr auto; gap: 24px; align-items: baseline; padding: 28px 0; border-bottom: 1px solid #eadccd; transition: background 0.15s, padding 0.15s; }
 .rows li:hover { background: var(--green); color: #fff; padding-left: 16px; padding-right: 16px; }
 .rows li:hover p { color: #fff; }
 .rowNo { font-family: ui-monospace, Menlo, monospace; font-size: 0.85rem; }
@@ -43,7 +43,7 @@
 
 .people { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--line); margin-top: 32px; }
 .people figure { margin: 0; padding: 0 20px; border-right: 1px solid var(--line); }
-.personPhoto { border-radius: 0 !important; height: 320px; filter: grayscale(1); }
+.personPhoto { border-radius: 0 !important; height: 320px; filter: sepia(0.2); }
 .people figcaption { display: grid; gap: 6px; padding-top: 16px; }
 .people figcaption .mono { color: var(--green); }
 .people strong { font-size: 1.2rem; }
@@ -51,7 +51,7 @@
 @media (max-width: 860px) { .people { grid-template-columns: 1fr; border-left: none; } .people figure { border-right: none; padding: 0 0 24px; } }
 
 .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
-.flow li { padding: 24px 20px 0 0; border-right: 1px solid #ddd; padding-left: 20px; }
+.flow li { padding: 24px 20px 0 0; border-right: 1px solid #eadccd; padding-left: 20px; }
 .flow li:first-child { padding-left: 0; }
 .flow li:last-child { border-right: none; }
 .flowBig { font-size: 5rem; font-weight: 900; line-height: 1; letter-spacing: -0.06em; }

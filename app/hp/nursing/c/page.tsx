@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import s from "./c.module.css";
-import DemoBar from "../../_nursing-shared/DemoBar";
-import DummyPhoto from "../../_nursing-shared/DummyPhoto";
-import { day, flow, services, station, voices } from "../../nursing/data";
+import DemoBar from "../_shared/DemoBar";
+import DummyPhoto from "../_shared/DummyPhoto";
+import { day, flow, services, station, voices } from "../_shared/data";
 
 export const metadata: Metadata = { title: "C案 Cinematic" };
 
-const tones = ["sky", "sand", "sage", "peach", "lemon", "mono"] as const;
+const tones = ["rose", "sand", "apricot", "peach", "lemon", "mono"] as const;
 
 export default function DesignC() {
   return (
@@ -17,7 +17,7 @@ export default function DesignC() {
         <DummyPhoto label="夕暮れ、訪問先へ向かう看護師の後ろ姿（全画面写真）" tone="night" className={s.heroBg} />
         <div className={s.shade} aria-hidden="true" />
         <header className={s.header}>
-          <Link href="/nursing-designs/c/" className={s.logo}>LUMINA<small>訪問看護ステーション</small></Link>
+          <Link href="/hp/nursing/c/" className={s.logo}>LUMINA<small>訪問看護ステーション</small></Link>
           <nav className={s.nav}>
             <a href="#story">私たちのこと</a>
             <a href="#services">できること</a>
@@ -110,7 +110,7 @@ export default function DesignC() {
           <p className={s.eyebrow}>RECRUIT</p>
           <h2 className={s.recruitTitle}>病院の外にも、<br />看護の仕事がある。</h2>
           <p>看護師・理学療法士・作業療法士を募集しています。まずは同行見学から。</p>
-          <Link href="/nursing/recruit/" className={s.btn}>採用情報を見る　→</Link>
+          <Link href="/hp/nursing/recruit/" className={s.btn}>採用情報を見る　→</Link>
         </div>
       </section>
 

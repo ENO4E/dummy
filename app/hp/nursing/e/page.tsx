@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Inter } from "next/font/google";
 import s from "./e.module.css";
-import DemoBar from "../../_nursing-shared/DemoBar";
-import DummyPhoto from "../../_nursing-shared/DummyPhoto";
-import { flow, jobs, services, station, voices } from "../../nursing/data";
+import DemoBar from "../_shared/DemoBar";
+import DummyPhoto from "../_shared/DummyPhoto";
+import { flow, jobs, services, station, voices } from "../_shared/data";
 
 export const metadata: Metadata = { title: "E案 Swiss" };
 
@@ -15,7 +15,7 @@ export default function DesignE() {
     <div className={`${s.site} ${inter.className}`}>
       <DemoBar current="e" />
       <header className={s.header}>
-        <Link href="/nursing-designs/e/" className={s.logo}>LUMINA®</Link>
+        <Link href="/hp/nursing/e/" className={s.logo}>LUMINA®</Link>
         <span className={s.meta}>訪問看護ステーション</span>
         <nav className={s.nav}>
           <a href="#services">01 できること</a>
@@ -110,7 +110,7 @@ export default function DesignE() {
             ))}
             <li className={s.small}>※ 給与はデモ用の例示です</li>
           </ul>
-          <Link href="/nursing/recruit/" className={s.btn}>採用情報を見る →</Link>
+          <Link href="/hp/nursing/recruit/" className={s.btn}>採用情報を見る →</Link>
         </div>
       </section>
 

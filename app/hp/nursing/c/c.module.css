@@ -1,10 +1,10 @@
 /* C案 Cinematic：全画面の写真＋白い大きな文字。夜の紺と白の対比 */
-.site { --navy: #0f1620; --sub: #8a96a6; background: #0f1620; color: #fff; min-height: 100vh; }
+.site { --navy: #1f1511; --sub: #ae998b; background: #1f1511; color: #fff; min-height: 100vh; }
 .site a { color: inherit; }
 
 .hero { position: relative; height: calc(100vh - 30px); min-height: 620px; overflow: hidden; display: flex; flex-direction: column; }
 .heroBg { position: absolute !important; inset: 0; border-radius: 0 !important; justify-content: flex-start !important; padding-top: 22vh !important; }
-.shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 22, 32, 0.55) 0%, rgba(15, 22, 32, 0.05) 35%, rgba(15, 22, 32, 0.85) 100%); pointer-events: none; }
+.shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(31, 21, 17, 0.5) 0%, rgba(31, 21, 17, 0.05) 35%, rgba(31, 21, 17, 0.88) 100%); pointer-events: none; }
 .header { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 24px 40px; gap: 16px; flex-wrap: wrap; }
 .logo { font-size: 1.3rem; font-weight: 800; letter-spacing: 0.35em; text-decoration: none; display: flex; align-items: baseline; gap: 12px; }
 .logo small { font-size: 0.7rem; letter-spacing: 0.15em; font-weight: 400; opacity: 0.75; }
@@ -25,7 +25,7 @@
 .h2 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.5; margin: 0 0 28px; font-weight: 800; }
 
 .story { max-width: 880px; margin: 0 auto; padding: 140px 24px 96px; text-align: center; }
-.lead { color: #c4ccd6; line-height: 2.2; margin: 0; }
+.lead { color: #dccdc1; line-height: 2.2; margin: 0; }
 
 .reel { padding: 0 0 120px; }
 .reelTrack { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 40px; padding: 0 40px 16px; scrollbar-width: thin; }
@@ -37,26 +37,26 @@
 .frame span { color: var(--sub); font-size: 0.88rem; line-height: 1.7; }
 .reelHint { text-align: center; color: var(--sub); font-size: 0.78rem; letter-spacing: 0.1em; margin: 24px 0 0; }
 
-.services { background: #f4f1ec; color: #16202b; padding: 120px 40px; }
+.services { background: #f4f1ec; color: #2e1f18; padding: 120px 40px; }
 .services > .eyebrow, .services > .h2 { text-align: center; }
 .services .eyebrow { color: #b4693a; }
 .svcGrid { max-width: 1120px; margin: 24px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: #ddd6cb; border: 1px solid #ddd6cb; }
 .svcGrid article { background: #f4f1ec; padding: 36px 28px; }
 .svcGrid span { font-family: ui-monospace, Menlo, monospace; color: #b4693a; font-size: 0.85rem; }
 .svcGrid h3 { margin: 12px 0 10px; font-size: 1.2rem; }
-.svcGrid p { margin: 0; color: #5d6773; line-height: 1.9; font-size: 0.92rem; }
+.svcGrid p { margin: 0; color: #6e5d52; line-height: 1.9; font-size: 0.92rem; }
 @media (max-width: 760px) { .services { padding: 80px 20px; } }
 
 .voice { position: relative; min-height: 70vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .voiceBg { position: absolute !important; inset: 0; border-radius: 0 !important; justify-content: flex-start !important; padding-top: 40px !important; }
-.shadeLight { position: absolute; inset: 0; background: rgba(15, 22, 32, 0.45); }
+.shadeLight { position: absolute; inset: 0; background: rgba(31, 21, 17, 0.4); }
 .voiceBody { position: relative; margin: 0; max-width: 820px; padding: 0 24px; text-align: center; }
 .voiceBody blockquote { margin: 0 0 20px; font-size: clamp(1.3rem, 3vw, 2.1rem); line-height: 1.8; font-weight: 700; }
 .voiceBody figcaption { opacity: 0.8; font-size: 0.9rem; }
 
 .flowSec { max-width: 1120px; margin: 0 auto; padding: 120px 24px; }
 .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
-.flow li { border-top: 1px solid #2b3747; padding-top: 20px; }
+.flow li { border-top: 1px solid #4a372c; padding-top: 20px; }
 .flow span { font-family: ui-monospace, Menlo, monospace; color: #f2b27c; font-size: 0.8rem; }
 .flow h3 { margin: 10px 0 8px; }
 .flow p { margin: 0; color: var(--sub); line-height: 1.8; font-size: 0.9rem; }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import styles from "../nursing.module.css";
 import Photo from "../Photo";
 import EntryForm from "./EntryForm";
-import { day, jobs, recruitPoints, recruitStats, selection } from "../data";
+import { day, jobs, recruitPoints, recruitStats, selection } from "../../_shared/data";
 
 export const metadata: Metadata = { title: "採用情報" };
 
@@ -27,7 +27,7 @@ export default function Recruit() {
           </div>
           <div className={styles.rHeroPhotos}>
             <Photo label="訪問前に準備をする看護師" tone="peach" />
-            <Photo label="先輩との同行訪問" tone="sky" />
+            <Photo label="先輩との同行訪問" tone="rose" />
           </div>
         </div>
       </section>
@@ -80,7 +80,7 @@ export default function Recruit() {
                 </li>
               ))}
             </ol>
-            <Photo label="利用者さん宅でタブレットに記録する様子" tone="sage" className={styles.dayPhoto} />
+            <Photo label="利用者さん宅でタブレットに記録する様子" tone="apricot" className={styles.dayPhoto} />
           </div>
         </div>
       </section>

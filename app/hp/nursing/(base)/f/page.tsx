@@ -1,7 +1,7 @@
 import Link from "next/link";
-import styles from "./nursing.module.css";
-import Photo from "./Photo";
-import { flow, news, services, station, voices } from "./data";
+import styles from "../nursing.module.css";
+import Photo from "../Photo";
+import { flow, news, services, station, voices } from "../../_shared/data";
 
 export default function NursingTop() {
   return (
@@ -37,7 +37,7 @@ export default function NursingTop() {
 
           <div className={styles.heroVisual}>
             <Photo label="利用者さんのご自宅で血圧を測る看護師" tone="peach" className={styles.heroPhotoMain} />
-            <Photo label="自転車で訪問に向かうスタッフ" tone="sage" className={styles.heroPhotoSub} />
+            <Photo label="自転車で訪問に向かうスタッフ" tone="apricot" className={styles.heroPhotoSub} />
             <div className={`${styles.floatCard} ${styles.floatA}`}>
               <span className={styles.floatIcon}>☎</span>
               <div>
@@ -79,7 +79,7 @@ export default function NursingTop() {
             </div>
             <div className={styles.aboutPhotos}>
               <Photo label="ご家族と談笑する看護師" tone="sand" />
-              <Photo label="リビングでのリハビリの様子" tone="sky" />
+              <Photo label="リビングでのリハビリの様子" tone="rose" />
             </div>
           </div>
         </div>
@@ -111,10 +111,10 @@ export default function NursingTop() {
             看護師・理学療法士・作業療法士・事務スタッフ、あわせて15名（デモ用の架空の人数）のチームです。
           </p>
           <div className={styles.gallery}>
-            <Photo label="朝のミーティング" tone="sage" className={styles.gWide} />
+            <Photo label="朝のミーティング" tone="apricot" className={styles.gWide} />
             <Photo label="事業所の休憩スペース" tone="sand" />
             <Photo label="訪問カバンの中身" tone="peach" />
-            <Photo label="スタッフの集合写真" tone="sky" className={styles.gWide} />
+            <Photo label="スタッフの集合写真" tone="rose" className={styles.gWide} />
           </div>
           <div className={styles.voices}>
             {voices.map((v) => (
@@ -153,7 +153,7 @@ export default function NursingTop() {
       {/* 採用バナー */}
       <section className={styles.section}>
         <div className={styles.inner}>
-          <Link href="/nursing/recruit/" className={styles.recruitBanner}>
+          <Link href="/hp/nursing/recruit/" className={styles.recruitBanner}>
             <div>
               <p className={styles.kicker}>Recruit</p>
               <h2>一緒に、地域の暮らしを支えませんか。</h2>

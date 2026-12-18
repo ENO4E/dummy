@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "./nursing.module.css";
-import { station } from "./data";
+import { station } from "../_shared/data";
+import DemoBar from "../_shared/DemoBar";
 
 export const metadata: Metadata = {
   title: { default: station.name, template: `%s | ${station.name}` },
@@ -9,19 +10,19 @@ export const metadata: Metadata = {
 };
 
 const nav = [
-  { href: "/nursing/#about", label: "訪問看護とは" },
-  { href: "/nursing/#services", label: "できること" },
-  { href: "/nursing/#team", label: "スタッフ" },
-  { href: "/nursing/#flow", label: "ご利用の流れ" },
+  { href: "/hp/nursing/f/#about", label: "訪問看護とは" },
+  { href: "/hp/nursing/f/#services", label: "できること" },
+  { href: "/hp/nursing/f/#team", label: "スタッフ" },
+  { href: "/hp/nursing/f/#flow", label: "ご利用の流れ" },
 ];
 
 export default function NursingLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className={styles.site}>
-      <div className={styles.demoBar}>このサイトは営業デモ用の架空の事業所サイトです（写真はすべてダミー）</div>
+      <DemoBar current="f" />
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <Link href="/nursing/" className={styles.logo}>
+          <Link href="/hp/nursing/f/" className={styles.logo}>
             <span className={styles.logoMark} aria-hidden="true">
               <svg viewBox="0 0 24 24">
                 <path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" />
@@ -39,7 +40,7 @@ export default function NursingLayout({ children }: { children: React.ReactNode 
                 {n.label}
               </Link>
             ))}
-            <Link href="/nursing/recruit/" className={styles.navRecruit}>
+            <Link href="/hp/nursing/recruit/" className={styles.navRecruit}>
               採用情報
             </Link>
           </nav>
@@ -62,7 +63,7 @@ export default function NursingLayout({ children }: { children: React.ReactNode 
               </li>
             ))}
             <li>
-              <Link href="/nursing/recruit/">採用情報</Link>
+              <Link href="/hp/nursing/recruit/">採用情報</Link>
             </li>
           </ul>
         </div>

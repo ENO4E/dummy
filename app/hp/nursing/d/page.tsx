@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Zen_Maru_Gothic } from "next/font/google";
 import s from "./d.module.css";
-import DemoBar from "../../_nursing-shared/DemoBar";
-import DummyPhoto from "../../_nursing-shared/DummyPhoto";
-import { flow, jobs, services, station, voices } from "../../nursing/data";
+import DemoBar from "../_shared/DemoBar";
+import DummyPhoto from "../_shared/DummyPhoto";
+import { flow, jobs, services, station, voices } from "../_shared/data";
 
 export const metadata: Metadata = { title: "D案 Organic" };
 
 const maru = Zen_Maru_Gothic({ weight: ["500", "700", "900"], subsets: ["latin"], preload: false, display: "swap" });
 
 const words = ["医療的ケア", "リハビリ", "ターミナルケア", "小児訪問看護", "精神科訪問看護", "24時間対応"];
-const svcColors = ["#ffe39a", "#c8ecd5", "#ffd3c8", "#d4e6ff"];
+const svcColors = ["#ffe39a", "#c8ecd5", "#ffd3c8", "#ffd9e0"];
 
 function Wave({ fill, flip = false }: { fill: string; flip?: boolean }) {
   return (
@@ -26,7 +26,7 @@ export default function DesignD() {
     <div className={`${s.site} ${maru.className}`}>
       <DemoBar current="d" />
       <header className={s.header}>
-        <Link href="/nursing-designs/d/" className={s.logo}>
+        <Link href="/hp/nursing/d/" className={s.logo}>
           <span className={s.logoSun} aria-hidden="true" />
           <span>
             <small>訪問看護ステーション</small>
@@ -58,7 +58,7 @@ export default function DesignD() {
         <div className={s.heroArt}>
           <div className={s.blobBack} aria-hidden="true" />
           <DummyPhoto label="お子さんと遊びながらケアをする看護師" tone="lemon" className={s.blobPhoto} />
-          <DummyPhoto label="笑顔のスタッフ" tone="sage" className={s.blobSmall} />
+          <DummyPhoto label="笑顔のスタッフ" tone="apricot" className={s.blobSmall} />
           <span className={`${s.sticker} ${s.st1}`}>24時間<br />あんしん</span>
           <span className={`${s.sticker} ${s.st2}`}>赤ちゃんから<br />お年寄りまで</span>
           <svg className={s.spark} viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2v36M2 20h36M7 7l26 26M33 7 7 33" /></svg>
@@ -92,7 +92,7 @@ export default function DesignD() {
         <div className={s.team}>
           {voices.map((v, i) => (
             <figure key={v.name} className={s.member}>
-              <DummyPhoto label={`${v.name}の写真`} tone={(["peach", "sky", "sage"] as const)[i]} className={s.memberPhoto} />
+              <DummyPhoto label={`${v.name}の写真`} tone={(["peach", "rose", "apricot"] as const)[i]} className={s.memberPhoto} />
               <figcaption>
                 <strong>{v.name}</strong>
                 <small>{v.years}</small>
@@ -131,7 +131,7 @@ export default function DesignD() {
               ))}
             </ul>
             <p className={s.small}>※ 給与はデモ用の例示です</p>
-            <Link href="/nursing/recruit/" className={s.btn}>採用情報をみる</Link>
+            <Link href="/hp/nursing/recruit/" className={s.btn}>採用情報をみる</Link>
           </div>
           <DummyPhoto label="みんなでピース！集合写真" tone="peach" className={s.recruitPhoto} />
         </div>
