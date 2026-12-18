@@ -3,7 +3,7 @@ import Link from "next/link";
 // 全デザイン案の最上部に出す、デモである旨と案の切り替え
 const ids = ["a", "b", "c", "d", "e", "f"] as const;
 
-export default function DemoBar({ current }: { current: (typeof ids)[number] }) {
+export default function DemoBar({ current }: { current?: (typeof ids)[number] }) {
   return (
     <div
       style={{
