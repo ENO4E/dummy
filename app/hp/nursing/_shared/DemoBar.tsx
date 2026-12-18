@@ -12,7 +12,7 @@ export default function DemoBar({ current }: { current: (typeof ids)[number] }) 
         position: "relative", zIndex: 50,
       }}
     >
-      <span>営業デモ用の架空の事業所サイト（写真はダミー）</span>
+      <span>営業デモ用の架空の事業所サイト（画像は仮のイラスト）</span>
       <span style={{ display: "flex", gap: 6 }}>
         <Link href="/hp/nursing/" style={{ color: "#bbb" }}>案の一覧</Link>
         {ids.map((id) => (

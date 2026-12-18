@@ -1,6 +1,8 @@
 # main に push されたら静的書き出し(npm run build → out/)し、out/ の中身を build ブランチの dist/ に置く。
-# サーバー(TaxPlan-org/php)の /web/deploy/dummy/ が Webhook で build ブランチを取り込み、
-# public_html/dummy.tax-plan.net/ に配置する(手順は TaxPlan-org/php の docs/deploy.md の 2-2d)
+# 最後のステップでサーバー(TaxPlan-org/php)の /web/deploy/dummy/ を直接呼び、build ブランチを
+# public_html/dummy.tax-plan.net/ に配置する(TaxPlan-org/php の docs/deploy.md の 2-4 の方式。kuniyosi と同じ)。
+# Webhook が配信されなくなったため切り替えた(2026-12-18)。Webhook と両方あると片方が 409 になるので、Webhook は外す。
+# 必要なもの: リポジトリの Secrets に DEPLOY_SECRET(サーバーの .env.deploy の DEPLOY_SECRET と同じ値)
 name: build
 
 on:
@@ -41,3 +43,13 @@ jobs:
           git add -A
           git commit -q -m "build ${GITHUB_SHA::7}"
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" build
+
+      - name: サーバーに配置(/web/deploy/dummy/)
+        env:
+          DEPLOY_SECRET: ${{ secrets.DEPLOY_SECRET }}
+        run: |
+          if [ -z "$DEPLOY_SECRET" ]; then
+            echo "::warning::Secrets に DEPLOY_SECRET が無いため、サーバーへの配置を飛ばしました(build ブランチは更新済み)"
+            exit 0
+          fi
+          curl -fsS -X POST https://tax-plan.net/web/deploy/dummy/ -H "Authorization: Bearer $DEPLOY_SECRET"

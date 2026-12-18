@@ -9,7 +9,7 @@ export default function Designs() {
         <p style={{ margin: 0, letterSpacing: "0.2em", fontSize: "0.8rem", fontWeight: 700, color: "#888" }}>DESIGN PROPOSALS</p>
         <h1 style={{ fontSize: "clamp(1.8rem, 4vw, 2.6rem)", margin: "8px 0 12px" }}>訪問看護HP　デザイン案（6案）</h1>
         <p style={{ color: "#666", margin: "0 0 40px", lineHeight: 1.9 }}>
-          内容（事業内容・できること・スタッフ・ご利用の流れ・採用）は共通で、デザインだけを変えています。写真はすべてダミーです。
+          内容（事業内容・できること・スタッフ・ご利用の流れ・採用）は共通で、デザインだけを変えています。画像は仮のイラストです（写真が用意できたら差し替えます）。
           <br />
           採用ページは <Link href="/hp/nursing/recruit/">/hp/nursing/recruit/</Link> です。
         </p>

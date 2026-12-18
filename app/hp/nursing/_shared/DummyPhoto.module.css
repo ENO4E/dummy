@@ -22,3 +22,6 @@
 .mono { background: linear-gradient(150deg, #f1e8de, #d7c5b2); }
 .night { background: linear-gradient(160deg, #5a3d2b, #22160f 70%); color: rgba(255, 255, 255, 0.55); }
 .night::before { opacity: 0.12; }
+
+/* 仮のイラスト。枠いっぱいに表示する */
+.img { position: absolute !important; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }

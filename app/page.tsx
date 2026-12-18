@@ -21,7 +21,7 @@ const demos = [
     label: "Website",
     title: "訪問看護のホームページ（F案・採用ページ）",
     text: "訪問看護ステーションの公開サイト。事業内容・スタッフの雰囲気・ご利用の流れと採用情報。",
-    tags: ["2ページ", "採用ページ", "写真はダミー"],
+    tags: ["2ページ", "採用ページ", "仮イラスト"],
     accent: "teal",
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
