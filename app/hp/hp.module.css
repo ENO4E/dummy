@@ -1,0 +1,65 @@
+/* /hp/ のデモ一覧(トップページと同じ見た目の系統) */
+.page {
+  --teal: #14b8a6;
+  --blue: #3b82f6;
+  --card-bg: rgba(255, 255, 255, 0.72);
+  --card-border: rgba(15, 23, 42, 0.08);
+  --row-bg: rgba(15, 23, 42, 0.03);
+  position: relative; min-height: 100vh; padding: 40px 16px 48px; overflow: hidden; background: #f6f8fb;
+}
+@media (prefers-color-scheme: dark) {
+  .page { --card-bg: rgba(24, 30, 40, 0.7); --card-border: rgba(255, 255, 255, 0.08); --row-bg: rgba(255, 255, 255, 0.04); background: #0b0f15; }
+}
+.glow {
+  position: absolute; inset: -20%; pointer-events: none; filter: blur(40px);
+  background:
+    radial-gradient(35% 35% at 20% 25%, rgba(20, 184, 166, 0.2), transparent 70%),
+    radial-gradient(35% 35% at 80% 70%, rgba(59, 130, 246, 0.2), transparent 70%),
+    radial-gradient(30% 30% at 50% 50%, rgba(245, 158, 11, 0.12), transparent 70%);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+@keyframes drift { to { transform: translate(3%, -2%) rotate(4deg); } }
+.wrap { position: relative; max-width: 1200px; margin: 0 auto; }
+.back { font-size: 0.85rem; color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--teal); }
+.head { text-align: center; margin: 16px 0 36px; }
+.title {
+  margin: 0 0 12px; font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800;
+  background: linear-gradient(90deg, var(--teal), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lead { margin: 0 auto; max-width: 560px; color: var(--muted); word-break: auto-phrase; text-wrap: balance; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; align-items: start; }
+.card {
+  display: flex; flex-direction: column; padding: 26px; border: 1px solid var(--card-border); border-radius: 20px;
+  background: var(--card-bg); backdrop-filter: blur(12px); color: var(--text);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.cardHead { display: flex; gap: 14px; align-items: center; }
+.icon { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 14px; background: rgba(20, 184, 166, 0.14); color: var(--teal); }
+.icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); }
+.cardTitle { margin: 2px 0 0; font-size: 1.25rem; }
+.cardText { margin: 14px 0 18px; color: var(--muted); font-size: 0.9rem; }
+
+.designs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.design {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; text-decoration: none; color: inherit;
+  background: var(--row-bg); border: 1px solid transparent; transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+.design:hover, .design:focus-visible { transform: translateX(4px); border-color: var(--dc); background: color-mix(in srgb, var(--dc) 10%, transparent); outline: none; }
+.badge {
+  flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 800;
+  background: var(--dc); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+.dText { display: flex; flex-direction: column; min-width: 0; line-height: 1.4; flex: 1; }
+.dText strong { font-size: 0.92rem; }
+.dText small { font-size: 0.76rem; color: var(--muted); }
+.go { color: var(--muted); transition: transform 0.2s, color 0.2s; }
+.design:hover .go { transform: translateX(4px); color: var(--dc); }
+.extra { margin-top: 14px; align-self: flex-start; font-size: 0.85rem; font-weight: 700; color: var(--teal); text-decoration: none; }
+.extra:hover { text-decoration: underline; }
+.domain { text-align: center; margin-top: 40px; font-size: 0.8rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .glow, .card { animation: none; } }

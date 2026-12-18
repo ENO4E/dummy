@@ -8,16 +8,19 @@ export default function DummyPhoto({
   label,
   tone = "apricot",
   className = "",
+  cool = false,
 }: {
   label: string;
   tone?: Tone;
   className?: string;
   hideLabel?: boolean;
+  /** 寒色系の案で使う色違いのイラストにする */
+  cool?: boolean;
 }) {
   return (
     <figure className={`${styles.photo} ${styles[tone]} ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={illustrationFor(label)} alt={label} className={styles.img} loading="lazy" />
+      <img src={illustrationFor(label, cool)} alt={label} className={styles.img} loading="lazy" />
     </figure>
   );
 }
