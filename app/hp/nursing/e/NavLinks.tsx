@@ -9,6 +9,8 @@ const items = [
   { href: "/hp/nursing/e/about/", no: "02", label: "ステーション" },
   { href: "/hp/nursing/e/staff/", no: "03", label: "スタッフ" },
   { href: "/hp/nursing/e/flow/", no: "04", label: "ご利用の流れ" },
+  { href: "/hp/nursing/e/news/", no: "05", label: "お知らせ" },
+  { href: "/hp/nursing/e/contact/", no: "06", label: "お問い合わせ" },
 ];
 
 // ホバーで文字が下から入れ替わる。今いるページには青い四角を付ける

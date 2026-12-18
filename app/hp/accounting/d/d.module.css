@@ -398,3 +398,173 @@
   .heroStamp, .secSeal, .ctaSeal, .on .secSeal, .on .ctaSeal { animation: none; opacity: 1; transform: rotate(-6deg); }
   .site *, .site *::after { transition: none !important; }
 }
+
+/* ===== 演出の追加（プレミアム）：襖が開くページ遷移・読み進めの朱線・金箔・筆の一閃・墨がにじむホバー ===== */
+/* ページ遷移：落款が押され、襖が左右に開く */
+.fusuma { position: fixed; inset: 0; z-index: 90; display: flex; pointer-events: none; animation: fusumaEnd 0s linear 1.7s forwards; }
+@keyframes fusumaEnd { to { visibility: hidden; } }
+.fusumaL, .fusumaR {
+  position: relative; flex: 1;
+  background:
+    linear-gradient(rgba(168, 138, 78, 0.08) 1px, transparent 1px) 0 0 / 100% 25%,
+    linear-gradient(90deg, rgba(168, 138, 78, 0.08) 1px, transparent 1px) 0 0 / 33.4% 100%,
+    radial-gradient(ellipse at 30% 20%, #fbf7ee, var(--washi) 60%, var(--washi2));
+  animation: fusumaL 1.05s cubic-bezier(0.7, 0, 0.2, 1) 0.6s forwards;
+}
+.fusumaL { border-right: 5px solid var(--sumi2); box-shadow: inset -10px 0 0 var(--washi2), inset -11px 0 0 var(--kin); }
+.fusumaR { border-left: 5px solid var(--sumi2); box-shadow: inset 10px 0 0 var(--washi2), inset 11px 0 0 var(--kin); animation-name: fusumaR; }
+.fusumaL::after, .fusumaR::after { content: ""; position: absolute; top: 50%; width: 26px; height: 46px; margin-top: -23px; border-radius: 50%; background: radial-gradient(ellipse, var(--sumi2) 0 38%, var(--kin) 40% 52%, transparent 54%); }
+.fusumaL::after { right: 34px; }
+.fusumaR::after { left: 34px; }
+@keyframes fusumaL { to { transform: translateX(-102%); } }
+@keyframes fusumaR { to { transform: translateX(102%); } }
+.fusumaSeal { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 84px; height: 84px; margin: -42px 0 0 -42px; background: var(--shu); color: var(--washi); font-family: var(--fude), serif; font-size: 2.4rem; border-radius: 8px; box-shadow: inset 0 0 0 3px var(--shu), inset 0 0 0 6px rgba(243, 237, 224, 0.6); opacity: 0; animation: fusumaSeal 0.95s cubic-bezier(0.3, 1.4, 0.5, 1) 0.05s forwards; }
+@keyframes fusumaSeal {
+  0% { opacity: 0; transform: scale(2.4) rotate(-14deg); }
+  40% { opacity: 1; transform: scale(1) rotate(-6deg); }
+  70% { opacity: 1; transform: scale(1) rotate(-6deg); }
+  100% { opacity: 0; transform: scale(0.9) rotate(-6deg); }
+}
+.pageIn { animation: pageIn 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.75s both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* 読み進めた分だけ、上端に朱の線が伸びる（スクロール連動。対応ブラウザのみ） */
+.progress { position: fixed; left: 0; right: 0; top: 0; z-index: 95; height: 3px; pointer-events: none; background: linear-gradient(90deg, var(--shu2), var(--shu) 70%, var(--kin)); transform: scaleX(0); transform-origin: left; display: none; }
+@supports (animation-timeline: scroll()) {
+  .progress { display: block; animation: progress linear both; animation-timeline: scroll(root); }
+}
+@keyframes progress { to { transform: scaleX(1); } }
+
+/* 舞い落ちる金箔 */
+.kinpaku { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.kinpaku i {
+  position: absolute; top: -24px; left: var(--x); width: var(--s); height: var(--s);
+  background: linear-gradient(135deg, #f0dfa6, var(--kin) 55%, #e6cf8f);
+  clip-path: polygon(12% 0, 100% 18%, 84% 100%, 0 76%);
+  opacity: 0; animation: maiochi var(--t) linear var(--d) infinite;
+}
+@keyframes maiochi {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg) rotateX(0deg); }
+  10% { opacity: 0.85; }
+  50% { transform: translate(var(--r), 360px) rotate(180deg) rotateX(180deg); }
+  88% { opacity: 0.55; }
+  100% { opacity: 0; transform: translate(0, 760px) rotate(400deg) rotateX(360deg); }
+}
+
+/* ヒーロー下の筆の一閃 */
+.fude { position: absolute; left: 4%; right: 4%; bottom: 26px; width: 92%; height: 40px; z-index: -1; overflow: visible; }
+.fude path { fill: none; stroke: var(--shu); stroke-width: 5; stroke-linecap: round; opacity: 0.55; stroke-dasharray: 1300; stroke-dashoffset: 1300; animation: draw 1.8s cubic-bezier(0.7, 0, 0.2, 1) 3.1s forwards; }
+
+/* 墨がにじむホバー（業務カード・コラム） */
+.svcCard { overflow: hidden; isolation: isolate; }
+.svcCard::before, .colCard::before { content: ""; position: absolute; z-index: -1; right: -30%; bottom: -60%; width: 110%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(179, 58, 38, 0.12), rgba(30, 27, 24, 0.06) 45%, transparent 68%); transform: scale(0); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.svcCard:hover::before, .colCard:hover::before { transform: scale(1.5); }
+
+.moreRight { display: flex; width: max-content; max-width: 100%; margin-left: auto; }
+.svc + .moreRight, .news + .moreRight { margin-top: 28px; }
+
+/* ===== 下層：業務のご案内・顧問料 ===== */
+.svcRows { display: grid; gap: 0; border-top: 1px solid var(--sumi); }
+.svcRow { position: relative; display: grid; grid-template-columns: 90px 1fr 220px; gap: 28px; align-items: center; padding: 34px 8px; border-bottom: 1px solid var(--line); transition: background 0.4s; }
+.svcRow:hover { background: rgba(255, 255, 255, 0.45); }
+.svcRowNo { font-family: var(--fude), serif; font-size: 4.2rem; line-height: 1; color: var(--shu); text-align: center; transition: transform 0.8s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.svcRow:hover .svcRowNo { transform: rotate(-10deg) scale(1.1); }
+.svcRowBody h3 { margin: 0 0 4px; font-size: 1.4rem; font-weight: 700; letter-spacing: 0.08em; }
+.svcRowSum { margin: 0 0 8px; color: var(--shu); font-size: 0.95rem; }
+.svcRowBody p { margin: 0 0 10px; font-size: 0.92rem; }
+.svcRowBody ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.svcRowBody li { font-size: 0.8rem; padding: 2px 12px; border: 1px solid var(--line); background: var(--washi); transition: border-color 0.3s, color 0.3s; }
+.svcRow:hover .svcRowBody li { border-color: var(--shu); }
+.svcRowImg { height: 150px; border-radius: 50%; box-shadow: 0 0 0 6px var(--washi), 0 0 0 7px var(--line); filter: sepia(0.25) saturate(0.85); transition: transform 0.8s ease, filter 0.8s; }
+.svcRow:hover .svcRowImg { transform: scale(1.05) rotate(2deg); filter: none; }
+.includedTitle { margin: 0 0 10px; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.1em; }
+.vows .vowsTight { grid-template-columns: 4.2em 1fr; }
+.vowsTight > span:last-child { grid-column: 2; }
+
+.koyomi { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin: 28px 0 8px; border-top: 1px solid var(--sumi); border-left: 1px solid var(--line); }
+.koyomiItem { position: relative; display: grid; justify-items: center; gap: 6px; padding: 20px 8px 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; opacity: 0; transition: background 0.4s; }
+.koyomi.on .koyomiItem { animation: moji 0.8s ease forwards; }
+.koyomiItem:hover { background: var(--sumi); color: var(--washi); }
+.koyomiName { writing-mode: vertical-rl; font-family: var(--fude), serif; font-size: 1.5rem; letter-spacing: 0.12em; min-height: 4.4em; transition: color 0.4s; }
+.koyomiItem:hover .koyomiName { color: #e88a74; }
+.koyomiNum { font-size: 0.72rem; color: var(--nezumi); letter-spacing: 0.1em; }
+.koyomiText { font-size: 0.78rem; line-height: 1.6; }
+.koyomiItem:hover .koyomiNum { color: #b9ad97; }
+.sumiBg .flow p { color: #b9ad97; }
+.sumiBg .flowLine path { stroke: var(--kin); }
+.sumiBg .flowNum { color: var(--sumi); }
+
+.nextCard { position: relative; display: grid; gap: 6px; height: 100%; box-sizing: border-box; padding: 36px 30px; text-decoration: none; border: 1px solid var(--sumi); background: var(--washi); overflow: hidden; isolation: isolate; transition: color 0.5s; }
+.nextCard::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sumi); clip-path: circle(0% at 100% 100%); transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.2, 1); }
+.site .nextCard:hover { color: var(--washi); }
+.nextCard:hover::before { clip-path: circle(150% at 100% 100%); }
+.nextKanji { position: absolute; right: 12px; bottom: -22px; font-family: var(--fude), serif; font-size: 7rem; line-height: 1; color: rgba(179, 58, 38, 0.25); transition: transform 1s ease, color 0.5s; }
+.nextCard:hover .nextKanji { transform: rotate(-8deg) scale(1.1); color: rgba(179, 58, 38, 0.6); }
+.nextEn { font-family: Georgia, serif; font-style: italic; color: var(--kin); letter-spacing: 0.2em; font-size: 0.85rem; }
+.nextCard strong { font-size: 1.3rem; letter-spacing: 0.08em; }
+.nextCard span:last-child { font-size: 0.9rem; opacity: 0.8; }
+
+/* ===== 下層：お知らせ・コラム ===== */
+.seminar { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; }
+.seminarImg { height: 320px; border-radius: 2px; box-shadow: 12px 12px 0 rgba(243, 237, 224, 0.12); filter: sepia(0.2) saturate(0.85); }
+.seminarBody h3 { margin: 0 0 18px; font-size: 1.45rem; letter-spacing: 0.06em; }
+.seminarDl { margin: 0 0 26px; border-top: 1px solid rgba(243, 237, 224, 0.25); }
+.seminarDl > div { display: grid; grid-template-columns: 4em 1fr; gap: 12px; padding: 10px 2px; border-bottom: 1px dashed rgba(243, 237, 224, 0.2); font-size: 0.92rem; }
+.seminarDl dt { color: var(--kin); letter-spacing: 0.2em; }
+.seminarDl dd { margin: 0; }
+
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.columns > * { display: flex; }
+.colCard { position: relative; flex: 1; padding: 30px 28px 26px; background: rgba(255, 255, 255, 0.45); border: 1px solid var(--line); overflow: hidden; isolation: isolate; transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.5s, border-color 0.5s; }
+.colCard:hover { transform: translateY(-6px) rotate(-0.4deg); border-color: var(--shu); box-shadow: 10px 10px 0 var(--washi2); }
+.colKanji { position: absolute; right: 10px; top: -14px; z-index: -1; font-family: var(--fude), serif; font-size: 6.5rem; line-height: 1; color: rgba(30, 27, 24, 0.07); transition: color 0.6s, transform 1s ease; }
+.colCard:hover .colKanji { color: rgba(179, 58, 38, 0.2); transform: rotate(-8deg); }
+.colMeta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 0 0 12px; font-size: 0.78rem; color: var(--nezumi); }
+.colCard h3 { margin: 0 0 10px; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.04em; line-height: 1.6; }
+.colCard p { margin: 0 0 16px; font-size: 0.9rem; color: var(--sumi2); }
+.colRead { position: relative; display: inline-block; font-size: 0.85rem; letter-spacing: 0.1em; color: var(--shu); }
+.colRead::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 100%; height: 1px; background: var(--shu); transform: scaleX(0.3); transform-origin: left; transition: transform 0.5s ease; }
+.colCard:hover .colRead::after { transform: scaleX(1); }
+
+.voices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.voices > .small { grid-column: 1 / -1; margin: 0; }
+.voice { position: relative; height: 100%; box-sizing: border-box; margin: 0; padding: 40px 26px 24px; background: var(--washi); border: 1px solid var(--line); transition: transform 0.5s, box-shadow 0.5s; }
+.voice:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -22px rgba(30, 27, 24, 0.6); }
+.voiceMark { position: absolute; left: 14px; top: -6px; font-family: var(--fude), serif; font-size: 3.6rem; line-height: 1; color: var(--shu); transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.voice:hover .voiceMark { transform: translateY(-6px) rotate(-8deg); }
+.voice blockquote { margin: 0 0 14px; font-size: 0.92rem; line-height: 2; }
+.voice figcaption { text-align: right; font-size: 0.82rem; color: var(--nezumi); letter-spacing: 0.08em; }
+
+.closing { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 56px; align-items: center; }
+.closingTitle h2 { margin: 0; display: flex; flex-direction: row-reverse; gap: 0.2em; font-family: var(--fude), serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; letter-spacing: 0.1em; }
+
+@media (max-width: 960px) {
+  .svcRow { grid-template-columns: 70px 1fr; }
+  .svcRowImg { display: none; }
+  .koyomi { grid-template-columns: repeat(4, 1fr); }
+  .seminar, .voices { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .fusumaL::after { right: 16px; }
+  .fusumaR::after { left: 16px; }
+  .fude { bottom: 14px; }
+  .moreRight { margin-left: 0; }
+  .svcRow { grid-template-columns: 1fr; gap: 10px; padding: 26px 4px; }
+  .svcRowNo { text-align: left; font-size: 3rem; }
+  .koyomi { grid-template-columns: repeat(3, 1fr); }
+  .koyomiName { font-size: 1.25rem; }
+  .koyomiText { font-size: 0.72rem; }
+  .columns { grid-template-columns: 1fr; }
+  .seminarImg { height: 220px; }
+  .closing { grid-template-columns: 1fr; gap: 24px; justify-items: center; }
+  .nextCard { padding: 28px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fusuma { display: none; }
+  .pageIn { animation: none; }
+  .progress { display: none; }
+  .kinpaku { display: none; }
+  .fude path { animation: none; stroke-dashoffset: 0; }
+  .koyomiItem, .koyomi.on .koyomiItem { animation: none; opacity: 1; }
+  .nextCard::before { transition: none; }
+}

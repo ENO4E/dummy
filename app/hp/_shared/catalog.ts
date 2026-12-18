@@ -19,7 +19,7 @@ export const industries: Industry[] = [
     en: "Accounting Office",
     text: "税務顧問・決算申告・会社設立・相続まで。信頼感と相談しやすさを伝える会計事務所のサイト。",
     designs: [
-      { id: "a", name: "Clean Green", text: "白と緑の定番レイアウト。4ページ構成", color: "#1f7a6b" },
+      { id: "a", name: "Clean Green", text: "白と緑の爽やかな定番デザイン", color: "#1f7a6b" },
       { id: "b", name: "Navy Prestige", text: "紺と金・明朝体の格調高いデザイン", color: "#1c2b4a" },
       { id: "c", name: "Startup Gradient", text: "グラデーションとガラス風カード。創業支援向け", color: "#6d4dff" },
       { id: "d", name: "Wa Modern", text: "和紙と墨の和モダン。相続・事業承継向け", color: "#7a2e1f" },
@@ -33,7 +33,7 @@ export const industries: Industry[] = [
     text: "看護師がご自宅に伺う訪問看護ステーションのサイト。暖色系3案と、若い世代向けのクール系2案。",
     extra: { href: "/hp/nursing/recruit/", label: "採用ページ" },
     designs: [
-      { id: "a", name: "Editorial", text: "暖色系。明朝体の落ち着いた定型レイアウト", color: "#8a6f4e" },
+      { id: "a", name: "Editorial", text: "暖色系。明朝体の落ち着いたエディトリアル", color: "#8a6f4e" },
       { id: "b", name: "Bento Cool", text: "クール系・若者向け。タイル状のポップなUI", color: "#3b6cff" },
       { id: "c", name: "Cinematic", text: "暖色系。全画面のイラストと夕暮れの色", color: "#5a2a17" },
       { id: "d", name: "Organic", text: "暖色系。やわらかい曲線と丸文字", color: "#e0a400" },
@@ -46,7 +46,7 @@ export const industries: Industry[] = [
     en: "Construction",
     text: "建築・土木・リフォームを手がける建設会社のサイト。全案クール系で、施工実績と現場の力強さを伝える。",
     designs: [
-      { id: "a", name: "Steel Industrial", text: "黒×シアンの定型的なコーポレートサイト", color: "#0891b2" },
+      { id: "a", name: "Steel Industrial", text: "黒×シアンの重厚なコーポレートサイト", color: "#0891b2" },
       { id: "b", name: "Architect", text: "白とスレートの細い線、建築事務所風", color: "#475569" },
       { id: "c", name: "Stone & Forest", text: "石と森の青緑、やさしい工務店", color: "#2f7d73" },
       { id: "d", name: "Civil Blue", text: "信頼の青と数字。土木・公共工事向け", color: "#1d4ed8" },
@@ -59,9 +59,9 @@ export const industryById = (id: IndustryId) => industries.find((i) => i.id === 
 
 // 価格帯。A〜E の順に安い→高い。各案のクオリティ(動き・ページ数)もこれに合わせてある。金額は税別の目安
 export const tiers = {
-  a: { name: "エコノミー", price: "約15万円〜", note: "テンプレート型・動きなし" },
-  b: { name: "ライト", price: "約25万円〜", note: "1ページ・控えめな動き" },
-  c: { name: "スタンダード", price: "約40万円〜", note: "1ページ・スクロール演出" },
-  d: { name: "ハイ", price: "約60万円〜", note: "リッチな演出＋下層2ページ" },
-  e: { name: "プレミアム", price: "約90万円〜", note: "フル演出＋下層3〜4ページ" },
+  a: { name: "スタンダード", price: "約50万円〜", note: "スクロール演出＋下層2ページ" },
+  b: { name: "アドバンス", price: "約65万円〜", note: "スクロール演出＋下層3ページ" },
+  c: { name: "ハイ", price: "約80万円〜", note: "凝った演出＋下層3ページ" },
+  d: { name: "プレミアム", price: "約100万円〜", note: "リッチな演出＋下層4ページ" },
+  e: { name: "フラッグシップ", price: "約130万円〜", note: "フル演出＋下層5ページ以上" },
 } as const;

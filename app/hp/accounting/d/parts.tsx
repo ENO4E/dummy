@@ -18,6 +18,22 @@ export function Tate({ text, base = 0, step = 110, className = "" }: { text: str
   );
 }
 
+type V = CSSProperties & Record<`--${string}`, string | number>;
+
+// 舞い落ちる金箔（ヒーローと下層の見出しの飾り）
+export function Kinpaku({ n = 16 }: { n?: number }) {
+  return (
+    <div className={s.kinpaku} aria-hidden="true">
+      {Array.from({ length: n }, (_, i) => (
+        <i
+          key={i}
+          style={{ "--x": `${(i * 53 + 7) % 100}%`, "--d": `${(i * 1.7) % 11}s`, "--t": `${11 + (i % 5) * 2.5}s`, "--s": `${5 + (i % 4) * 3}px`, "--r": `${(i % 2 ? 1 : -1) * (30 + (i % 3) * 20)}px` } as V}
+        />
+      ))}
+    </div>
+  );
+}
+
 export function SecHead({ ja, en }: { ja: string; en: string }) {
   return (
     <InView className={s.secHead} onClass={s.on}>
@@ -35,6 +51,7 @@ export function PageHero({ title, en, kicker, lead, crumb }: { title: string; en
       <div className={s.seigaiha} aria-hidden="true" />
       <div className={`${s.ink} ${s.ink1}`} aria-hidden="true" />
       <div className={`${s.ink} ${s.ink2}`} aria-hidden="true" />
+      <Kinpaku n={10} />
       <div className={s.pageHeroInner}>
         <div>
           <p className={s.crumb}>

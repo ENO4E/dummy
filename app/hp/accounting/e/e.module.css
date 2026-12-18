@@ -489,3 +489,102 @@
   .pipe li { animation: none !important; opacity: 1; transform: none; }
   .site *, .site *::before { transition: none !important; }
 }
+
+/* ===== 仕上げの追加（フラッグシップ）：ポインタのオーラ・3Dで傾くカード・読み進めのバー・ナビの現在地 ===== */
+/* ポインタについてくる光 */
+.aura { position: fixed; left: 0; top: 0; z-index: 5; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(34, 211, 238, 0.1), rgba(52, 211, 153, 0.05) 35%, transparent 65%); mix-blend-mode: screen; opacity: 0; transition: opacity 0.5s; will-change: transform; }
+@media (hover: none) { .aura { display: none; } }
+
+/* 読み進めた分だけ、上端にネオンのバーが伸びる（スクロール連動。対応ブラウザのみ） */
+.progress { position: fixed; left: 0; right: 0; top: 0; z-index: 95; height: 3px; pointer-events: none; background: linear-gradient(90deg, var(--em), var(--cy), var(--vi)); box-shadow: 0 0 12px var(--cy); transform: scaleX(0); transform-origin: left; display: none; }
+@supports (animation-timeline: scroll()) {
+  .progress { display: block; animation: progressBar linear both; animation-timeline: scroll(root); }
+}
+@keyframes progressBar { to { transform: scaleX(1); } }
+
+/* 3Dで傾くカード（--rx, --ry は SpotLight が渡す） */
+.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform 0.25s ease-out, border-color 0.3s, box-shadow 0.3s; }
+.tilt:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); }
+
+/* ナビの現在地 */
+.nav a.navOn { color: var(--text); position: relative; }
+.nav a.navOn::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--em), var(--cy)); box-shadow: 0 0 10px var(--cy); animation: navOn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: left; }
+@keyframes navOn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.moreRow { display: flex; flex-wrap: wrap; gap: 12px; }
+.statNote { margin: 10px 0 0; font-family: var(--mono), monospace; font-size: 0.7rem; color: var(--sub); }
+
+/* ===== 下層：導入事例 ===== */
+.cases { display: grid; gap: 28px; }
+.caseCard { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 32px; align-items: center; padding: 22px; }
+.caseFlip .caseImg { order: 2; }
+.caseImg { height: 100%; min-height: 320px; border-radius: 12px; }
+.caseBody h3 { font-size: 1.4rem; line-height: 1.5; margin: 0 0 10px; }
+.caseBody > p { margin: 0 0 18px; }
+.ba { padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: #070b17; display: grid; gap: 10px; }
+.baTitle { margin: 0 !important; font-family: var(--mono), monospace; font-size: 0.72rem !important; color: var(--cy) !important; }
+.baRow { display: grid; grid-template-columns: 4.6em 1fr 4.6em; gap: 12px; align-items: center; font-family: var(--mono), monospace; font-size: 0.72rem; color: var(--sub); }
+.baRow b { text-align: right; font-family: var(--grotesk), sans-serif; font-size: 1rem; color: var(--text); }
+.baRow b.up { color: var(--em); text-shadow: 0 0 10px rgba(52, 211, 153, 0.6); }
+.baTrack { height: 10px; border-radius: 6px; background: #1b2647; overflow: hidden; }
+.baTrack i { display: block; height: 100%; width: var(--p); border-radius: 6px; background: linear-gradient(90deg, var(--em), var(--cy)); box-shadow: 0 0 12px rgba(34, 211, 238, 0.6); transform: scaleX(0); transform-origin: left; }
+.baTrack .baBefore { background: linear-gradient(90deg, #3a4670, #59668f); box-shadow: none; }
+.ba.on .baTrack i { animation: meter 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d) forwards; }
+.caseVoice { margin: 16px 0 0 !important; padding-left: 14px; border-left: 2px solid var(--em); color: var(--text) !important; font-size: 0.88rem; }
+
+.hbars { display: grid; gap: 12px; }
+.hbar { display: grid; grid-template-columns: 7.5em 1fr 3em; gap: 12px; align-items: center; font-size: 0.85rem; }
+.hbar b { font-family: var(--grotesk), sans-serif; text-align: right; color: var(--cy); }
+.hbarTrack { height: 18px; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 10%); }
+.hbarTrack i { display: block; height: 100%; width: var(--p); border-radius: 4px; background: linear-gradient(90deg, rgba(129, 140, 248, 0.6), var(--cy)); box-shadow: 0 0 14px rgba(34, 211, 238, 0.35); transform: scaleX(0); transform-origin: left; transition: filter 0.3s; }
+.hbars.on .hbarTrack i { animation: meter 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d) forwards; }
+.hbar:hover .hbarTrack i { filter: brightness(1.4); }
+
+/* ===== 下層：お知らせ・コラム ===== */
+.feature { display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: center; padding: 22px; }
+.featureImg { height: 100%; min-height: 340px; border-radius: 12px; }
+.featureBody h3 { font-size: 1.4rem; line-height: 1.5; margin: 0 0 12px; }
+.featureBody > p { margin: 0 0 18px; }
+.featureDl { margin: 0 0 24px; border-top: 1px dashed var(--line); }
+.featureDl > div { display: grid; grid-template-columns: 6em 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 0.9rem; }
+.featureDl dt { font-family: var(--mono), monospace; font-size: 0.75rem; color: var(--em); }
+.featureDl dd { margin: 0; }
+.liveTag { display: inline-flex; align-items: center; gap: 6px; color: var(--em); border-color: rgba(52, 211, 153, 0.5); }
+.liveDot { width: 6px; height: 6px; border-radius: 50%; background: var(--em); box-shadow: 0 0 8px var(--em); animation: pulse 1.2s ease-in-out infinite; }
+
+.posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.posts > * { display: flex; }
+.post { display: flex; flex-direction: column; padding: 16px 16px 20px; }
+.postImg { height: 170px; border-radius: 10px; margin: 0 0 16px; }
+.postImg img { transition: transform 0.8s ease, filter 0.6s; }
+.post:hover .postImg img { transform: scale(1.08); filter: saturate(1) brightness(0.9); }
+.post h3 { font-size: 1.05rem; line-height: 1.6; }
+.postFoot { display: flex; justify-content: space-between; align-items: center; margin-top: auto !important; padding-top: 14px; font-family: var(--mono), monospace; font-size: 0.75rem !important; }
+.postMore { color: var(--em); transition: transform 0.3s, text-shadow 0.3s; }
+.post:hover .postMore { transform: translateX(4px); text-shadow: 0 0 10px var(--em); }
+
+.cron ul { gap: 14px; }
+.cron li { display: grid; grid-template-columns: 4.2em 1fr; gap: 6px 12px; }
+.cron li .meter { grid-column: 1 / -1; }
+.cronJob { font-size: 0.82rem; }
+
+@media (max-width: 960px) {
+  .caseCard, .feature { grid-template-columns: 1fr; }
+  .caseFlip .caseImg { order: 0; }
+  .caseImg, .featureImg { min-height: 0; height: 240px; }
+  .posts { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .caseCard, .feature { padding: 14px; gap: 20px; }
+  .caseBody h3, .featureBody h3 { font-size: 1.2rem; }
+  .baRow { grid-template-columns: 4.2em 1fr 4em; gap: 8px; }
+  .hbar { grid-template-columns: 6.5em 1fr 2.6em; gap: 8px; }
+  .featureDl > div { grid-template-columns: 5em 1fr; }
+  .posts { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aura, .progress { display: none; }
+  .tilt, .tilt:hover { transform: none; }
+  .nav a.navOn::after, .liveDot { animation: none; }
+  .baTrack i, .hbarTrack i { animation: none !important; transform: none; }
+}

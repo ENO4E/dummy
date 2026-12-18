@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk, Zen_Kaku_Gothic_New } from "next/font/google";
+import Link from "next/link";
 import s from "./c.module.css";
-import DemoBar from "../../_shared/DemoBar";
 import Reveal from "../../_shared/Reveal";
 import CountUp from "../../_shared/CountUp";
 import Illust from "../../_shared/Illust";
 import Tilt from "./Tilt";
-import { flow, news, office, prices, services, stats, strengths } from "../_shared/data";
+import HeroGlow from "./HeroGlow";
+import { RiseLine, base } from "./parts";
+import { flow, news, prices, services, stats, strengths } from "../_shared/data";
 
 export const metadata: Metadata = { title: "C案 Startup Gradient | ソラノ会計事務所（デモ）" };
-
-const grotesk = Space_Grotesk({ weight: ["500", "700"], subsets: ["latin"], variable: "--font-display" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const zen = Zen_Kaku_Gothic_New({ weight: ["400", "500", "700", "900"], subsets: ["latin"], preload: false, display: "swap" });
 
 const icons = ["📊", "🧾", "🚀", "🌱", "☁️", "💴"];
 // 創業支援を先頭に並べ替える
@@ -28,46 +25,23 @@ const startupSteps = [
 
 export default function DesignC() {
   return (
-    <div className={`${s.site} ${zen.className} ${grotesk.variable} ${inter.variable}`}>
-      <DemoBar industry="accounting" current="c" />
-
-      <div className={s.aurora} aria-hidden="true">
-        <span className={s.blob1} />
-        <span className={s.blob2} />
-        <span className={s.blob3} />
-      </div>
-
-      <header className={s.header}>
-        <a href="#top" className={s.logo}>
-          <span className={s.logoMark} aria-hidden="true" />
-          <span>
-            SORANO<em>.tax</em>
-            <small>{office.name}</small>
-          </span>
-        </a>
-        <nav className={s.nav}>
-          <a href="#services">Services</a>
-          <a href="#startup">Startup</a>
-          <a href="#pricing">Pricing</a>
-          <a href="#flow">Flow</a>
-          <a href="#contact" className={s.btnGrad}>無料で相談する</a>
-        </nav>
-      </header>
-
-      <section id="top" className={s.hero}>
+    <>
+      <HeroGlow id="top" className={s.hero}>
+        <span className={s.heroGlow} aria-hidden="true" />
         <div className={s.heroText}>
           <p className={s.pill}><span className={s.dot} />創業・スタートアップ支援に強い会計事務所</p>
           <h1 className={s.heroTitle}>
-            はじめての経営に、
-            <br />
-            <span className={s.gradText}>頼れるCFO</span>を。
+            <RiseLine delay={100}>はじめての経営に、</RiseLine>
+            <RiseLine delay={320}>
+              <span className={s.gradText}>頼れるCFO</span>を。
+            </RiseLine>
           </h1>
           <p className={s.heroLead}>
             会社設立から創業融資、クラウド会計の導入まで。数字のことは私たちに任せて、あなたはプロダクトと顧客に集中してください。
           </p>
           <div className={s.heroBtns}>
             <a href="#contact" className={s.btnGrad}>30分の無料相談を予約 →</a>
-            <a href="#startup" className={s.btnGhost}>創業支援を見る</a>
+            <Link href={`${base}startup/`} className={s.btnGhost}>創業支援を見る</Link>
           </div>
           <ul className={s.heroTags}>
             <li>オンライン完結</li>
@@ -77,6 +51,11 @@ export default function DesignC() {
         </div>
 
         <div className={s.heroArt}>
+          <div className={s.orbit} aria-hidden="true">
+            <span className={s.orbitDot} />
+            <span className={`${s.orbitDot} ${s.orbitDot2}`} />
+            <span className={`${s.orbitDot} ${s.orbitDot3}`} />
+          </div>
           <div className={`${s.glass} ${s.heroMain}`}>
             <Illust src="accounting/laptop" alt="ノートパソコンで経営状況を確認する様子" className={s.heroImg} />
           </div>
@@ -99,7 +78,7 @@ export default function DesignC() {
             <small>電子帳簿保存法 対応済み</small>
           </div>
         </div>
-      </section>
+      </HeroGlow>
 
       <div className={s.marquee} aria-hidden="true">
         <div className={s.marqueeTrack}>
@@ -150,6 +129,9 @@ export default function DesignC() {
             </Reveal>
           ))}
         </div>
+        <p className={s.moreWrap}>
+          <Link href={`${base}services/`} className={s.moreLink}>サービスの詳細を見る <span aria-hidden="true">→</span></Link>
+        </p>
       </section>
 
       <section id="startup" className={s.startup}>
@@ -165,6 +147,7 @@ export default function DesignC() {
               起業したばかりの1年目は、決めることだらけ。法人化のタイミング、融資、経理の仕組みづくりまで、担当者がチャットで即レスします。
             </p>
             <Illust src="accounting/seminar" alt="創業セミナーの様子" className={s.startupImg} />
+            <Link href={`${base}startup/`} className={s.btnWhiteSm}>創業支援プログラムへ →</Link>
           </Reveal>
           <ol className={s.timeline}>
             {startupSteps.map((v, i) => (
@@ -204,6 +187,9 @@ export default function DesignC() {
                 </Reveal>
               ))}
             </div>
+            <p className={s.moreLeft}>
+              <Link href={`${base}about/`} className={s.moreLink}>チームと事務所を見る <span aria-hidden="true">→</span></Link>
+            </p>
           </div>
         </div>
       </section>
@@ -257,30 +243,13 @@ export default function DesignC() {
             <li key={v.title} className={s.glass}>
               <time>{v.date}</time>
               <span className={s.newsLabel}>{v.label}</span>
-              <a href="#top">{v.title}</a>
+              <span className={s.newsTitle}>{v.title}</span>
               <span className={s.arrow} aria-hidden="true">→</span>
             </li>
           ))}
         </ul>
       </section>
 
-      <section id="contact" className={s.cta}>
-        <Reveal variant="zoom" className={s.ctaBox}>
-          <h2>さあ、はじめよう。</h2>
-          <p>初回30分のオンライン相談は無料。設立前のご相談も歓迎です。</p>
-          <div className={s.ctaBtns}>
-            <a href="#top" className={s.btnWhite}>無料相談を予約する</a>
-            <span className={s.ctaTel}>TEL {office.tel}</span>
-          </div>
-          <p className={s.ctaHours}>{office.hours}</p>
-        </Reveal>
-      </section>
-
-      <footer className={s.footer}>
-        <p className={s.footLogo}>SORANO<em>.tax</em></p>
-        <p>{office.name}　{office.address}</p>
-        <p className={s.demo}>※デモ用の架空の会社です。名称・住所・電話番号・数値はすべて架空のものです。</p>
-      </footer>
-    </div>
+    </>
   );
 }

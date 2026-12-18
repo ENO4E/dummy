@@ -3,6 +3,7 @@ import s from "../d.module.css";
 import Shell, { SubHero } from "../Shell";
 import Reveal from "../../../_shared/Reveal";
 import Illust from "../../../_shared/Illust";
+import Tilt from "../Tilt";
 import { flow, services, works } from "../../_shared/data";
 
 export const metadata: Metadata = { title: "事業内容 | D案 Civil Blue | 株式会社テラス建設（デモ）" };
@@ -69,11 +70,13 @@ export default function DServices() {
           <div className={s.techGrid}>
             {tech.map((t, i) => (
               <Reveal key={t.en} delay={i * 120}>
-                <div className={s.tech}>
-                  <p className={s.techEn}>{t.en}</p>
-                  <h3>{t.title}</h3>
-                  <p>{t.text}</p>
-                </div>
+                <Tilt className={s.tilt}>
+                  <div className={s.tech}>
+                    <p className={s.techEn}>{t.en}</p>
+                    <h3>{t.title}</h3>
+                    <p>{t.text}</p>
+                  </div>
+                </Tilt>
               </Reveal>
             ))}
           </div>

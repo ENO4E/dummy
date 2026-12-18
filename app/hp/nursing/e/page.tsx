@@ -5,7 +5,8 @@ import DummyPhoto from "../_shared/DummyPhoto";
 import Reveal from "../../_shared/Reveal";
 import CountUp from "../../_shared/CountUp";
 import { flow, jobs, news, services, station, voices } from "../_shared/data";
-import { Marquee, NextPage, Rule } from "./parts";
+import { Marquee, NextPage, Rule, ScrollWord } from "./parts";
+import LiveStatus from "./LiveStatus";
 
 export const metadata: Metadata = { title: "E案 Swiss Cool" };
 
@@ -32,6 +33,7 @@ export default function DesignE() {
           <span>[訪問看護ステーション]</span>
           <span>{station.area}</span>
           <span><CountUp to={24} duration={1200} />h / <CountUp to={365} duration={1600} />d</span>
+          <span><LiveStatus /></span>
         </div>
         <span className={s.runLine} aria-hidden="true" />
         <h1 className={s.heroTitle}>
@@ -117,8 +119,10 @@ export default function DesignE() {
         </ol>
       </section>
 
+      <ScrollWord words={["CARE", "AT HOME", "24H / 365D", "LUMINA"]} accent="AT HOME" />
+
       <section id="news" className={s.section}>
-        <SecHead no={4} jp="お知らせ" en="News" href="/hp/nursing/e/about/" />
+        <SecHead no={4} jp="お知らせ" en="News" href="/hp/nursing/e/news/" />
         <Rule />
         <ul className={s.newsList}>
           {news.map((n, i) => (

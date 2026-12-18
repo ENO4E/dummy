@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import s from "./c.module.css";
-import DemoBar from "../_shared/DemoBar";
 import DummyPhoto from "../_shared/DummyPhoto";
 import Reveal from "../../_shared/Reveal";
+import { Band, Grain, Letterbox, Rec, TitleLines } from "./parts";
 import { day, flow, services, station, voices } from "../_shared/data";
 
 export const metadata: Metadata = { title: "C案 Cinematic" };
@@ -20,8 +20,7 @@ const reelWords = ["17:42", "ただいま", "今日、最後の訪問へ", "24�
 
 export default function DesignC() {
   return (
-    <div className={s.site}>
-      <DemoBar current="c" />
+    <>
       <section className={s.hero}>
         <DummyPhoto label="夕暮れ、訪問先へ向かう看護師の後ろ姿（全画面写真）" tone="night" className={s.heroBg} />
         <div className={s.lights} aria-hidden="true">
@@ -31,22 +30,12 @@ export default function DesignC() {
         </div>
         <div className={s.shade} aria-hidden="true" />
         <div className={s.dust} aria-hidden="true"><i /><i /><i /><i /><i /></div>
-        <header className={s.header}>
-          <Link href="/hp/nursing/c/" className={s.logo}>LUMINA<small>訪問看護ステーション</small></Link>
-          <nav className={s.nav}>
-            <a href="#story">私たちのこと</a>
-            <a href="#services">できること</a>
-            <a href="#flow">ご利用の流れ</a>
-            <a href="#recruit" className={s.navRecruit}>採用情報</a>
-          </nav>
-        </header>
+        <Grain />
+        <Letterbox />
+        <Rec code="17:42:08" />
         <div className={s.heroBody}>
           <p className={s.time}>17:42 — 今日、最後の訪問へ。</p>
-          <h1 className={s.heroTitle}>
-            今日も、
-            <br />
-            誰かの「ただいま」を守る。
-          </h1>
+          <TitleLines lines={["今日も、", "誰かの「ただいま」を守る。"]} className={s.heroTitle} delay={1300} />
           <p className={s.heroLead}>
             看護師とリハビリ職がご自宅に伺う、<strong>訪問看護ステーション</strong>です。
             <br />
@@ -56,13 +45,7 @@ export default function DesignC() {
         <a href="#story" className={s.scroll}>SCROLL<span className={s.scrollLine} aria-hidden="true" /></a>
       </section>
 
-      <div className={s.band} aria-hidden="true">
-        <div className={s.bandTrack}>
-          {[...reelWords, ...reelWords].map((w, i) => (
-            <span key={i}>{w}<i>✦</i></span>
-          ))}
-        </div>
-      </div>
+      <Band words={reelWords} />
 
       <section id="story" className={s.story}>
         <Reveal variant="fade"><p className={s.eyebrow}>OUR STORY</p></Reveal>
@@ -73,6 +56,9 @@ export default function DesignC() {
         <p className={s.lead}>
           訪問看護は、看護師などがご自宅に伺い、主治医の指示のもとで看護やリハビリを行うサービスです。医療保険・介護保険のどちらでも利用できます。私たちは、台所の匂いや窓からの景色まで含めて、その人の暮らしを支えたいと考えています。
         </p>
+        </Reveal>
+        <Reveal variant="fade" delay={700}>
+          <Link href="/hp/nursing/c/stories/" className={s.more}>ストーリーを見る</Link>
         </Reveal>
       </section>
 
@@ -100,11 +86,14 @@ export default function DesignC() {
         <div className={s.svcGrid}>
           {services.map((v, i) => (
             <Reveal key={v.no} variant="up" delay={i * 150} className={s.svcCell}>
-              <article>
-                <span>{v.no}</span>
-                <h3>{v.title}</h3>
-                <p>{v.text}</p>
-              </article>
+              <Link href={`/hp/nursing/c/services/#care-${v.no}`} className={s.svcLink}>
+                <article>
+                  <span>{v.no}</span>
+                  <h3>{v.title}</h3>
+                  <p>{v.text}</p>
+                  <em className={s.svcMore} aria-hidden="true">詳しく →</em>
+                </article>
+              </Link>
             </Reveal>
           ))}
         </div>
@@ -135,6 +124,7 @@ export default function DesignC() {
             </li>
           ))}
         </ol>
+        <Link href="/hp/nursing/c/about/" className={s.more}>ステーションの場所</Link>
         <p className={s.tel}>ご相談 <strong>{station.tel}</strong> <small>{station.hours}</small></p>
       </section>
 
@@ -153,10 +143,6 @@ export default function DesignC() {
         </div>
       </section>
 
-      <footer className={s.footer}>
-        <p className={s.footerLogo}>LUMINA</p>
-        <p>ルミナ訪問看護ステーション　{station.address}</p>
-      </footer>
-    </div>
+    </>
   );
 }

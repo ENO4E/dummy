@@ -4,7 +4,8 @@ import s from "../d.module.css";
 import u from "../sub.module.css";
 import DummyPhoto, { type Tone } from "../../_shared/DummyPhoto";
 import { services, station } from "../../_shared/data";
-import { Marquee, Wave } from "../parts";
+import { Bubbles, Marquee, Wave } from "../parts";
+import Pop from "../Pop";
 
 export const metadata: Metadata = { title: "できること | D案 Organic" };
 
@@ -38,6 +39,7 @@ export default function DesignDServices() {
           <DummyPhoto label="リハビリの様子" tone="peach" className={s.blobPhoto} />
           <span className={`${s.sticker} ${s.st1} ${u.float}`}>医療保険も<br />介護保険も</span>
           <svg className={s.spark} viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2v36M2 20h36M7 7l26 26M33 7 7 33" /></svg>
+          <Bubbles />
         </div>
       </section>
 
@@ -55,7 +57,7 @@ export default function DesignDServices() {
                   <DummyPhoto label={d.photo} tone={d.tone} className={u.detailPhoto} />
                   <span className={u.detailSticker}>{d.sticker}</span>
                 </div>
-                <div className={u.detailText} style={{ background: d.color }}>
+                <Pop className={u.detailText} style={{ background: d.color }} delay={120}>
                   <span className={s.svcNo}>{v.no}</span>
                   <h3>{v.title}</h3>
                   <p>{v.text}</p>
@@ -64,7 +66,7 @@ export default function DesignDServices() {
                       <li key={it}>{it}</li>
                     ))}
                   </ul>
-                </div>
+                </Pop>
               </article>
             );
           })}
@@ -80,16 +82,20 @@ export default function DesignDServices() {
           ))}
         </ul>
         <div className={u.insurance}>
-          <article>
-            <span className={u.insIcon} aria-hidden="true">🏥</span>
-            <h3>医療保険でのご利用</h3>
-            <p>主治医が訪問看護が必要と判断した方。年齢を問わず、赤ちゃんから利用できます。</p>
-          </article>
-          <article>
-            <span className={u.insIcon} aria-hidden="true">🏠</span>
-            <h3>介護保険でのご利用</h3>
-            <p>要支援・要介護の認定を受けている方。ケアプランに組み込んで利用します。</p>
-          </article>
+          <Pop>
+            <article>
+              <span className={u.insIcon} aria-hidden="true">🏥</span>
+              <h3>医療保険でのご利用</h3>
+              <p>主治医が訪問看護が必要と判断した方。年齢を問わず、赤ちゃんから利用できます。</p>
+            </article>
+          </Pop>
+          <Pop delay={140}>
+            <article>
+              <span className={u.insIcon} aria-hidden="true">🏠</span>
+              <h3>介護保険でのご利用</h3>
+              <p>要支援・要介護の認定を受けている方。ケアプランに組み込んで利用します。</p>
+            </article>
+          </Pop>
         </div>
         <p className={u.note}>※ ご利用の保険や負担の割合で費用は変わります。くわしくはお問い合わせください（デモ用の説明）。</p>
       </section>
@@ -104,7 +110,7 @@ export default function DesignDServices() {
           <p className={u.ctaTel}>📞 {station.tel}</p>
           <p className={s.small}>{station.hours}</p>
           <div className={u.ctaBtns}>
-            <Link href="/hp/nursing/d/#flow" className={s.btn}>ご利用の流れをみる</Link>
+            <Link href="/hp/nursing/d/flow/" className={s.btn}>ご利用の流れをみる</Link>
             <Link href="/hp/nursing/d/about/" className={u.btnGhost}>ステーション案内へ</Link>
           </div>
         </div>

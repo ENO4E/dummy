@@ -54,7 +54,7 @@ export default function Services() {
         <div className={s.svcDetail}>
           {services.map((v, i) => (
             <Reveal key={v.title} variant="up" delay={(i % 2) * 120}>
-              <article className={`${s.card} ${s.svcRow}`} data-spot>
+              <article className={`${s.card} ${s.tilt} ${s.svcRow}`} data-spot data-tilt>
                 <div className={s.cardTop}>
                   <span className={s.cardNo}>SVC_{String(i + 1).padStart(2, "0")}</span>
                   <span className={s.cardTag}>{tags[i]}</span>
@@ -112,6 +112,7 @@ export default function Services() {
         </div>
         <p className={s.moreRow}>
           <Link href="/hp/accounting/e/pricing/" className={s.moreLink}>料金を試算する</Link>
+          <Link href="/hp/accounting/e/cases/" className={s.moreLink}>導入事例を見る</Link>
         </p>
       </section>
     </>

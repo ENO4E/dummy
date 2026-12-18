@@ -15,6 +15,13 @@
 .enter { animation: enter 0.9s var(--ease) 0.55s backwards; }
 @keyframes enter { from { opacity: 0; transform: translateY(32px); } }
 
+/* 幕の上の読み込みカウンター（000→100%）と、下を走る細いバー */
+@property --lumina-load { syntax: "<integer>"; initial-value: 100; inherits: false; }
+.curtainCount { position: absolute; left: 24px; bottom: 28px; color: #fff; font-family: ui-monospace, Menlo, monospace; font-size: clamp(2.4rem, 8vw, 6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; counter-reset: lumina var(--lumina-load); animation: loadCount 0.55s cubic-bezier(0.3, 0, 0.2, 1) backwards; }
+.curtainCount::after { content: counter(lumina, decimal-leading-zero) "%"; }
+.curtainBar { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--cyan); transform-origin: 0 50%; animation: run 0.55s cubic-bezier(0.3, 0, 0.2, 1) backwards; }
+@keyframes loadCount { from { --lumina-load: 0; } to { --lumina-load: 100; } }
+
 /* スクロール量に合わせて伸びる細いバー（対応ブラウザのみ） */
 .progress { display: none; }
 @supports (animation-timeline: scroll()) {
@@ -210,3 +217,38 @@
   .wipe::after { display: none; }
   .roll > span, .roll::after, .row, .next, .next::before, .nextEn i, .newsRow { transition: none; }
 }
+
+/* ===================== 演出の追加（フラッグシップ） ===================== */
+/* 追いかけるカーソル（Cursor.tsx）。反転表示なので白地では黒、青地では黄みがかって見える */
+.cursor { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; mix-blend-mode: difference; opacity: 0; transition: opacity 0.3s; }
+.cursor[data-on="1"] { opacity: 1; }
+.cursor span { display: block; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; transition: width 0.45s var(--ease), height 0.45s var(--ease), margin 0.45s var(--ease); }
+.cursor[data-hover="1"] span { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+
+/* スクロールに合わせて横へ流れる、巨大な白抜き文字（parts.tsx の ScrollWord・対応ブラウザのみ動く） */
+.scrollWord { overflow: hidden; border-bottom: 1px solid var(--line); padding: 20px 0 12px; }
+.scrollWord > span { display: block; white-space: nowrap; font-size: clamp(4rem, 15vw, 14rem); font-weight: 900; letter-spacing: -0.06em; line-height: 0.9; color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+.scrollWord > span > b { color: var(--accent); -webkit-text-stroke: 0; font-weight: 900; }
+@supports (animation-timeline: view()) {
+  .scrollWord > span { animation: wordSlide linear both; animation-timeline: view(); }
+}
+@keyframes wordSlide { from { transform: translateX(4%); } to { transform: translateX(-42%); } }
+
+/* いまの受付状況（LiveStatus.tsx）：受付中は青い点が脈打つ */
+.live { display: inline-flex; gap: 10px; align-items: center; font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; text-transform: uppercase; }
+.live i { width: 8px; height: 8px; border-radius: 50%; background: #9aa3b5; }
+.liveOpen i { background: var(--accent); animation: livePulse 1.6s ease-out infinite; }
+@keyframes livePulse { from { box-shadow: 0 0 0 0 rgba(31, 75, 255, 0.6); } to { box-shadow: 0 0 0 12px rgba(31, 75, 255, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .curtainCount, .curtainBar, .scrollWord > span, .liveOpen i { animation: none; }
+  .cursor { display: none; }
+}
+
+/* トップのヒーロー上段に「いまの受付状況」を足したので4列に */
+.heroMeta { grid-template-columns: repeat(4, 1fr); }
+.heroMeta span:nth-child(3) { text-align: left; }
+.heroMeta > span:nth-child(4) { animation-delay: 1.2s; text-align: right; }
+@media (max-width: 860px) { .heroMeta { grid-template-columns: 1fr 1fr; } .heroMeta > span:nth-child(4) { text-align: left; } }
+/* 下層が6ページになったので、中くらいの幅ではヘッダーを詰める */
+@media (min-width: 861px) and (max-width: 1240px) { .meta { display: none; } .header { grid-template-columns: auto 1fr; } .nav { justify-content: flex-end; gap: 8px 16px; } }

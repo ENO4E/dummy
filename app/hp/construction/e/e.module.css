@@ -1,5 +1,6 @@
-/* E案 Night Kinetic（プレミアム）：黒 × コンクリートグレー × エレクトリックバイオレット〜ブルーのネオン。巨大な英字（Bebas Neue / Oswald）が動く尖ったブランドサイト。
-   トップ＋下層4ページ（事業内容・施工実績・会社概要・採用）、ページ表示時の幕、スクロール進捗、スマホの全画面メニュー */
+/* E案 Night Kinetic（フラッグシップ）：黒 × コンクリートグレー × エレクトリックバイオレット〜ブルーのネオン。巨大な英字（Bebas Neue / Oswald）が動く尖ったブランドサイト。
+   トップ＋下層6ページ（事業内容・施工実績・技術DX・会社概要・採用・よくある質問）、ページ表示時の幕、スクロール進捗、スマホの全画面メニュー、
+   見出しの英字が解読されるスクランブル、吸い寄せられるボタン、ヒーローの流れる床グリッド */
 .site {
   --black: #0e0e0e;
   --black2: #161616;
@@ -487,12 +488,14 @@
 .entryText { margin: 16px 0 0; color: var(--concreteLight); }
 
 /* レスポンシブ */
-@media (max-width: 1000px) {
+@media (max-width: 1180px) {
   .nav { display: none; }
   /* backdrop-filter があると中の position: fixed（全画面メニュー）がヘッダー内に閉じ込められるため外す */
   .header { backdrop-filter: none; background: rgba(14, 14, 14, 0.97); }
   .menuBtn { display: block; }
-  .headBtn { margin-left: auto; }
+  .header .mag { margin-left: auto; }
+}
+@media (max-width: 1000px) {
   .toc, .techGrid { grid-template-columns: repeat(2, 1fr); }
   .svcDetailInner { grid-template-columns: 1fr; gap: 24px; padding: 72px 32px; }
   .svcSticky { position: static; display: flex; align-items: baseline; gap: 20px; }
@@ -562,4 +565,165 @@
   .heroBeams { display: none; }
   .subLine { clip-path: none; }
   .menu, .menuNav a { transition: none; }
+}
+
+/* ===== フラッグシップで足した演出 ===== */
+
+/* 吸い寄せられるボタン */
+.mag { display: inline-block; transform: translate(var(--tx, 0px), var(--ty, 0px)); transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
+
+/* ヒーロー：手前に流れてくる床のグリッド */
+.heroFloor {
+  position: absolute; left: -50%; right: -50%; bottom: -8%; height: 55%; opacity: 0.5;
+  background-image: linear-gradient(rgba(139, 92, 246, 0.45) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 92, 246, 0.45) 1px, transparent 1px);
+  background-size: 64px 64px; transform: perspective(380px) rotateX(64deg); transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(transparent, #000 65%); mask-image: linear-gradient(transparent, #000 65%);
+  animation: floor 1.6s linear infinite, fadeIn 1.2s 2.2s both;
+}
+@keyframes floor { to { background-position: 0 64px; } }
+
+/* 技術への導線（トップ）：逆向きのグラデーション */
+.techBand::before { background: linear-gradient(90deg, var(--cyan), var(--neon)); transform-origin: right; }
+
+.techGrid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.noteDark { margin: 20px 0 0; font-size: 0.78rem; color: #4a4a4a; }
+
+/* ===== 技術・DX ===== */
+.scan { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+.scanStage { position: relative; overflow: hidden; border: 1px solid #2f2f2f; border-radius: 10px; background: radial-gradient(circle at 50% 40%, rgba(124, 92, 255, 0.18), transparent 60%), #0b0b0b; }
+.scanSvg { display: block; width: 100%; height: auto; }
+.scanGround path { fill: none; stroke: #333; stroke-width: 1; }
+.scanWire path {
+  fill: none; stroke: var(--neon); stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 0 3px var(--neon));
+  stroke-dasharray: var(--len); stroke-dashoffset: var(--len); transition: stroke-dashoffset 2.2s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.scanWire path:nth-child(2) { transition-delay: 0.6s; }
+.scanWire path:nth-child(3) { transition-delay: 1s; stroke: var(--cyan); filter: drop-shadow(0 0 3px var(--cyan)); }
+.scanWire path:nth-child(4) { transition-delay: 1.3s; stroke-opacity: 0.6; }
+.scanWire path:nth-child(5) { transition-delay: 1.8s; }
+.scanStage[data-in="true"] .scanWire path { stroke-dashoffset: 0; }
+.scanDots circle { fill: var(--cyan); opacity: 0; }
+.scanStage[data-in="true"] .scanDots circle { animation: dotBlink 2.4s ease-in-out infinite; }
+@keyframes dotBlink { 0%, 100% { opacity: 0; } 50% { opacity: 0.9; } }
+.scanLine { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--cyan), transparent); box-shadow: 0 0 18px var(--cyan); animation: scanMove 3.2s ease-in-out infinite alternate; }
+@keyframes scanMove { to { top: calc(100% - 2px); } }
+.scanHud { position: absolute; left: 16px; right: 16px; top: 12px; margin: 0; display: flex; justify-content: space-between; font-family: var(--font-sub), sans-serif; letter-spacing: 0.24em; font-size: 0.7rem; color: var(--concrete); }
+.scanHud span:last-child { color: var(--cyan); animation: lamp 1s steps(2, jump-none) infinite; }
+@keyframes lamp { 50% { opacity: 0.2; } }
+
+.techRows { border-top: 2px solid var(--black); }
+.techRow { display: grid; grid-template-columns: 80px 1fr 170px 200px; gap: 28px; align-items: center; padding: 28px 8px; border-bottom: 1px solid rgba(14, 14, 14, 0.25); transition: background 0.35s, color 0.35s, padding 0.35s; }
+.techRow:hover { background: var(--black); color: var(--white); padding-left: 24px; }
+.techRowNo { font-family: var(--font-display), sans-serif; font-size: 3.4rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--black); transition: color 0.3s, -webkit-text-stroke-color 0.3s; }
+.techRow:hover .techRowNo { color: var(--neon); -webkit-text-stroke-color: var(--neon); }
+.techRow .techRowEn { margin: 0; font-family: var(--font-sub), sans-serif; letter-spacing: 0.2em; font-size: 0.76rem; color: #4a4a4a; transition: color 0.3s; }
+.techRow:hover .techRowEn { color: var(--neon); }
+.techRow h3 { margin: 2px 0 6px; font-size: 1.3rem; font-weight: 900; }
+.techRow p { margin: 0; font-size: 0.9rem; }
+.techRowNum p { font-family: var(--font-display), sans-serif; font-size: 4rem; line-height: 1; color: var(--neon2); transition: color 0.3s, text-shadow 0.3s; }
+.techRowNum small { font-family: var(--font-sub), sans-serif; font-size: 1rem; margin-left: 4px; }
+.techRowNum span { font-size: 0.8rem; font-weight: 700; }
+.techRow:hover .techRowNum p { color: var(--cyan); text-shadow: 0 0 18px rgba(56, 189, 248, 0.6); }
+.techRowPhoto { height: 120px; border-radius: 6px; background: #222 !important; filter: grayscale(1) contrast(1.3); transition: filter 0.5s, transform 0.5s; }
+.techRow:hover .techRowPhoto { filter: none; transform: rotate(-2deg) scale(1.04); }
+
+/* BIM：レイヤーが分解する */
+.bim { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+.bimStage { height: 460px; display: grid; place-items: center; perspective: 1400px; overflow: hidden; border: 1px solid #262626; border-radius: 10px; background: radial-gradient(circle at 50% 60%, rgba(56, 189, 248, 0.12), transparent 60%); }
+.bimStack { position: relative; width: 240px; height: 240px; margin-top: 150px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-40deg); transition: transform 0.9s cubic-bezier(0.3, 1.2, 0.4, 1); }
+.bimLayer {
+  --k: 0; position: absolute; inset: 0; border: 1.5px solid var(--neon); border-radius: 4px;
+  background-color: rgba(124, 92, 255, 0.1); background-image: linear-gradient(rgba(139, 92, 246, 0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 92, 246, 0.25) 1px, transparent 1px); background-size: 30px 30px;
+  transform: translateZ(calc((3 - var(--k)) * 14px)); transition: transform 1s cubic-bezier(0.3, 1.3, 0.4, 1); transition-delay: calc(var(--k) * 0.08s);
+  box-shadow: 0 0 24px rgba(124, 92, 255, 0.25);
+}
+.bimLayer:nth-child(2) { border-color: var(--concreteLight); background-color: rgba(200, 204, 211, 0.08); }
+.bimLayer:nth-child(3) { border-color: var(--cyan); background-color: rgba(56, 189, 248, 0.1); }
+.bimLayer:nth-child(4) { border-color: var(--white); background-color: rgba(243, 244, 247, 0.12); }
+.bimLayer span { position: absolute; left: 100%; top: 0; margin-left: 14px; font-family: var(--font-display), sans-serif; font-size: 1.5rem; line-height: 1; white-space: nowrap; color: var(--white); opacity: 0; transition: opacity 0.5s 0.6s; }
+.bimLayer span small { display: block; font-family: inherit; font-size: 0.75rem; color: var(--concrete); }
+.bimStage[data-in="true"] .bimLayer { transform: translateZ(calc((3 - var(--k)) * 52px)); }
+.bimStage[data-in="true"] .bimLayer span { opacity: 1; }
+.bimStack:hover { transform: rotateX(54deg) rotateZ(-28deg); }
+.bimStage[data-in="true"] .bimStack:hover .bimLayer { transform: translateZ(calc((3 - var(--k)) * 72px)); }
+
+/* 従来との比較 */
+.compare { border-top: 1px solid #333; }
+.compareRow { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: center; padding: 16px 0; border-bottom: 1px solid #333; }
+.compareLabel { margin: 0; font-weight: 700; }
+.compareBars { display: grid; gap: 6px; }
+.compareBars span { display: block; height: 26px; line-height: 26px; padding-left: 10px; font-family: var(--font-sub), sans-serif; font-size: 0.76rem; letter-spacing: 0.1em; white-space: nowrap; overflow: hidden; width: calc(var(--w) * 100%); transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(0.7, 0, 0.2, 1) var(--d); }
+.compareBefore { background: #2a2a2a; color: var(--concreteLight); }
+.compareBars .compareAfter { background: linear-gradient(90deg, var(--neon2), var(--cyan)); color: var(--black); font-weight: 600; box-shadow: 0 0 16px rgba(124, 92, 255, 0.4); transition-delay: calc(var(--d) + 0.5s); }
+.compare[data-in="true"] .compareBars span { transform: none; }
+
+/* 導入の歩み */
+.roadmap ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; position: relative; }
+.roadmap ol::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: linear-gradient(90deg, var(--neon), var(--cyan)); box-shadow: 0 0 10px var(--neon); transform: scaleX(0); transform-origin: left; transition: transform 1.6s cubic-bezier(0.6, 0, 0.2, 1); }
+.roadmap li { position: relative; padding-top: 36px; opacity: 0; transform: translateY(20px); transition: opacity 0.5s var(--d), transform 0.6s cubic-bezier(0.2, 1.2, 0.4, 1) var(--d); }
+.roadmap li::before { content: ""; position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--black); border: 2px solid var(--neon); box-shadow: 0 0 12px var(--neon); box-sizing: border-box; }
+.roadmap[data-in="true"] ol::before { transform: none; }
+.roadmap[data-in="true"] li { opacity: 1; transform: none; }
+.roadmapCard { position: relative; overflow: hidden; height: 100%; padding: 22px 20px; border: 1px solid #2f2f2f; border-radius: 8px; background: #141414; transition: border-color 0.3s; }
+.roadmapCard::before { content: ""; position: absolute; inset: 0; background: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.25), transparent 60%); opacity: 0; transition: opacity 0.3s; }
+.roadmapCard:hover { border-color: var(--cyan); }
+.roadmapCard:hover::before { opacity: 1; }
+.roadmapCard > * { position: relative; }
+.roadmapYear { font-family: var(--font-display), sans-serif; font-size: 2.6rem; line-height: 1; color: var(--cyan); }
+.roadmapCard p { margin: 6px 0 0; font-size: 0.9rem; font-weight: 700; }
+
+/* ===== よくある質問 ===== */
+.faq { display: grid; gap: 10px; }
+.faqItem { border: 1px solid #2a2a2a; border-radius: 10px; background: #141414; animation: cardIn 0.6s cubic-bezier(0.2, 1.2, 0.4, 1) both; transition: border-color 0.3s, box-shadow 0.3s; }
+.faqItem:hover { border-color: #4a4a4a; }
+.faqOpen, .faqOpen:hover { border-color: var(--neon); box-shadow: 0 0 0 1px var(--neon), 0 18px 40px rgba(124, 92, 255, 0.18); }
+.faqQ { width: 100%; font: inherit; color: var(--white); background: none; border: 0; cursor: pointer; text-align: left; display: grid; grid-template-columns: 64px 1fr 28px; gap: 12px; align-items: center; padding: 20px 22px; }
+.faqMark { font-family: var(--font-display), sans-serif; font-size: 1.9rem; line-height: 1; color: var(--neon); }
+.faqText { font-weight: 700; transition: color 0.3s; }
+.faqQ:hover .faqText { color: var(--neon); }
+.faqIcon { position: relative; width: 28px; height: 28px; border-radius: 50%; border: 1px solid #3a3a3a; transition: background 0.3s, border-color 0.3s, transform 0.4s; }
+.faqIcon::before, .faqIcon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; background: var(--white); transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1), background 0.3s; }
+.faqIcon::after { transform: rotate(90deg); }
+.faqOpen .faqIcon { background: var(--neon); border-color: var(--neon); transform: rotate(180deg); }
+.faqOpen .faqIcon::before, .faqOpen .faqIcon::after { background: var(--black); }
+.faqOpen .faqIcon::after { transform: rotate(0deg); }
+.faqA { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(0.7, 0, 0.2, 1); }
+.faqOpen .faqA { grid-template-rows: 1fr; }
+.faqA > div { overflow: hidden; }
+.faqA p { margin: 0; padding: 0 22px 24px 98px; color: var(--concreteLight); }
+.faqA b { color: var(--neon); font-family: var(--font-display), sans-serif; font-size: 1.3rem; margin-right: 10px; font-weight: 400; }
+
+@media (max-width: 1000px) {
+  .scan, .bim { grid-template-columns: 1fr; gap: 40px; }
+  .techRow { grid-template-columns: 70px 1fr 150px; }
+  .techRowPhoto { display: none; }
+  .techGrid3 { grid-template-columns: repeat(2, 1fr); }
+  .roadmap ol { grid-template-columns: repeat(3, 1fr); row-gap: 28px; }
+  .roadmap ol::before { display: none; }
+}
+@media (max-width: 640px) {
+  .techRow { grid-template-columns: 1fr; gap: 8px; padding: 24px 4px; }
+  .techRowNo { font-size: 2.6rem; }
+  .techGrid3 { grid-template-columns: 1fr; }
+  .bimStage { height: 360px; }
+  .bimStack { width: 160px; height: 160px; margin-top: 120px; margin-right: 60px; }
+  .bimLayer span { font-size: 1.1rem; }
+  .compareRow { grid-template-columns: 1fr; gap: 8px; }
+  .roadmap ol { grid-template-columns: 1fr; gap: 14px; }
+  .roadmap ol::before { display: block; left: 7px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; transform: scaleY(0); transform-origin: top; }
+  .roadmap[data-in="true"] ol::before { transform: none; }
+  .roadmap li { padding: 0 0 0 34px; }
+  .roadmap li::before { top: 22px; }
+  .faqQ { grid-template-columns: 44px 1fr 28px; padding: 16px 14px; gap: 8px; }
+  .faqMark { font-size: 1.5rem; }
+  .faqA p { padding: 0 16px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mag { transform: none; transition: none; }
+  .heroFloor, .scanLine, .scanHud span:last-child, .faqItem { animation: none; }
+  .scanStage[data-in="true"] .scanDots circle { animation: none; opacity: 0.6; }
+  .scanWire path { stroke-dashoffset: 0; transition: none; }
+  .bimStack, .bimLayer, .bimLayer span, .compareBars span, .roadmap ol::before, .roadmap li, .faqA, .faqIcon, .faqIcon::before, .faqIcon::after { transition: none; }
+  .compareBars span, .roadmap ol::before { transform: none; }
+  .roadmap li { opacity: 1; transform: none; }
 }

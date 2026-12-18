@@ -1,36 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import s from "./b.module.css";
-import DemoBar from "../_shared/DemoBar";
 import DummyPhoto from "../_shared/DummyPhoto";
 import Reveal from "../../_shared/Reveal";
-import { flow, news, services, station, voices } from "../_shared/data";
+import CountUp from "../../_shared/CountUp";
+import { flow, jobs, services, station, voices } from "../_shared/data";
 
 export const metadata: Metadata = { title: "B案 Bento Cool" };
 
 const icons = ["✚", "↻", "☾", "☺"];
 
-// ライト：1ページ。動きは Reveal の控えめなフェードとホバーのみ
 export default function DesignB() {
   return (
-    <div className={s.site}>
-      <DemoBar current="b" />
-      <header className={s.header}>
-        <Link href="/hp/nursing/b/" className={s.logo}>
-          <span className={s.logoDot} />
-          Lumina<span className={s.logoJp}>訪問看護ステーション</span>
-        </Link>
-        <nav className={s.nav}>
-          <a href="#services">サービス</a>
-          <a href="#flow">ご利用の流れ</a>
-          <a href="#news">お知らせ</a>
-          <a href="#contact" className={s.navContact}>お問い合わせ</a>
-        </nav>
-      </header>
-
+    <>
       <section className={s.bento}>
         <div className={`${s.tile} ${s.tMain}`}>
           <span className={s.badge}>訪問看護ステーション</span>
+          <svg className={s.spark} viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v34M3 20h34M8 8l24 24M32 8 8 32" /></svg>
+          <span className={s.bubbleDeco} aria-hidden="true" />
           <h1>
             看護を、
             <br />
@@ -40,13 +27,14 @@ export default function DesignB() {
         </div>
         <DummyPhoto label="ご自宅で利用者さんの手を取る看護師" tone="mono" cool className={`${s.tile} ${s.tPhoto}`} />
         <div className={`${s.tile} ${s.t24}`}>
-          <span className={s.big}>24<small>h</small></span>
-          <p>365日、緊急時の電話相談と訪問に対応</p>
+          <span className={s.big}><CountUp to={24} duration={1400} /><small>h</small></span>
+          <p><CountUp to={365} duration={1800} />日、緊急時の電話相談と訪問に対応</p>
+          <span className={s.clock} aria-hidden="true"><i /></span>
         </div>
         <div className={`${s.tile} ${s.tTeam}`}>
           <div className={s.avatars}>
             {["看", "看", "PT", "OT", "+11"].map((a, i) => (
-              <span key={i}>{a}</span>
+              <span key={i} style={{ animationDelay: `${i * 0.25}s` }}>{a}</span>
             ))}
           </div>
           <p>看護師・理学療法士・作業療法士のチーム</p>
@@ -56,18 +44,18 @@ export default function DesignB() {
           <p className={s.area}>{station.area}</p>
           <div className={s.map} aria-hidden="true" />
         </div>
-        <div className={`${s.tile} ${s.tRecruit}`}>
-          <span className={s.live}><i className={s.liveDot} />スタッフ募集中</span>
+        <Link href="#recruit" className={`${s.tile} ${s.tRecruit}`}>
+          <span className={s.live}><i className={s.liveDot} />募集中</span>
           <p>看護師・PT・OT<br />一緒に働きませんか</p>
-          <small>採用のご相談は {station.tel} まで</small>
-        </div>
+          <span className={s.arrow}>↗</span>
+        </Link>
       </section>
 
       <section id="services" className={s.section}>
         <Reveal variant="up"><h2 className={s.h2}>ご自宅でできること</h2></Reveal>
         <div className={s.grid4}>
           {services.map((v, i) => (
-            <Reveal key={v.no} variant="fade" delay={i * 80}>
+            <Reveal key={v.no} variant="zoom" delay={i * 110}>
               <article className={`${s.card} ${s.lift}`}>
                 <span className={s.icon}>{icons[i]}</span>
                 <h3>{v.title}</h3>
@@ -76,6 +64,40 @@ export default function DesignB() {
             </Reveal>
           ))}
         </div>
+        <Reveal variant="up" className={s.moreWrap}>
+          <Link href="/hp/nursing/b/services/" className={s.more}>サービスをくわしく見る<span>→</span></Link>
+        </Reveal>
+      </section>
+
+      <section id="team" className={s.section}>
+        <Reveal variant="up"><h2 className={s.h2}>チームの雰囲気</h2></Reveal>
+        <div className={s.teamGrid}>
+          <Reveal variant="zoom" className={s.tg1}>
+            <DummyPhoto label="朝のミーティング" tone="mono" cool className={`${s.tgFill} ${s.lift}`} />
+          </Reveal>
+          <Reveal variant="zoom" delay={120}>
+            <div className={`${s.card} ${s.tgQuote} ${s.lift}`}>
+              <p className={s.quote}>「{voices[1].text}」</p>
+              <p className={s.who}>{voices[1].name}・{voices[1].years}</p>
+            </div>
+          </Reveal>
+          <Reveal variant="zoom" delay={240}>
+            <DummyPhoto label="休憩スペースで談笑" tone="mono" cool className={`${s.tgFill} ${s.lift}`} />
+          </Reveal>
+          <Reveal variant="zoom" delay={360}>
+            <DummyPhoto label="電動自転車で訪問へ" tone="mono" cool className={`${s.tgFill} ${s.lift}`} />
+          </Reveal>
+          <Reveal variant="zoom" delay={480}>
+            <div className={`${s.card} ${s.tgQuote} ${s.lift}`}>
+              <p className={s.quote}>「{voices[2].text}」</p>
+              <p className={s.who}>{voices[2].name}・{voices[2].years}</p>
+            </div>
+          </Reveal>
+        </div>
+        <Reveal variant="up" className={s.moreWrap}>
+          <Link href="/hp/nursing/b/staff/" className={s.more}>スタッフ紹介へ<span>→</span></Link>
+          <Link href="/hp/nursing/b/about/" className={s.more}>ステーション案内へ<span>→</span></Link>
+        </Reveal>
       </section>
 
       <section id="flow" className={s.section}>
@@ -83,7 +105,7 @@ export default function DesignB() {
         <ol className={s.flow}>
           {flow.map((f, i) => (
             <li key={f.step}>
-              <Reveal variant="fade" delay={i * 80} className={s.flowCard}>
+              <Reveal variant="zoom" delay={i * 130} className={s.flowCard}>
                 <div className={`${s.card} ${s.lift}`}>
                   <span className={s.step}>{i + 1}</span>
                   <h3>{f.title}</h3>
@@ -95,46 +117,29 @@ export default function DesignB() {
         </ol>
       </section>
 
-      <section id="news" className={s.section}>
-        <Reveal variant="up"><h2 className={s.h2}>お知らせ・スタッフの声</h2></Reveal>
-        <div className={s.newsGrid}>
-          <Reveal variant="fade">
-            <ul className={`${s.card} ${s.news}`}>
-              {news.map((n) => (
-                <li key={n.title}>
-                  <time>{n.date}</time>
-                  <span className={s.newsLabel}>{n.label}</span>
-                  <span>{n.title}</span>
-                </li>
-              ))}
-            </ul>
+      <section id="recruit" className={s.section}>
+        <div className={s.recruit}>
+          <Reveal variant="zoom" className={s.recruitHead}>
+            <span className={s.live}><i className={s.liveDot} />募集中</span>
+            <h2>あなたの看護を、地域の暮らしの中で。</h2>
+            <p>同行訪問は1〜3か月。直行直帰・時短・週3日パートなど、働き方を選べます。</p>
+            <Link href="/hp/nursing/recruit/" className={s.btn}>採用ページへ</Link>
           </Reveal>
-          <Reveal variant="fade" delay={100}>
-            <div className={`${s.card} ${s.tgQuote}`}>
-              <p className={s.quote}>「{voices[1].text}」</p>
-              <p className={s.who}>{voices[1].name}・{voices[1].years}</p>
-            </div>
-          </Reveal>
+          <div className={s.recruitJobs}>
+            {jobs.map((j, i) => (
+              <Reveal key={j.role + j.type} variant="left" delay={i * 90}>
+                <div className={`${s.job} ${s.lift}`}>
+                  <span>{j.type}</span>
+                  <h3>{j.role}</h3>
+                  <p>{j.salary}</p>
+                </div>
+              </Reveal>
+            ))}
+            <p className={s.note}>※ 給与はデモ用の例示です</p>
+          </div>
         </div>
       </section>
 
-      <section id="contact" className={s.section}>
-        <Reveal variant="up">
-          <div className={s.contact}>
-            <h2>ご相談はお気軽に</h2>
-            <p>ご本人・ご家族、ケアマネジャーの方からのご相談を受け付けています。</p>
-            <p className={s.tel}>TEL {station.tel}</p>
-            <p className={s.hours}>{station.hours}</p>
-          </div>
-        </Reveal>
-      </section>
-
-      <footer className={s.footer}>
-        <p><strong>{station.name}</strong></p>
-        <p>{station.address}</p>
-        <p>TEL {station.tel}・{station.hours}</p>
-        <p>※デモ用の架空の事業所です</p>
-      </footer>
-    </div>
+    </>
   );
 }

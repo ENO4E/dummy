@@ -6,6 +6,7 @@ import Illust from "../../_shared/Illust";
 import Reveal from "../../_shared/Reveal";
 import SpotLight from "./SpotLight";
 import Scramble from "./Scramble";
+import NavLinks from "./NavLinks";
 import { office } from "../_shared/data";
 
 const jp = Noto_Sans_JP({ weight: ["400", "500", "700", "900"], subsets: ["latin"], preload: false, display: "swap" });
@@ -15,8 +16,10 @@ const mono = JetBrains_Mono({ weight: ["400", "500", "700"], subsets: ["latin"],
 const base = "/hp/accounting/e/";
 const nav = [
   { href: `${base}services/`, label: "Services" },
+  { href: `${base}cases/`, label: "Cases" },
   { href: `${base}pricing/`, label: "Pricing" },
   { href: `${base}about/`, label: "About" },
+  { href: `${base}insights/`, label: "Insights" },
   { href: `${base}faq/`, label: "FAQ" },
 ];
 
@@ -46,6 +49,7 @@ export default function ELayout({ children }: { children: React.ReactNode }) {
         </div>
       </div>
       <SpotLight />
+      <span className={s.progress} aria-hidden="true" />
       <DemoBar industry="accounting" current="e" />
 
       <header className={s.header}>
@@ -61,11 +65,7 @@ export default function ELayout({ children }: { children: React.ReactNode }) {
           </span>
         </Link>
         <nav className={s.nav}>
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href}>
-              {n.label}
-            </Link>
-          ))}
+          <NavLinks items={nav} />
           <a href="#contact" className={s.navCta}>
             <span className={s.live} aria-hidden="true" />
             相談する

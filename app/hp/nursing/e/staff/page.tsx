@@ -31,7 +31,7 @@ export default function DesignEStaff() {
             </Reveal>
             <div className={u.personText}>
               <span className={u.personNo}>{String(i + 1).padStart(2, "0")}</span>
-              <span className={s.mono}>{roles[i]} — {v.years}</span>
+              <span className={`${s.mono} ${u.lab}`}>{roles[i]} — {v.years}</span>
               <Reveal variant="up"><blockquote className={u.quote}>“{v.text}”</blockquote></Reveal>
               <p className={u.personName}>{v.name}</p>
             </div>
@@ -74,7 +74,7 @@ export default function DesignEStaff() {
             return (
               <Reveal key={r.label} variant="up" delay={i * 100}>
                 <div className={u.figure}>
-                  <span className={s.mono}>0{i + 1}</span>
+                  <span className={`${s.mono} ${u.lab}`}>0{i + 1}</span>
                   <b><CountUp to={n} duration={1400 + i * 200} /><small>{unit}</small></b>
                   <span>{r.label}</span>
                 </div>

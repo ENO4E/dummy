@@ -16,6 +16,7 @@ export default function DLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className={`${s.site} ${mincho.className} ${fude.variable}`}>
       <DemoBar industry="accounting" current="d" />
+      <span className={s.progress} aria-hidden="true" />
 
       <header className={s.header}>
         <Link href={base} className={s.logo}>
@@ -27,8 +28,8 @@ export default function DLayout({ children }: { children: React.ReactNode }) {
         </Link>
         <nav className={s.nav}>
           <Link href={`${base}inheritance/`}>相続・承継</Link>
-          <Link href={`${base}#services`}>業務案内</Link>
-          <Link href={`${base}#price`}>顧問料</Link>
+          <Link href={`${base}services/`}>業務・顧問料</Link>
+          <Link href={`${base}column/`}>お知らせ・コラム</Link>
           <Link href={`${base}about/`}>事務所案内</Link>
           <a href="#contact" className={s.navCta}>ご相談</a>
         </nav>
@@ -69,6 +70,8 @@ export default function DLayout({ children }: { children: React.ReactNode }) {
         <nav className={s.footerNav}>
           <Link href={base}>トップ</Link>
           <Link href={`${base}inheritance/`}>相続・事業承継</Link>
+          <Link href={`${base}services/`}>業務のご案内・顧問料</Link>
+          <Link href={`${base}column/`}>お知らせ・コラム</Link>
           <Link href={`${base}about/`}>事務所案内・アクセス</Link>
         </nav>
         <p className={s.footerName}>{office.name}</p>

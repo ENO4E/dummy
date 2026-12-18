@@ -5,7 +5,7 @@ import Reveal from "../../_shared/Reveal";
 import CountUp from "../../_shared/CountUp";
 import Illust from "../../_shared/Illust";
 import InView from "./InView";
-import { SecHead, Tate, kanji } from "./parts";
+import { Kinpaku, SecHead, Tate, kanji } from "./parts";
 import { flow, news, office, prices, services, stats, strengths } from "../_shared/data";
 
 export const metadata: Metadata = { title: "D案 Wa Modern | ソラノ会計事務所（デモ）" };
@@ -26,6 +26,10 @@ export default function DesignD() {
         <div className={`${s.ink} ${s.ink1}`} aria-hidden="true" />
         <div className={`${s.ink} ${s.ink2}`} aria-hidden="true" />
         <div className={`${s.ink} ${s.ink3}`} aria-hidden="true" />
+        <Kinpaku />
+        <svg className={s.fude} viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M10 38 C 180 18 340 46 520 30 S 860 14 1040 28 S 1170 34 1190 26" />
+        </svg>
 
         <div className={s.heroInner}>
           <div className={s.heroArt}>
@@ -156,6 +160,7 @@ export default function DesignD() {
       <section id="services" className={s.section}>
         <div className={s.secGrid}>
           <SecHead ja="業務のご案内" en="Services" />
+          <div>
           <div className={s.svc}>
             {services.map((v, i) => (
               <Reveal key={v.title} variant="up" delay={i * 90}>
@@ -167,6 +172,10 @@ export default function DesignD() {
                 </article>
               </Reveal>
             ))}
+          </div>
+          <Link href="/hp/accounting/d/services/" className={`${s.moreLink} ${s.moreRight}`}>
+            業務のくわしいご案内・顧問料
+          </Link>
           </div>
         </div>
       </section>
@@ -226,6 +235,9 @@ export default function DesignD() {
               </Reveal>
             ))}
             <p className={s.small}>※ 相続税申告の報酬は財産額によりお見積りいたします。金額はデモ用の例示です。</p>
+            <Link href="/hp/accounting/d/services/#fees" className={s.moreLink}>
+              顧問料に含まれるもの
+            </Link>
           </div>
         </div>
       </section>
@@ -253,6 +265,7 @@ export default function DesignD() {
       <section className={`${s.section} ${s.paperBg}`}>
         <div className={s.secGrid}>
           <SecHead ja="お知らせ" en="News" />
+          <div>
           <ul className={s.news}>
             {news.map((n, i) => (
               <Reveal key={n.title} variant="left" delay={i * 90}>
@@ -264,6 +277,10 @@ export default function DesignD() {
               </Reveal>
             ))}
           </ul>
+          <Link href="/hp/accounting/d/column/" className={`${s.moreLink} ${s.moreRight}`}>
+            お知らせ・コラムをすべて見る
+          </Link>
+          </div>
         </div>
       </section>
     </>
