@@ -357,7 +357,7 @@ export default function Recruit() {
               <a href="#entry">エントリー</a>
             </li>
             <li>
-              <Link href="/hp/nursing/f/">ステーションのホームページ</Link>
+              <Link href="/hp/nursing/d/">ステーションのホームページ</Link>
             </li>
           </ul>
         </div>

@@ -16,7 +16,8 @@ const rules: [RegExp, string][] = [
   [/集合|ピース|スタッフ|笑顔|なかま|働く/, "team"],
 ];
 
-export function illustrationFor(label: string): string {
+// cool: 寒色系の案(B・E)用。public/images/nursing-cool/ の色違いを使う
+export function illustrationFor(label: string, cool = false): string {
   const hit = rules.find(([re]) => re.test(label));
-  return `/images/nursing/${hit ? hit[1] : "visit"}.svg`;
+  return `/images/${cool ? "nursing-cool" : "nursing"}/${hit ? hit[1] : "visit"}.svg`;
 }

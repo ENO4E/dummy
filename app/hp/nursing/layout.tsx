@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { default: "訪問看護HP デザイン案", template: "%s | 訪問看護HP デザイン案" },
+  title: { default: "訪問看護HP デザイン案", template: "%s | 訪問看護HP（デモ）" },
 };
 
 export default function DesignsLayout({ children }: { children: React.ReactNode }) {

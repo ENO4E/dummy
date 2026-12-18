@@ -1,5 +1,5 @@
 /* A案 Editorial：生成り地＋墨色＋ブラウン。明朝体・縦書き・大きな余白 */
-.site { --ink: #2b2723; --sub: #6f675e; --line: #d9d1c4; --accent: #8a6f4e; background: #f7f3ec; color: var(--ink); min-height: 100vh; }
+.site { --ink: #2b2723; --sub: #6f675e; --line: #d9d1c4; --accent: #8a6f4e; background: #f7f3ec; color: var(--ink); min-height: 100vh; overflow-x: clip; }
 .site a { color: inherit; }
 
 .header { display: flex; justify-content: space-between; align-items: center; padding: 24px 48px; border-bottom: 1px solid var(--line); gap: 16px; flex-wrap: wrap; }
@@ -12,8 +12,21 @@
 
 .hero { display: grid; grid-template-columns: auto 1.4fr 1fr; gap: 56px; padding: 72px 48px 96px; align-items: end; max-width: 1360px; margin: 0 auto; }
 .heroTitle { writing-mode: vertical-rl; font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 700; letter-spacing: 0.2em; line-height: 1.7; margin: 0; white-space: nowrap; align-self: start; }
-.heroTitle span { display: block; }
-.heroTitle span:last-child { padding-top: 3em; }
+.titleLine { display: block; }
+.titleLine:last-child { padding-top: 3em; }
+/* 一文字ずつ、墨がにじむように現れる */
+.char { display: inline-block; opacity: 0; filter: blur(6px); transform: translateY(-0.3em); animation: inkIn 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+@keyframes inkIn { to { opacity: 1; filter: blur(0); transform: none; } }
+.heroArt { position: relative; }
+.heroPhoto img { animation: drift 26s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.1) translate(-1.5%, -1%); } }
+/* ゆっくり回る円形の刻印 */
+.seal { position: absolute; left: -48px; bottom: -48px; width: 120px; height: 120px; fill: var(--accent); font-size: 9.4px; letter-spacing: 0.12em; animation: spin 40s linear infinite; background: #f7f3ec; border-radius: 50%; }
+.seal circle { fill: var(--accent); }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* 細い罫線（Reveal clip で左から引かれる） */
+.rule { display: block; height: 1px; background: var(--line); }
+.ruleDark { background: var(--ink); }
 .heroPhoto { height: 600px; border-radius: 0 !important; }
 .heroSide { padding-bottom: 8px; }
 .heroKicker { font-style: italic; color: var(--accent); letter-spacing: 0.1em; margin: 0 0 16px; }
@@ -28,27 +41,34 @@
   .heroTitle { font-size: 1.8rem; }
   .heroPhoto { height: 420px; }
   .heroSide { grid-column: 1 / -1; }
+  .seal { width: 88px; height: 88px; left: auto; right: -12px; bottom: -36px; }
   .header { padding: 18px 24px; }
 }
 
 .num { font-style: italic; color: var(--accent); letter-spacing: 0.12em; margin: 0 0 20px; font-size: 0.95rem; }
 .h2 { font-size: clamp(1.7rem, 3.5vw, 2.6rem); font-weight: 700; line-height: 1.6; letter-spacing: 0.08em; margin: 0 0 40px; }
 
-.about, .services, .flow { max-width: 1120px; margin: 0 auto; padding: 120px 24px; border-top: 1px solid var(--line); }
+.about, .services, .flow { max-width: 1120px; margin: 0 auto; padding: 0 24px 120px; }
+.about > .num, .services > .num, .flow > .num { margin-top: 120px; }
 .aboutGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
 .aboutGrid p { line-height: 2.3; color: var(--sub); margin: 0 0 20px; }
-@media (max-width: 760px) { .aboutGrid { grid-template-columns: 1fr; gap: 0; } .about, .services, .flow { padding: 80px 24px; } }
+@media (max-width: 760px) { .aboutGrid { grid-template-columns: 1fr; gap: 0; } .about, .services, .flow { padding: 0 24px 80px; } .about > .num, .services > .num, .flow > .num { margin-top: 80px; } }
 
-.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-.list li { display: grid; grid-template-columns: 80px 260px 1fr; gap: 24px; padding: 32px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.list { list-style: none; margin: 0; padding: 0; }
+.listRow { display: grid; grid-template-columns: 80px 260px 1fr; gap: 24px; padding: 32px 0; align-items: baseline; transition: padding 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.listRow:hover { padding-left: 12px; }
+.listRow:hover .listNo { color: var(--ink); }
+.listNo { transition: color 0.6s; }
 .listNo { font-style: italic; font-size: 1.4rem; color: var(--accent); }
 .list h3 { margin: 0; font-size: 1.3rem; }
 .list p { margin: 0; color: var(--sub); line-height: 2; }
-@media (max-width: 760px) { .list li { grid-template-columns: 48px 1fr; } .list p { grid-column: 2; } }
+@media (max-width: 760px) { .listRow { grid-template-columns: 48px 1fr; } .list p { grid-column: 2; } }
 
 .team { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 48px; align-items: center; padding: 80px 48px; background: #efe8dc; }
 .teamPhoto1 { height: 420px; border-radius: 0 !important; }
-.teamPhoto2 { height: 300px; border-radius: 0 !important; align-self: end; }
+.teamPhoto2 { height: 300px; border-radius: 0 !important; }
+.teamEnd { align-self: end; }
+.teamPhoto1 img, .teamPhoto2 img { animation: drift 30s ease-in-out infinite alternate; }
 .quote { margin: 0; text-align: center; }
 .quote blockquote { margin: 0 0 24px; font-size: clamp(1.2rem, 2.2vw, 1.6rem); line-height: 2; font-weight: 500; }
 .quote blockquote::before { content: "“"; display: block; font-size: 4rem; line-height: 1; color: var(--accent); }
@@ -65,14 +85,26 @@
 .recruit { display: grid; grid-template-columns: 1fr 1fr; background: var(--ink); color: #f7f3ec; }
 .recruit .num { color: #c9b08a; }
 .recruitText { padding: 96px 64px; }
-.recruitPhoto { min-height: 520px; border-radius: 0 !important; }
+.recruitArt { display: flex; }
+.recruitPhoto { min-height: 520px; flex: 1; border-radius: 0 !important; }
 .jobs { list-style: none; padding: 0; margin: 0 0 12px; border-top: 1px solid #5a534b; }
 .jobs li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #5a534b; flex-wrap: wrap; }
 .small { font-size: 0.78rem; opacity: 0.6; margin: 0 0 32px; }
-.btn { display: inline-block; border: 1px solid #f7f3ec; padding: 14px 40px; text-decoration: none; letter-spacing: 0.2em; }
-.btn:hover { background: #f7f3ec; color: var(--ink) !important; }
+.btn { display: inline-block; border: 1px solid #f7f3ec; padding: 14px 40px; text-decoration: none; letter-spacing: 0.2em; background: linear-gradient(#f7f3ec, #f7f3ec) no-repeat left / 0 100%; transition: background-size 0.6s cubic-bezier(0.7, 0, 0.2, 1), color 0.6s, letter-spacing 0.6s; }
+.btn:hover { background-size: 100% 100%; color: var(--ink) !important; letter-spacing: 0.3em; }
 @media (max-width: 860px) { .recruit { grid-template-columns: 1fr; } .recruitText { padding: 64px 24px; } .recruitPhoto { min-height: 280px; } }
 
 .footer { padding: 56px 48px; font-size: 0.85rem; color: var(--sub); text-align: center; }
 .footer p { margin: 0 0 4px; }
 .footerLogo { font-size: 1.1rem; color: var(--ink); letter-spacing: 0.2em; margin-bottom: 12px !important; }
+
+/* ナビの下線がゆっくり伸びる */
+.nav a { background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0 1px; transition: background-size 0.5s, color 0.3s; padding-bottom: 2px; }
+.nav a:hover { background-size: 100% 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .char { animation: none; opacity: 1; filter: none; transform: none; }
+  .seal, .heroPhoto img, .teamPhoto1 img, .teamPhoto2 img { animation: none; }
+}
+.nav .navRecruit { background: linear-gradient(var(--ink), var(--ink)) no-repeat left / 0 100%; }
+.nav .navRecruit:hover { background-size: 100% 100%; color: #f7f3ec; }

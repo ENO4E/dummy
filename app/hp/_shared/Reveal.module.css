@@ -1,0 +1,12 @@
+.reveal { transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), clip-path 1s cubic-bezier(0.7, 0, 0.2, 1); }
+.up { opacity: 0; transform: translateY(40px); }
+.left { opacity: 0; transform: translateX(-60px); }
+.right { opacity: 0; transform: translateX(60px); }
+.zoom { opacity: 0; transform: scale(0.88); }
+.fade { opacity: 0; }
+/* 完全に隠すと画面に入ったと判定されないため、わずかに残す */
+.clip { clip-path: inset(0 99.5% 0 0); }
+.shown { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; clip-path: none; transition: none; }
+}
