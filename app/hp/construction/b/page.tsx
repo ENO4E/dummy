@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { Cormorant_Garamond, Inter, Zen_Kaku_Gothic_New } from "next/font/google";
 import s from "./b.module.css";
 import DemoBar from "../../_shared/DemoBar";
 import Reveal from "../../_shared/Reveal";
-import CountUp from "../../_shared/CountUp";
 import Illust from "../../_shared/Illust";
-import { company, flow, news, services, stats, strengths, works } from "../_shared/data";
+import { company, flow, news, services, stats, works } from "../_shared/data";
 
 export const metadata: Metadata = { title: "B案 Architect | 株式会社テラス建設（デモ）" };
 
@@ -14,7 +12,7 @@ const inter = Inter({ weight: ["200", "300", "400"], subsets: ["latin"], display
 const corm = Cormorant_Garamond({ weight: ["300", "400"], style: ["normal", "italic"], subsets: ["latin"], display: "swap", variable: "--font-corm" });
 const zen = Zen_Kaku_Gothic_New({ weight: ["300", "400", "500"], subsets: ["latin"], preload: false, display: "swap" });
 
-// 建物の立面図（線画）。順に線が引かれていく
+// 建物の立面図（線画・静止）
 const lines: string[] = [
   "M20 420 H580", // 地盤線
   "M120 420 V120 H360 V420", // 本体
@@ -68,7 +66,7 @@ export default function ConstructionB() {
         <div className={s.heroDraw}>
           <svg viewBox="0 0 600 470" className={s.drawing} aria-hidden="true">
             {lines.map((d, i) => (
-              <path key={i} d={d} pathLength={1} className={s.draw} style={{ "--d": `${0.3 + i * 0.28}s` } as CSSProperties} />
+              <path key={i} d={d} className={s.draw} />
             ))}
             <text x="310" y="466" className={s.dim}>W 38,000</text>
             <text x="572" y="275" className={s.dim} transform="rotate(90 572 275)">H 31,500</text>
@@ -86,17 +84,10 @@ export default function ConstructionB() {
         </div>
       </section>
 
-      <div className={s.ticker} aria-hidden="true">
-        <div className={s.tickerTrack}>
-          {Array.from({ length: 2 }).map((_, k) => (
-            <span key={k}>Plan · Section · Elevation · Structure · Detail · Site · Plan · Section · Elevation · Structure · Detail · Site ·&nbsp;</span>
-          ))}
-        </div>
-      </div>
 
       <section id="about" className={s.section}>
         <div className={s.about}>
-          <Reveal variant="clip" className={s.aboutImg}>
+          <Reveal variant="fade" className={s.aboutImg}>
             <Illust src="construction/blueprint" alt="図面を広げた打ち合わせ" className={s.aboutPhoto} />
           </Reveal>
           <div>
@@ -122,7 +113,7 @@ export default function ConstructionB() {
         {stats.map((v, i) => (
           <Reveal key={v.label} variant="fade" delay={i * 150} className={s.stat}>
             <p className={s.statNum}>
-              <CountUp to={v.value} duration={2400} />
+              {v.value.toLocaleString()}
               <small>{v.unit}</small>
             </p>
             <span className={s.statRule} aria-hidden="true" />
@@ -152,18 +143,13 @@ export default function ConstructionB() {
 
       <section id="works" className={s.worksSec}>
         <div className={s.worksHead}>
-          <div>
-            <Reveal variant="fade"><p className={s.num}>03 / Works</p></Reveal>
-            <Reveal variant="up"><h2 className={s.h2}>施工実績</h2></Reveal>
-          </div>
-          <p className={s.scrollHint}>Scroll <span aria-hidden="true">⟶</span></p>
+          <Reveal variant="fade"><p className={s.num}>03 / Works</p></Reveal>
+          <Reveal variant="up"><h2 className={s.h2}>施工実績</h2></Reveal>
         </div>
         <div className={s.gallery}>
           {works.map((w, i) => (
             <figure key={w.title} className={s.work}>
-              <Reveal variant="clip" delay={i * 120}>
-                <Illust src={`construction/${w.img}`} alt={w.title} className={s.workPhoto} />
-              </Reveal>
+              <Illust src={`construction/${w.img}`} alt={w.title} className={s.workPhoto} />
               <figcaption>
                 <span>{String(i + 1).padStart(2, "0")}</span>
                 <span>{w.cat} / {w.year}</span>
@@ -174,26 +160,9 @@ export default function ConstructionB() {
         </div>
       </section>
 
-      <section className={s.section}>
-        <Reveal variant="fade"><p className={s.num}>04 / Philosophy</p></Reveal>
-        <div className={s.phil}>
-          {strengths.map((v, i) => (
-            <Reveal key={v.title} variant="fade" delay={i * 200}>
-              <div className={s.philItem}>
-                <p className={s.philIdx}>{["i.", "ii.", "iii."][i]}</p>
-                <h3>{v.title}</h3>
-                <p>{v.text}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-        <Reveal variant="clip" className={s.wide}>
-          <Illust src="construction/frame" alt="木造の骨組み" className={s.widePhoto} />
-        </Reveal>
-      </section>
 
       <section id="process" className={s.section}>
-        <Reveal variant="fade"><p className={s.num}>05 / Process</p></Reveal>
+        <Reveal variant="fade"><p className={s.num}>04 / Process</p></Reveal>
         <Reveal variant="up"><h2 className={s.h2}>ご相談から引き渡しまで</h2></Reveal>
         <div className={s.process}>
           {flow.map((f, i) => (
@@ -209,7 +178,7 @@ export default function ConstructionB() {
       </section>
 
       <section id="news" className={s.section}>
-        <Reveal variant="fade"><p className={s.num}>06 / News</p></Reveal>
+        <Reveal variant="fade"><p className={s.num}>05 / News</p></Reveal>
         <ul className={s.news}>
           {news.map((n) => (
             <li key={n.title}>
@@ -223,7 +192,7 @@ export default function ConstructionB() {
 
       <section id="contact" className={s.contact}>
         <Reveal variant="fade">
-          <p className={s.num}>07 / Contact</p>
+          <p className={s.num}>06 / Contact</p>
           <h2 className={s.contactTitle}>Let&apos;s draw the first line.</h2>
           <p className={s.body}>計画の初期段階からご相談ください。敷地の確認、概算、工程の検討をお手伝いします。</p>
           <p className={s.tel}>{company.tel}</p>

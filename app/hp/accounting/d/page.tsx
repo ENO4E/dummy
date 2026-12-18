@@ -1,20 +1,15 @@
 import type { Metadata } from "next";
-import { Yuji_Syuku, Zen_Old_Mincho } from "next/font/google";
-import type { CSSProperties } from "react";
+import Link from "next/link";
 import s from "./d.module.css";
-import DemoBar from "../../_shared/DemoBar";
 import Reveal from "../../_shared/Reveal";
 import CountUp from "../../_shared/CountUp";
 import Illust from "../../_shared/Illust";
 import InView from "./InView";
+import { SecHead, Tate, kanji } from "./parts";
 import { flow, news, office, prices, services, stats, strengths } from "../_shared/data";
 
 export const metadata: Metadata = { title: "D案 Wa Modern | ソラノ会計事務所（デモ）" };
 
-const mincho = Zen_Old_Mincho({ weight: ["400", "700", "900"], subsets: ["latin"], preload: false, display: "swap" });
-const fude = Yuji_Syuku({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--fude" });
-
-const kanji = ["一", "二", "三", "四", "五", "六"];
 const obi = ["相続税の申告", "生前贈与のご相談", "遺言・遺産分割", "自社株の評価", "後継者への承継計画", "不動産の評価", "二次相続の試算"];
 const worries = [
   "親の財産がどれくらいあるのか、把握できていない",
@@ -23,51 +18,9 @@ const worries = [
   "会社を子どもに継がせたいが、株の評価が心配",
 ];
 
-// 縦書きの見出し。一文字ずつ現れる（delay はミリ秒）
-function Tate({ text, base = 0, step = 110, className = "" }: { text: string; base?: number; step?: number; className?: string }) {
-  return (
-    <span className={`${s.tate} ${className}`} aria-label={text}>
-      {Array.from(text).map((c, i) => (
-        <span key={i} aria-hidden="true" className={s.ch} style={{ animationDelay: `${base + i * step}ms` } as CSSProperties}>
-          {c}
-        </span>
-      ))}
-    </span>
-  );
-}
-
-function SecHead({ ja, en }: { ja: string; en: string }) {
-  return (
-    <InView className={s.secHead} onClass={s.on}>
-      <Tate text={ja} />
-      <span className={s.secEn}>{en}</span>
-      <span className={s.secSeal} aria-hidden="true">印</span>
-    </InView>
-  );
-}
-
 export default function DesignD() {
   return (
-    <div className={`${s.site} ${mincho.className} ${fude.variable}`}>
-      <DemoBar industry="accounting" current="d" />
-
-      <header className={s.header}>
-        <a href="#top" className={s.logo}>
-          <span className={s.logoSeal} aria-hidden="true">空</span>
-          <span>
-            <small>税理士法人（デモ）</small>
-            {office.name}
-          </span>
-        </a>
-        <nav className={s.nav}>
-          <a href="#souzoku">相続・承継</a>
-          <a href="#services">業務案内</a>
-          <a href="#price">顧問料</a>
-          <a href="#flow">ご相談の流れ</a>
-          <a href="#contact" className={s.navCta}>ご相談</a>
-        </nav>
-      </header>
-
+    <>
       <section id="top" className={s.hero}>
         <div className={s.seigaiha} aria-hidden="true" />
         <div className={`${s.ink} ${s.ink1}`} aria-hidden="true" />
@@ -138,6 +91,9 @@ export default function DesignD() {
                 相続は一生に何度もあることではありません。だからこそ、わからないことは何度でもお尋ねください。
                 ご家族の事情に合わせて、いちばん穏やかな道筋を一緒に考えます。
               </p>
+              <Link href="/hp/accounting/d/about/" className={s.moreLink}>
+                事務所のご案内・アクセス
+              </Link>
             </Reveal>
             <Reveal variant="clip" delay={300}>
               <Illust src="accounting/consult" alt="面談でご相談を伺う様子（仮のイラスト）" className={s.philoImg} />
@@ -188,6 +144,9 @@ export default function DesignD() {
                   ))}
                 </ul>
                 <p className={s.worriesNote}>ひとつでも当てはまれば、まずは初回無料の面談でお話をお聞かせください。</p>
+                <Link href="/hp/accounting/d/inheritance/" className={s.moreLink}>
+                  相続・事業承継のくわしいご案内
+                </Link>
               </div>
             </Reveal>
           </div>
@@ -307,45 +266,6 @@ export default function DesignD() {
           </ul>
         </div>
       </section>
-
-      <section id="contact" className={s.cta}>
-        <div className={`${s.ink} ${s.inkCta}`} aria-hidden="true" />
-        <div className={s.ctaInner}>
-          <InView className={s.ctaTitleWrap} onClass={s.on}>
-            <h2 className={s.ctaTitle}>
-              <Tate text="まずは、" base={0} step={140} />
-              <Tate text="お話から。" base={560} step={140} />
-            </h2>
-          </InView>
-          <div className={s.ctaBody}>
-            <p>
-              初回のご相談は無料です。ご家族おそろいでも、おひとりでも。
-              <br />
-              オンラインでの面談も承っております。
-            </p>
-            <p className={s.ctaTel}>{office.tel}</p>
-            <p className={s.ctaHours}>{office.hours}</p>
-            <a href={`tel:${office.tel}`} className={s.btnShu}>お電話でご相談</a>
-          </div>
-          <InView className={s.ctaSealWrap} onClass={s.on}>
-            <span className={s.ctaSeal} aria-hidden="true">
-              空野
-              <br />
-              之印
-            </span>
-          </InView>
-        </div>
-      </section>
-
-      <footer className={s.footer}>
-        <p className={s.footerName}>{office.name}</p>
-        <p>{office.address}</p>
-        <p>
-          TEL {office.tel}　{office.hours}
-        </p>
-        <p className={s.small}>※デモ用の架空の会社です。掲載の名称・住所・電話番号・料金はすべて例示です。</p>
-        <p className={s.copy}>© {office.nameEn}</p>
-      </footer>
-    </div>
+    </>
   );
 }

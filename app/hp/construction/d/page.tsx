@@ -1,54 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BIZ_UDPGothic, Inter } from "next/font/google";
 import s from "./d.module.css";
-import DemoBar from "../../_shared/DemoBar";
+import Shell, { base } from "./Shell";
 import Reveal from "../../_shared/Reveal";
 import CountUp from "../../_shared/CountUp";
 import Illust from "../../_shared/Illust";
 import InView from "./InView";
+import { areas } from "./areas";
 import { company, flow, news, services, stats, strengths, works } from "../_shared/data";
 
 export const metadata: Metadata = { title: "D案 Civil Blue | 株式会社テラス建設（デモ）" };
 
-const biz = BIZ_UDPGothic({ weight: ["400", "700"], subsets: ["latin"], preload: false, display: "swap" });
-const inter = Inter({ weight: ["500", "700", "800"], subsets: ["latin"], display: "swap", variable: "--font-num" });
-
-// 対応エリア（架空の地名）。x / y は地図上の位置（%）
-const areas = [
-  { name: "サンプル区", x: 52, y: 50, main: true },
-  { name: "デモ市", x: 30, y: 36 },
-  { name: "北デモ町", x: 40, y: 16 },
-  { name: "見本台", x: 72, y: 28 },
-  { name: "例示川町", x: 68, y: 72 },
-  { name: "テスト浜", x: 36, y: 78 },
-  { name: "仮置市", x: 16, y: 60 },
-  { name: "モデル原", x: 86, y: 52 },
-];
-
 export default function DesignD() {
   return (
-    <div className={`${s.site} ${biz.className} ${inter.variable}`}>
-      <DemoBar industry="construction" current="d" />
-
-      <header className={s.header}>
-        <Link href="/hp/construction/d/" className={s.logo}>
-          <span className={s.logoMark} aria-hidden="true">T</span>
-          <span>
-            <small>{company.nameEn}</small>
-            {company.name}
-          </span>
-        </Link>
-        <nav className={s.nav}>
-          <a href="#services">事業内容</a>
-          <a href="#numbers">数字で見る</a>
-          <a href="#area">対応エリア</a>
-          <a href="#works">施工実績</a>
-          <a href="#news">お知らせ</a>
-        </nav>
-        <a href="#contact" className={s.headBtn}>お問い合わせ</a>
-      </header>
-
+    <Shell current="top">
       {/* ヒーロー：斜めパネルがスライドインし、道路の白線が手前に流れてくる */}
       <section className={s.hero}>
         <div className={s.panelA} aria-hidden="true" />
@@ -66,7 +31,7 @@ export default function DesignD() {
               道路・上下水道・造成から、オフィスビル・住宅まで。創業{stats[0].value}年、地域のインフラを支えてきた技術と、確かな施工管理でお応えします。
             </p>
             <div className={s.heroBtns}>
-              <a href="#services" className={s.btnWhite}>事業内容を見る</a>
+              <Link href={`${base}services/`} className={s.btnWhite}>事業内容を見る</Link>
               <a href="#contact" className={s.btnLine}>ご相談・お見積り</a>
             </div>
           </div>
@@ -125,6 +90,9 @@ export default function DesignD() {
             </Reveal>
           ))}
         </div>
+        <p className={s.more}>
+          <Link href={`${base}services/`} className={s.moreLink}>事業内容をくわしく見る <span aria-hidden="true">→</span></Link>
+        </p>
       </section>
 
       {/* 数字 */}
@@ -185,6 +153,7 @@ export default function DesignD() {
                 <li key={a.name} className={a.main ? s.areaMain : undefined}>{a.name}</li>
               ))}
             </ul>
+            <Link href={`${base}company/`} className={s.moreLink}>会社概要・アクセス <span aria-hidden="true">→</span></Link>
           </Reveal>
           <InView className={s.map}>
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" className={s.mapBg} aria-hidden="true">
@@ -271,36 +240,6 @@ export default function DesignD() {
           ))}
         </ul>
       </section>
-
-      {/* 問い合わせ */}
-      <section id="contact" className={s.cta}>
-        <div className={s.ctaStripes} aria-hidden="true" />
-        <Reveal variant="zoom" className={s.ctaInner}>
-          <p className={`${s.eyebrow} ${s.eyebrowLight}`}>CONTACT</p>
-          <h2 className={s.ctaTitle}>工事のご相談・お見積りはお気軽に</h2>
-          <p className={s.ctaTel}>
-            <span>TEL</span>
-            {company.tel}
-          </p>
-          <p className={s.ctaHours}>{company.hours}</p>
-          <a href="#contact" className={s.btnWhite}>お問い合わせ</a>
-        </Reveal>
-      </section>
-
-      <footer className={s.footer}>
-        <div className={s.footerInner}>
-          <div>
-            <p className={s.footerName}>{company.name}</p>
-            <p>{company.address}</p>
-            <p>TEL {company.tel}</p>
-          </div>
-          <div>
-            <p>創業 {company.founded}</p>
-            <p>{company.license}</p>
-          </div>
-        </div>
-        <p className={s.demoNote}>※デモ用の架空の会社です。社名・所在地・電話番号・実績はすべて架空のものです。</p>
-      </footer>
-    </div>
+    </Shell>
   );
 }

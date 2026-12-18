@@ -89,3 +89,24 @@
 
 .footer { background: var(--leaf); color: #fff0e6; text-align: center; padding: 0 20px 48px; font-size: 0.85rem; }
 .footer p { margin: 0 0 4px; }
+
+/* ===== 下層ページ追加にあわせた共通部分（ヘッダーの現在地・フッターのナビ・「もっとくわしく」） ===== */
+.nav a { transition: background 0.2s, transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.nav a:hover { transform: translateY(-2px) rotate(-2deg); }
+.nav .navActive { background: #fff1c2; box-shadow: inset 0 0 0 2px var(--ink); }
+.marqueeRev { transform: rotate(1.5deg); background: var(--sun); color: var(--ink); }
+.marqueeRev .marqueeTrack { animation-direction: reverse; }
+.marqueeRev .marqueeTrack i { color: var(--coral); }
+.more { text-align: center; margin: 56px 0 0; }
+.moreBtn {
+  display: inline-block; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 14px 32px; font-weight: 900; text-decoration: none;
+  box-shadow: 4px 4px 0 var(--ink); transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.3s, background 0.2s;
+}
+.moreBtn:hover { transform: translate(-2px, -2px) rotate(-1.5deg); box-shadow: 7px 7px 0 var(--ink); background: #fff1c2; }
+.svcCard, .flow li { transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.flow li:hover { transform: translate(-3px, -3px) rotate(1deg); }
+.footerNav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; padding: 24px 0 28px; margin-bottom: 20px; border-top: 2px dashed rgba(255, 255, 255, 0.35); font-weight: 700; font-size: 0.9rem; }
+.footerNav a { text-decoration: none; }
+.footerNav a:hover { text-decoration: underline wavy; text-underline-offset: 6px; }
+.footerNote { opacity: 0.8; font-size: 0.78rem; margin-top: 12px !important; }
+@media (prefers-reduced-motion: reduce) { .nav a, .moreBtn, .svcCard, .flow li { transition: none; } }

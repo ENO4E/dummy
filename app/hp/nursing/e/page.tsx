@@ -1,73 +1,52 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Inter } from "next/font/google";
 import s from "./e.module.css";
-import DemoBar from "../_shared/DemoBar";
 import DummyPhoto from "../_shared/DummyPhoto";
 import Reveal from "../../_shared/Reveal";
 import CountUp from "../../_shared/CountUp";
-import { flow, jobs, services, station, voices } from "../_shared/data";
+import { flow, jobs, news, services, station, voices } from "../_shared/data";
+import { Marquee, NextPage, Rule } from "./parts";
 
 export const metadata: Metadata = { title: "E案 Swiss Cool" };
 
-const inter = Inter({ subsets: ["latin"], weight: ["400", "700", "900"], display: "swap" });
-
-const ticker = ["HOME NURSING", "訪問看護", "24H / 365D", "医療的ケア", "REHABILITATION", "リハビリ", "END-OF-LIFE CARE", "看取り"];
-
-// セクションの区切りに流れる文字帯
-function Marquee({ reverse = false }: { reverse?: boolean }) {
+// セクションの見出し。番号が数え上がり、右に下層ページへのリンク
+function SecHead({ no, jp, en, href }: { no: number; jp: string; en: string; href?: string }) {
   return (
-    <div className={`${s.marquee} ${reverse ? s.marqueeRev : ""}`} aria-hidden="true">
-      <div className={s.marqueeTrack}>
-        {[...ticker, ...ticker].map((w, i) => (
-          <span key={i}>{w}<i>●</i></span>
-        ))}
-      </div>
+    <div className={s.secHead}>
+      <span className={s.secNo}>0<CountUp to={no} duration={900} /></span>
+      <Reveal variant="left"><h2>{jp}<small>{en}</small></h2></Reveal>
+      {href && (
+        <Link href={href} className={s.secMore}>
+          <span className={s.roll} data-t="View more →"><span>View more →</span></span>
+        </Link>
+      )}
     </div>
-  );
-}
-
-// 罫線が左から引かれる
-function Rule({ delay = 0 }: { delay?: number }) {
-  return (
-    <Reveal variant="clip" delay={delay}>
-      <span className={s.rule} aria-hidden="true" />
-    </Reveal>
   );
 }
 
 export default function DesignE() {
   return (
-    <div className={`${s.site} ${inter.className}`}>
-      <DemoBar current="e" />
-      <header className={s.header}>
-        <Link href="/hp/nursing/e/" className={s.logo}>LUMINA®</Link>
-        <span className={s.meta}>訪問看護ステーション</span>
-        <nav className={s.nav}>
-          <a href="#services">01 できること</a>
-          <a href="#voice">02 スタッフ</a>
-          <a href="#flow">03 ご利用の流れ</a>
-          <a href="#recruit" className={s.navRecruit}>04 採用情報 ↘</a>
-        </nav>
-      </header>
-
+    <>
       <section className={s.hero}>
         <div className={s.heroMeta}>
           <span>[訪問看護ステーション]</span>
           <span>{station.area}</span>
           <span><CountUp to={24} duration={1200} />h / <CountUp to={365} duration={1600} />d</span>
         </div>
+        <span className={s.runLine} aria-hidden="true" />
         <h1 className={s.heroTitle}>
           <span className={s.mask}><span className={`${s.en} ${s.slide1}`}>HOME</span></span>
           <span className={s.mask}><span className={`${s.en} ${s.slide2}`}>NURSING<span className={s.dot}>.</span></span></span>
         </h1>
         <div className={s.heroBottom}>
-          <p className={s.heroJp}>看護師が、<br />家に来る。</p>
-          <p className={s.heroLead}>
+          <p className={`${s.heroJp} ${s.late1}`}>看護師が、<br />家に来る。</p>
+          <p className={`${s.heroLead} ${s.late2}`}>
             ルミナは、看護師・理学療法士・作業療法士がご自宅を訪問し、医療的ケア・リハビリ・看取りまでを行う訪問看護ステーションです。
           </p>
           <div className={s.heroPhotoWrap}>
-            <DummyPhoto label="玄関先で靴を揃える看護師" tone="mono" cool className={s.heroPhoto} />
+            <div className={s.wipe}>
+              <DummyPhoto label="玄関先で靴を揃える看護師" tone="mono" cool className={s.heroPhoto} />
+            </div>
             <span className={s.badge} aria-hidden="true">
               <svg viewBox="0 0 100 100">
                 <defs><path id="e-badge" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" /></defs>
@@ -82,21 +61,18 @@ export default function DesignE() {
       <Marquee />
 
       <section id="services" className={s.section}>
-        <div className={s.secHead}>
-          <span className={s.secNo}>0<CountUp to={1} duration={900} /></span>
-          <Reveal variant="left"><h2>できること<small>Services</small></h2></Reveal>
-        </div>
+        <SecHead no={1} jp="できること" en="Services" href="/hp/nursing/e/services/" />
         <Rule />
         <ul className={s.rows}>
           {services.map((v, i) => (
             <li key={v.no}>
               <Reveal variant="up" delay={i * 90}>
-                <div className={s.row}>
+                <Link href="/hp/nursing/e/services/" className={s.row}>
                   <span className={s.rowNo}>{v.no}</span>
                   <h3>{v.title}</h3>
                   <p>{v.text}</p>
                   <span className={s.rowArrow}>→</span>
-                </div>
+                </Link>
               </Reveal>
               <Rule delay={i * 90 + 150} />
             </li>
@@ -105,10 +81,7 @@ export default function DesignE() {
       </section>
 
       <section id="voice" className={s.section}>
-        <div className={s.secHead}>
-          <span className={s.secNo}>0<CountUp to={2} duration={900} /></span>
-          <Reveal variant="left"><h2>スタッフ<small>People</small></h2></Reveal>
-        </div>
+        <SecHead no={2} jp="スタッフ" en="People" href="/hp/nursing/e/staff/" />
         <Rule />
         <div className={s.people}>
           {voices.map((v, i) => (
@@ -129,10 +102,7 @@ export default function DesignE() {
       <Marquee reverse />
 
       <section id="flow" className={s.section}>
-        <div className={s.secHead}>
-          <span className={s.secNo}>0<CountUp to={3} duration={900} /></span>
-          <Reveal variant="left"><h2>ご利用の流れ<small>Flow</small></h2></Reveal>
-        </div>
+        <SecHead no={3} jp="ご利用の流れ" en="Flow" href="/hp/nursing/e/flow/" />
         <Rule />
         <ol className={s.flow}>
           {flow.map((f, i) => (
@@ -147,8 +117,26 @@ export default function DesignE() {
         </ol>
       </section>
 
+      <section id="news" className={s.section}>
+        <SecHead no={4} jp="お知らせ" en="News" href="/hp/nursing/e/about/" />
+        <Rule />
+        <ul className={s.newsList}>
+          {news.map((n, i) => (
+            <li key={n.title}>
+              <Reveal variant="up" delay={i * 90}>
+                <div className={s.newsRow}>
+                  <time className={s.mono}>{n.date}</time>
+                  <span className={s.newsTag}>{n.label}</span>
+                  <span>{n.title}</span>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section id="recruit" className={s.recruit}>
-        <p className={s.mono}>04 — Recruit</p>
+        <p className={s.mono}>05 — Recruit</p>
         <h2 className={s.recruitTitle}>
           <span className={s.mask}><Reveal variant="up" className={s.rise}>WE&apos;RE</Reveal></span>
           <span className={s.mask}><Reveal variant="up" delay={150} className={s.rise}>HIRING<span className={s.arrowBob}>↘</span></Reveal></span>
@@ -168,11 +156,7 @@ export default function DesignE() {
         </div>
       </section>
 
-      <footer className={s.footer}>
-        <span>LUMINA® Home Nursing</span>
-        <span>{station.address}</span>
-        <span>TEL {station.tel}</span>
-      </footer>
-    </div>
+      <NextPage href="/hp/nursing/e/services/" en="SERVICES" jp="サービスの詳細へ" />
+    </>
   );
 }
