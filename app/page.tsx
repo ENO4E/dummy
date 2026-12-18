@@ -31,6 +31,22 @@ const demos = [
     ),
   },
   {
+    href: "/nursing-designs/",
+    label: "Design",
+    title: "訪問看護HP デザイン案",
+    text: "同じ内容で見た目だけを変えた5案（Editorial・Bento・Cinematic・Organic・Swiss）。",
+    tags: ["5案", "比較用"],
+    accent: "blue",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="8" height="8" rx="2" />
+        <rect x="13" y="3" width="8" height="8" rx="2" />
+        <rect x="3" y="13" width="8" height="8" rx="2" />
+        <rect x="13" y="13" width="8" height="8" rx="2" />
+      </svg>
+    ),
+  },
+  {
     href: "/intranet/",
     label: "Intranet",
     title: "イントラネット",
