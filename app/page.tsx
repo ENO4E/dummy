@@ -30,6 +30,20 @@ const demos = [
       </svg>
     ),
   },
+  {
+    href: "/calendar/",
+    label: "Calendar",
+    title: "工事予定カレンダー",
+    text: "電気工事会社向けの作業予定表。週・月の切り替え、操作者の割り当て、認証状況をひと目で。",
+    tags: ["週・月表示", "予定の登録", "印刷対応"],
+    accent: "orange",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M3 10h18M8 3v4M16 3v4M7 14h3M14 14h3M7 17h3" />
+      </svg>
+    ),
+  },
 ] as const;
 
 export default function Home() {
