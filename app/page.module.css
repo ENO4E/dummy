@@ -1,6 +1,7 @@
 .page {
   --teal: #14b8a6;
   --blue: #3b82f6;
+  --orange: #ea7a1a;
   --card-bg: rgba(255, 255, 255, 0.72);
   --card-border: rgba(15, 23, 42, 0.08);
   position: relative;
@@ -35,7 +36,7 @@
 .wrap {
   position: relative;
   width: 100%;
-  max-width: 880px;
+  max-width: 1080px;
 }
 
 .head {
@@ -89,7 +90,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 20px;
 }
 
@@ -111,6 +112,7 @@
 
 .teal { --c: var(--teal); }
 .blue { --c: var(--blue); }
+.orange { --c: var(--orange); }
 
 .card:hover,
 .card:focus-visible {

@@ -1,0 +1,197 @@
+.page {
+  --naiji: #94a3b8;
+  --shonin: #2563eb;
+  --kanryo: #d4a106;
+  --cancel: #b42318;
+  --orange: #ea7a1a;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+}
+
+.loading { padding: 80px 20px; text-align: center; color: var(--muted); }
+
+/* 見出し */
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.org { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.h1 { margin: 2px 0 0; font-size: 1.6rem; letter-spacing: 0.02em; }
+.headActions { display: flex; gap: 8px; }
+
+.primary, .ghost, .danger {
+  font: inherit; font-size: 0.92rem; font-weight: 700; padding: 9px 16px; border-radius: 10px; cursor: pointer; border: 1px solid transparent;
+}
+.primary { background: var(--orange); color: #fff; }
+.primary:hover { filter: brightness(1.06); }
+.ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+.ghost:hover { border-color: var(--muted); }
+.danger { background: transparent; color: var(--error); border-color: color-mix(in srgb, var(--error) 40%, transparent); }
+
+/* 操作バー */
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px;
+}
+.nav { display: flex; align-items: center; gap: 6px; }
+.nav button {
+  font: inherit; min-width: 38px; height: 38px; padding: 0 12px; border-radius: 9px; cursor: pointer;
+  background: var(--bg); color: var(--text); border: 1px solid var(--border); font-size: 0.92rem; white-space: nowrap;
+}
+.nav button:hover { border-color: var(--orange); }
+.range { margin-left: 8px; font-size: 1.15rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); }
+.seg button { font: inherit; font-size: 0.9rem; border: 0; background: transparent; color: var(--muted); padding: 6px 18px; border-radius: 7px; cursor: pointer; }
+.seg .on { background: var(--surface); color: var(--text); font-weight: 700; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; flex: 1; justify-content: flex-end; }
+.filters select, .filters input {
+  font: inherit; font-size: 0.9rem; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg); color: var(--text);
+}
+.filters input { min-width: 220px; flex: 0 1 280px; }
+
+/* 件数 */
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.sumItem {
+  --c: var(--muted);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+  padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
+  border-left: 4px solid var(--c);
+}
+.sumItem span { font-size: 0.82rem; color: var(--muted); }
+.sumItem strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.alert { --c: var(--orange); background: color-mix(in srgb, var(--orange) 8%, var(--surface)); }
+
+/* 段階ごとの色 */
+.sNaiji { --c: var(--naiji); }
+.sShonin { --c: var(--shonin); }
+.sKanryo { --c: var(--kanryo); }
+.sCancel { --c: var(--cancel); }
+
+/* 週表示：日付ごとの行に予定を横に並べる */
+.week { display: grid; gap: 8px; }
+.dayRow {
+  display: grid; grid-template-columns: 92px 1fr; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 14px; overflow: hidden; min-height: 96px;
+}
+.dayRow.today { border-color: var(--orange); box-shadow: 0 0 0 2px color-mix(in srgb, var(--orange) 25%, transparent); }
+.dayHead {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: var(--bg); border-right: 1px solid var(--border); padding: 8px;
+}
+.dayHead strong { font-size: 1.7rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.dayHead span { font-size: 0.78rem; color: var(--muted); }
+.dayHead em { font-style: normal; font-size: 0.7rem; font-weight: 700; color: #fff; background: var(--orange); padding: 1px 8px; border-radius: 999px; }
+.sat strong, .sat { color: #2563eb; }
+.sun strong, .sun { color: #dc2626; }
+
+.jobs { display: flex; gap: 8px; padding: 10px; overflow-x: auto; align-items: stretch; }
+.none { margin: auto 0; color: var(--muted); font-size: 0.85rem; padding-left: 4px; }
+
+.job {
+  position: relative; flex: 0 0 196px; display: grid; gap: 2px; align-content: start; text-align: left;
+  font: inherit; color: var(--text); cursor: pointer;
+  padding: 8px 10px 26px; border-radius: 10px; border: 1px solid var(--border); border-top: 4px solid var(--c);
+  background: color-mix(in srgb, var(--c) 7%, var(--surface));
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.job:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1); }
+.job.sCancel { opacity: 0.6; }
+.job.sCancel .customer { text-decoration: line-through; }
+
+.ticket { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ticket b { font-size: 0.68rem; padding: 1px 6px; border-radius: 999px; }
+.ok { background: #e7f6ec; color: #1f7a3d; }
+.ng { background: #fff6dd; color: #8a5a00; }
+.customer { font-weight: 700; font-size: 0.9rem; line-height: 1.35; margin: 2px 0 4px; }
+.row { display: flex; gap: 6px; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.row i { font-style: normal; color: var(--muted); width: 2.2em; flex-shrink: 0; }
+.warn { color: var(--orange); font-weight: 700; }
+.stageTag {
+  position: absolute; right: 8px; bottom: 6px; font-size: 0.7rem; font-weight: 700; color: #fff;
+  background: var(--c); padding: 1px 8px; border-radius: 999px;
+}
+
+.addSlot {
+  flex: 0 0 44px; font: inherit; font-size: 1.2rem; color: var(--muted); cursor: pointer;
+  border: 1px dashed var(--border); border-radius: 10px; background: transparent;
+}
+.addSlot:hover { color: var(--orange); border-color: var(--orange); }
+
+/* 月表示 */
+.month {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+  background: var(--border); gap: 1px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+}
+.mHead { background: var(--bg); text-align: center; font-size: 0.82rem; font-weight: 700; padding: 6px 0; }
+.mCell {
+  font: inherit; text-align: left; color: var(--text); cursor: pointer; border: 0;
+  background: var(--surface); min-height: 112px; padding: 6px; display: flex; flex-direction: column; gap: 3px;
+}
+.mCell:hover { background: color-mix(in srgb, var(--orange) 6%, var(--surface)); }
+.mCell.out { background: var(--bg); color: var(--muted); }
+.mCell.today { box-shadow: inset 0 0 0 2px var(--orange); }
+.mDate { font-weight: 700; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.chip {
+  display: block; font-size: 0.72rem; line-height: 1.4; padding: 1px 6px; border-radius: 5px;
+  background: color-mix(in srgb, var(--c) 16%, transparent); border-left: 3px solid var(--c);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.more { font-size: 0.72rem; color: var(--muted); padding-left: 4px; }
+
+/* 下段：凡例と連絡先 */
+.bottom { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 12px; margin-top: 16px; }
+.legend, .contacts { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+.legend h2, .contacts h2 { font-size: 0.95rem; margin: 0 0 10px; }
+.legendItem {
+  display: inline-flex; align-items: center; gap: 6px; margin: 0 12px 6px 0; font-size: 0.85rem;
+}
+.legendItem::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--c); }
+.legend p { margin: 6px 0 0; font-size: 0.8rem; color: var(--muted); }
+.contacts ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.contacts li { display: grid; grid-template-columns: 6.5em 1fr auto; gap: 8px; font-size: 0.88rem; padding: 4px 0; border-bottom: 1px solid var(--border); }
+.contacts li:last-child { border-bottom: 0; }
+.contacts li span { color: var(--muted); }
+.contacts a { color: var(--primary); font-variant-numeric: tabular-nums; text-decoration: none; }
+
+/* 入力画面 */
+.overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: grid; place-items: center; padding: 16px; z-index: 50; }
+.modal {
+  width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); color: var(--text); border-radius: 16px; padding: 20px 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+.modal h2 { margin: 0 0 14px; font-size: 1.15rem; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.grid2 label { min-width: 0; display: grid; gap: 4px; font-size: 0.8rem; color: var(--muted); }
+.grid2 input, .grid2 select, .grid2 textarea {
+  font: inherit; font-size: 0.95rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; width: 100%; min-width: 0;
+}
+.full { grid-column: 1 / -1; }
+.grid2 .check input { width: auto; }
+.grid2 .check { display: flex; align-items: center; gap: 8px; align-self: end; padding-bottom: 8px; color: var(--text); font-size: 0.92rem; }
+.modalFoot { display: flex; gap: 8px; margin-top: 16px; }
+.modalFoot span { flex: 1; }
+
+@media (max-width: 760px) {
+  .page { padding: 16px 12px 40px; }
+  .filters { margin-left: 0; justify-content: stretch; }
+  .filters input { min-width: 0; flex: 1 1 100%; }
+  .dayRow { grid-template-columns: 64px 1fr; }
+  .dayHead strong { font-size: 1.3rem; }
+  .mCell { min-height: 72px; }
+  .chip { font-size: 0.65rem; }
+  .grid2 { grid-template-columns: 1fr; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .ok { background: #13261a; color: #6fd394; }
+  .ng { background: #2d2610; color: #f2c55c; }
+}
+
+/* 印刷：操作部品を消して、紙の予定表のように1週間を並べる */
+@media print {
+  .headActions, .toolbar .seg, .filters, .nav button, .addSlot, .legend p { display: none !important; }
+  .page { max-width: none; padding: 0; }
+  .toolbar, .summary, .dayRow, .legend, .contacts { break-inside: avoid; }
+  .jobs { flex-wrap: wrap; overflow: visible; }
+  .job { transform: none !important; box-shadow: none !important; }
+}
