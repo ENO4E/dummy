@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { industryById, tiers, type IndustryId } from "./catalog";
+import { industryById, tierOf, type IndustryId } from "./catalog";
 
 // 全デザイン案の最上部に出す、デモである旨と案の切り替え
 export default function DemoBar({ industry, current }: { industry: IndustryId; current?: string }) {
   const ind = industryById(industry);
+  const cur = ind.designs.find((d) => d.id === current);
   return (
     <div
       style={{
@@ -14,19 +15,19 @@ export default function DemoBar({ industry, current }: { industry: IndustryId; c
     >
       <span>
         営業デモ用の架空の{ind.label}サイト（画像は仮のイラスト）
-        {current && current in tiers && (
+        {cur && (
           <strong style={{ marginLeft: 8, color: "#ffd27a" }}>
-            {current.toUpperCase()}案：{tiers[current as keyof typeof tiers].name} {tiers[current as keyof typeof tiers].price}（税別目安）
+            {cur.id.toUpperCase()}案：{tierOf(cur).name} {tierOf(cur).price}（税別目安）
           </strong>
         )}
       </span>
-      <span style={{ display: "flex", gap: 6, alignItems: "center" }}>
+      <span style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
         <Link href="/hp/" style={{ color: "#bbb" }}>デモ一覧</Link>
         {ind.designs.map((d) => (
           <Link
             key={d.id}
             href={`/hp/${industry}/${d.id}/`}
-            title={`${d.name}（${tiers[d.id].name} ${tiers[d.id].price}）`}
+            title={`${d.name}（${tierOf(d).name} ${tierOf(d).price}）`}
             style={{
               color: d.id === current ? "#111" : "#fff", background: d.id === current ? "#fff" : "transparent",
               border: "1px solid #555", borderRadius: 999, padding: "0 8px", textDecoration: "none",
