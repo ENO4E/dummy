@@ -1,7 +1,11 @@
 // /hp/ のデモ一覧。業種ごとに5案(A〜E)。すべて営業デモ用の架空のサイト
 export type IndustryId = "accounting" | "nursing" | "construction";
 
-export type Design = { id: "a" | "b" | "c" | "d" | "e"; name: string; text: string; color: string };
+export type DesignId = "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j";
+export type TierId = "a" | "b" | "c" | "d" | "e";
+
+// tier を省くと id と同じ価格帯（A〜E）。F〜J は tier で A〜E のどれかに対応させる
+export type Design = { id: DesignId; name: string; text: string; color: string; tier?: TierId };
 
 export type Industry = {
   id: IndustryId;
@@ -30,7 +34,7 @@ export const industries: Industry[] = [
     id: "nursing",
     label: "訪問看護",
     en: "Home Nursing",
-    text: "看護師がご自宅に伺う訪問看護ステーションのサイト。暖色系3案と、若い世代向けのクール系2案。",
+    text: "看護師がご自宅に伺う訪問看護ステーションのサイト。10案（暖色系6案と、若い世代向けのクール系4案）。F〜J案は写実寄りの人物イラスト入り。",
     extra: { href: "/hp/nursing/recruit/", label: "採用ページ" },
     designs: [
       { id: "a", name: "Editorial", text: "暖色系。明朝体の落ち着いたエディトリアル", color: "#8a6f4e" },
@@ -38,6 +42,11 @@ export const industries: Industry[] = [
       { id: "c", name: "Cinematic", text: "暖色系。全画面のイラストと夕暮れの色", color: "#5a2a17" },
       { id: "d", name: "Organic", text: "暖色系。やわらかい曲線と丸文字", color: "#e0a400" },
       { id: "e", name: "Swiss Cool", text: "クール系・若者向け。巨大な文字とグリッド", color: "#0ea5e9" },
+      { id: "f", name: "Nordic Natural", text: "暖色系。北欧風のベージュとセージグリーン", color: "#6f8f6a", tier: "a" },
+      { id: "g", name: "Pastel Gradient", text: "クール系・若者向け。淡い青紫のグラデーション", color: "#7c8cff", tier: "b" },
+      { id: "h", name: "Watercolor", text: "暖色系。水彩のにじみと手書き風の文字", color: "#d9825b", tier: "c" },
+      { id: "i", name: "Photo Magazine", text: "暖色系。人物を大きく見せる雑誌風", color: "#a0522d", tier: "d" },
+      { id: "j", name: "Aurora Glass", text: "クール系・若者向け。夜空のオーロラとガラス", color: "#14b8a6", tier: "e" },
     ],
   },
   {
@@ -65,3 +74,5 @@ export const tiers = {
   d: { name: "プレミアム", price: "約100万円〜", note: "リッチな演出＋下層4ページ" },
   e: { name: "フラッグシップ", price: "約130万円〜", note: "フル演出＋下層5ページ以上" },
 } as const;
+
+export const tierOf = (d: Design) => tiers[d.tier ?? (d.id as TierId)];

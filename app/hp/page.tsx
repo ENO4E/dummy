@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import s from "./hp.module.css";
-import { industries, tiers } from "./_shared/catalog";
+import { industries, tiers, tierOf } from "./_shared/catalog";
 
 export const metadata: Metadata = { title: "ホームページのデモ一覧" };
 
@@ -37,7 +37,7 @@ export default function HpIndex() {
         </Link>
         <header className={s.head}>
           <h1 className={s.title}>ホームページのデモ</h1>
-          <p className={s.lead}>業種を選び、デザイン案（A〜E）をクリックしてください。表示される事業者・人物・連絡先はすべて架空です。</p>
+          <p className={s.lead}>業種を選び、デザイン案をクリックしてください。表示される事業者・人物・連絡先はすべて架空です。</p>
         </header>
 
         <ul className={s.tiers} aria-label="価格帯">
@@ -50,7 +50,7 @@ export default function HpIndex() {
             </li>
           ))}
         </ul>
-        <p className={s.tierNote}>※金額は税別の目安です。ページ数・原稿・写真撮影の有無で変わります。</p>
+        <p className={s.tierNote}>※金額は税別の目安です。ページ数・原稿・写真撮影の有無で変わります。訪問看護の F〜J 案は、F=A・G=B・H=C・I=D・J=E と同じ価格帯です。</p>
 
         <div className={s.grid}>
           {industries.map((ind, i) => (
@@ -73,8 +73,8 @@ export default function HpIndex() {
                         <small>{d.text}</small>
                       </span>
                       <span className={s.price}>
-                        <small>{tiers[d.id].name}</small>
-                        {tiers[d.id].price}
+                        <small>{tierOf(d).name}</small>
+                        {tierOf(d).price}
                       </span>
                       <span className={s.go} aria-hidden="true">
                         →
