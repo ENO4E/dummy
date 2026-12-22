@@ -1,0 +1,33 @@
+5:"$Sreact.fragment"
+6:"/_next/static/chunks/421c_el12128q.js"
+7:I[339756,["$6"],"default"]
+8:I[837457,["$6"],"default"]
+d:"/_next/static/chunks/048795xv_j4p4.js"
+e:"/_next/static/chunks/3luradwwevqwx.js"
+f:I[522016,["$6","$d","$e"],""]
+10:I[515633,["$6","$d","$e"],"default"]
+11:I[214100,["$6","$d","$e"],"default"]
+12:I[970161,["$6","$d","$e"],"default"]
+13:I[897367,["$6"],"OutletBoundary"]
+14:"$Sreact.suspense"
+17:"ViewportBoundary"
+18:I[897367,["$6"],"$17"]
+19:"MetadataBoundary"
+1a:I[897367,["$6"],"$19"]
+a:X
+a:C
+b:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$5","c",{"children":[[["$","section",null,{"className":"bZExuG_pageHead","children":[["$","div",null,{"className":"bZExuG_grid","aria-hidden":"true"}],["$","div",null,{"className":"bZExuG_scan","aria-hidden":"true"}],["$","div",null,{"className":"bZExuG_pageHeadInner","children":[["$","p",null,{"className":"bZExuG_crumb","children":[["$","$Lf",null,{"href":"/hp/accounting/e/","children":"~/sorano"}],["$","span",null,{"children":["/","faq"]}],["$","span",null,{"className":"bZExuG_caret","aria-hidden":"true"}]]}],["$","p",null,{"className":"bZExuG_tag","children":["$","$L10",null,{"text":"// FAQ"}]}],["$","h1",null,{"className":"bZExuG_pageTitle","children":"よくあるご質問"}],["$","p",null,{"className":"bZExuG_lead","children":"ご契約・料金・クラウド会計・税務について、よくいただくご質問をまとめました。カテゴリやキーワードで絞り込めます。"}]]}]]}],["$","section",null,{"className":"bZExuG_section","children":[["$","$L11",null,{"variant":"fade","children":["$","$L12",null,{"items":[{"cat":"ご契約","q":"初回の相談は本当に無料ですか。","a":"はい。30分〜1時間ほど、オンラインまたはご来所でお話をうかがいます。無理な勧誘はいたしません。"},{"cat":"ご契約","q":"今の税理士から切り替えることはできますか。","a":"できます。決算の時期を踏まえて、引き継ぎに無理のないタイミングをご提案します。前の事務所とのやり取りもお手伝いします。"},{"cat":"ご契約","q":"遠方でも契約できますか。","a":"面談・資料のやり取りはオンラインで完結します。全国の会社と顧問契約を結んでいます（デモ用の例示）。"},{"cat":"料金","q":"顧問料以外にかかる費用はありますか。","a":"決算申告料・年末調整などは別途です。料金ページのシミュレーターで年額の目安をご確認いただけます。"},{"cat":"料金","q":"売上が増えたら顧問料は上がりますか。","a":"売上規模の区分が変わったときに、事前にご相談のうえで見直します。勝手に変わることはありません。"},{"cat":"クラウド","q":"クラウド会計を使ったことがありません。","a":"導入の設計から操作の説明まで担当者がお手伝いします。銀行やカードの明細の自動取り込みから始めるのがおすすめです。"},{"cat":"クラウド","q":"今使っている会計ソフトのままでも大丈夫ですか。","a":"主要な会計ソフトに対応しています。無理に切り替える必要はありません。"},{"cat":"クラウド","q":"ダッシュボードは誰が見られますか。","a":"ご契約者さまが指定した方だけが見られます。社内の役職に合わせて閲覧の範囲を分けることもできます。"},{"cat":"税務","q":"税務調査が入ることになりました。","a":"顧問先さまの税務調査には担当税理士が立ち会います。顧問契約のない方の単発のご依頼もご相談ください。"},{"cat":"税務","q":"インボイスや電子帳簿保存法への対応が不安です。","a":"請求書の様式や保存の方法を、実際の業務の流れに合わせて一緒に整えます。"},{"cat":"相続","q":"相続税がかかるかどうかだけ知りたいのですが。","a":"簡易の試算から承ります。申告をご依頼いただいた場合は、試算の費用を報酬に充当します。"}]}]}],["$","$L11",null,{"variant":"up","children":["$","div",null,{"className":"bZExuG_card bZExuG_askCard","data-spot":true,"children":[["$","p",null,{"className":"bZExuG_cardNo","children":"NOT_FOUND?"}],["$","h3",null,{"children":"お探しの答えが見つからないときは"}],["$","p",null,{"children":["お電話（","03-0000-0000","）または下のボタンから、お気軽にお問い合わせください。","平日 9:00〜18:00（土日祝休み）"]}],["$","a",null,{"href":"#contact","className":"bZExuG_btnNeon","children":"相談する →"}]]}]}]]}]],[["$","script","script-0",{"src":"/_next/static/chunks/3luradwwevqwx.js","async":true}]],["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":"$@16","v":null,"s":"$b"}}]]
+4:[["children",{"s":"faq","h":64,"d":{"r":["$","$5","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@9","v":"$a","s":"$b"},"c":"$Qc"}]]
+3:[["children",{"s":"e","h":32,"c":"$Q4"}]]
+2:[["children",{"s":"accounting","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"hp","h":96,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$5","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"よくあるご質問 | E案 Data Dark | ソラノ会計事務所（デモ）"}],["$","meta","1",{"name":"robots","content":"noindex, nofollow"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$b"}},"a":"$@1c","u":"$@1d","b":"8hnd5gcBCNhO2L5lJW4GT"}
+15:null
+1d:true
+b:300
+b:C
+1c:0
+9:"$undefined"
+1b:"$undefined"
+16:"$undefined"
