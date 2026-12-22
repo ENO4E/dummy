@@ -152,7 +152,7 @@ export default function DesignHServices() {
                 <path d="M200 120 c -14 0 -22 10 -22 22 c 0 16 22 34 22 34 s 22 -18 22 -34 c 0 -12 -8 -22 -22 -22 Z" />
                 <circle cx="200" cy="142" r="7" fill="#fffaf2" />
               </g>
-              <text x="230" y="120">ルミナ</text>
+              <text x="230" y="120">タックス</text>
               <text x="40" y="60">デモ市</text>
               <text x="300" y="260">サンプル区</text>
             </svg>

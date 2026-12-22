@@ -45,7 +45,7 @@ export default function DesignAAbout() {
           <p className={u.crumb}><Link href="/hp/nursing/a/">トップ</Link>　/　ステーション案内</p>
           <p className={u.kicker}>About the Station</p>
           <p className={u.lead}>
-            ルミナは、看護師とリハビリ職が集まる小さなステーションです。朝のミーティングで利用者さんのことを話し合ってから、それぞれのお宅へ出発します。
+            タックスは、看護師とリハビリ職が集まる小さなステーションです。朝のミーティングで利用者さんのことを話し合ってから、それぞれのお宅へ出発します。
           </p>
         </Reveal>
       </section>
@@ -141,7 +141,7 @@ export default function DesignAAbout() {
               <path className={u.mapRoute} d="M184 120 H300 V220 H430" />
               <circle className={u.mapPulse} cx="430" cy="220" r="14" />
               <circle className={u.mapPin} cx="430" cy="220" r="8" />
-              <text className={u.mapLabel} x="448" y="208">ルミナ</text>
+              <text className={u.mapLabel} x="448" y="208">タックス</text>
               <text className={u.mapLabel} x="24" y="345">デモ川</text>
             </svg>
           </Reveal>

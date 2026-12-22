@@ -12,13 +12,13 @@ export default function DesignCLayout({ children }: { children: React.ReactNode 
       <DemoBar current="c" />
       <div className={s.stage}>
         <header className={s.header}>
-          <Link href="/hp/nursing/c/" className={s.logo}>LUMINA<small>訪問看護ステーション</small></Link>
+          <Link href="/hp/nursing/c/" className={s.logo}>TAX<small>訪問看護ステーション</small></Link>
           <NavLinks />
         </header>
         {children}
       </div>
       <footer className={s.footer}>
-        <p className={s.footerLogo}>LUMINA</p>
+        <p className={s.footerLogo}>TAX</p>
         <nav className={s.footerNav}>
           <Link href="/hp/nursing/c/">トップ</Link>
           <Link href="/hp/nursing/c/services/">できること</Link>
@@ -26,7 +26,7 @@ export default function DesignCLayout({ children }: { children: React.ReactNode 
           <Link href="/hp/nursing/c/stories/">ストーリー</Link>
           <Link href="/hp/nursing/recruit/">採用情報</Link>
         </nav>
-        <p>ルミナ訪問看護ステーション　{station.address}</p>
+        <p>タックス訪問看護ステーション　{station.address}</p>
         <p>TEL {station.tel}　{station.hours}</p>
         <p className={s.footerNote}>※デモ用の架空の事業所です</p>
       </footer>

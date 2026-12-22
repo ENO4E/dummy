@@ -24,7 +24,7 @@ export default function DesignA() {
               <path id="a-seal" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" />
             </defs>
             <text>
-              <textPath href="#a-seal">HOME NURSING STATION · LUMINA · CARE AT HOME ·</textPath>
+              <textPath href="#a-seal">HOME NURSING STATION · TAX · CARE AT HOME ·</textPath>
             </text>
             <circle cx="60" cy="60" r="3" />
           </svg>
@@ -32,7 +32,7 @@ export default function DesignA() {
         <Reveal variant="fade" delay={900} style={slow} className={s.heroSide}>
           <p className={s.heroKicker}>Home Nursing Station</p>
           <p className={s.heroLead}>
-            ルミナは、看護師とリハビリ職がご自宅に伺う
+            タックスは、看護師とリハビリ職がご自宅に伺う
             <strong>訪問看護ステーション</strong>
             です。医療的ケアから看取りまで、暮らしの場で支えます。
           </p>

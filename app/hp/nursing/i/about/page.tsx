@@ -40,7 +40,7 @@ export default function DesignIAbout() {
         en="About"
         label="ステーション"
         title={"編集後記に、\nかえて。"}
-        lead="ルミナ訪問看護ステーションは、2018年にこの町で生まれた小さなステーションです。地域のかかりつけ医やケアマネジャーと手を取り合い、在宅での療養を支えています。（沿革などはすべて架空です）"
+        lead="タックス訪問看護ステーションは、2018年にこの町で生まれた小さなステーションです。地域のかかりつけ医やケアマネジャーと手を取り合い、在宅での療養を支えています。（沿革などはすべて架空です）"
         img="/images/nursing-real/scene-consult.svg"
         alt="ご家族と看護師が相談している様子（イメージ・架空の人物）"
         credit="Photo: 写実寄りのイラスト（架空の人物）"
@@ -144,7 +144,7 @@ export default function DesignIAbout() {
               <rect className={s.mapStation} x="40" y="150" width="70" height="20" />
               <circle className={s.mapPin} cx="290" cy="120" r="10" />
               <circle className={s.mapPulse} cx="290" cy="120" r="10" />
-              <text x="308" y="116">LUMINA</text>
+              <text x="308" y="116">TAX</text>
               <text x="40" y="140">デモ駅</text>
               <text x="120" y="200">徒歩8分</text>
             </svg>

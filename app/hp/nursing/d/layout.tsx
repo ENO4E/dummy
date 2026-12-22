@@ -17,7 +17,7 @@ export default function DesignDLayout({ children }: { children: React.ReactNode 
           <span className={s.logoSun} aria-hidden="true" />
           <span>
             <small>訪問看護ステーション</small>
-            るみな
+            たっくす
           </span>
         </Link>
         <NavLinks />

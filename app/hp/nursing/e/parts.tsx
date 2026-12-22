@@ -32,7 +32,7 @@ export function PageHead({ no, en, jp, lead }: { no: string; en: string; jp: str
   return (
     <section className={s.pageHead}>
       <div className={s.crumb}>
-        <Link href="/hp/nursing/e/">LUMINA</Link>
+        <Link href="/hp/nursing/e/">TAX</Link>
         <span>/</span>
         <span>{en}</span>
         <span className={s.crumbNo}>[{no}]</span>

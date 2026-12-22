@@ -22,7 +22,7 @@ const statement = ["看護を、", "病院の外へ。", "暮らしの中へ。"
 export default function DesignEAbout() {
   return (
     <>
-      <PageHead no="02" en="ABOUT" jp="ステーション案内" lead="ルミナは、サンプル区・デモ市を訪問エリアとする訪問看護ステーションです。小さなチームだからこそ、利用者さん一人ひとりの情報を全員で共有し、24時間の連絡体制を保っています。" />
+      <PageHead no="02" en="ABOUT" jp="ステーション案内" lead="タックスは、サンプル区・デモ市を訪問エリアとする訪問看護ステーションです。小さなチームだからこそ、利用者さん一人ひとりの情報を全員で共有し、24時間の連絡体制を保っています。" />
 
       <section className={u.statement}>
         <p className={`${s.mono} ${u.lab}`}>Our statement</p>
@@ -50,7 +50,7 @@ export default function DesignEAbout() {
       <section className={s.section}>
         <div className={s.secHead}>
           <span className={s.secNo}>A</span>
-          <Reveal variant="left"><h2>数字で見るルミナ<small>Figures</small></h2></Reveal>
+          <Reveal variant="left"><h2>数字で見るタックス<small>Figures</small></h2></Reveal>
         </div>
         <Rule />
         <div className={u.figures}>
@@ -96,7 +96,7 @@ export default function DesignEAbout() {
               <span className={u.mapRoadD} />
               <span className={u.mapStation}>DEMO STA.</span>
               <span className={u.mapPin}><i /></span>
-              <span className={u.mapLabel}>LUMINA</span>
+              <span className={u.mapLabel}>TAX</span>
               <span className={u.mapScan} />
             </div>
           </Reveal>

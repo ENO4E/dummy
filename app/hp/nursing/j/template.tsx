@@ -19,7 +19,7 @@ export default function DesignJTemplate({ children }: { children: React.ReactNod
             <circle cx="60" cy="60" r="52" className={s.introTrack} />
             <circle cx="60" cy="60" r="52" className={s.introArc} stroke="url(#j-intro-grad)" />
           </svg>
-          <b className={s.introLogo}>LUMINA</b>
+          <b className={s.introLogo}>TAX</b>
           <span className={s.introCount} />
         </span>
       </div>

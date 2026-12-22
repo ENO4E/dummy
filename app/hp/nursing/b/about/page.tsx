@@ -45,7 +45,7 @@ export default function DesignBAbout() {
       </section>
 
       <section className={u.section}>
-        <Reveal variant="up"><h2 className={u.h2}>数字で見るルミナ</h2></Reveal>
+        <Reveal variant="up"><h2 className={u.h2}>数字で見るタックス</h2></Reveal>
         <div className={u.stats}>
           {stats.map((st, i) => (
             <Reveal key={st.label} variant="zoom" delay={i * 110}>
@@ -99,7 +99,7 @@ export default function DesignBAbout() {
               <span className={`${u.mapRoad} ${u.mapRoad2}`} />
               <span className={`${u.mapRoad} ${u.mapRoad3}`} />
               <span className={u.mapStationTag}>デモ駅</span>
-              <span className={u.mapPin}><i /><b>Lumina</b></span>
+              <span className={u.mapPin}><i /><b>Tax</b></span>
             </div>
           </Reveal>
         </div>

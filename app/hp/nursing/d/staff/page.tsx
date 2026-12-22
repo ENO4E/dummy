@@ -115,7 +115,7 @@ export default function DesignDStaff() {
       </section>
 
       <section className={`${s.section} ${u.pointsSection}`}>
-        <h2 className={s.h2}><span>るみなの、はたらきかた</span></h2>
+        <h2 className={s.h2}><span>たっくすの、はたらきかた</span></h2>
         <div className={u.points}>
           {recruitPoints.map((p, i) => (
             <Pop key={p.title} delay={i * 110} className={u.point} style={{ background: pointColors[i] }}>

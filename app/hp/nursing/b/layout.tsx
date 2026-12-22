@@ -12,7 +12,7 @@ export default function DesignBLayout({ children }: { children: React.ReactNode 
       <header className={s.header}>
         <Link href="/hp/nursing/b/" className={s.logo}>
           <span className={s.logoDot} />
-          Lumina<span className={s.logoJp}>訪問看護ステーション</span>
+          Tax<span className={s.logoJp}>訪問看護ステーション</span>
         </Link>
         <NavLinks />
       </header>
@@ -20,7 +20,7 @@ export default function DesignBLayout({ children }: { children: React.ReactNode 
       <footer className={s.footer}>
         <div className={s.footerGrid}>
           <div>
-            <p><strong>ルミナ訪問看護ステーション</strong></p>
+            <p><strong>タックス訪問看護ステーション</strong></p>
             <p>{station.address}</p>
             <p>TEL {station.tel}・{station.hours}</p>
           </div>

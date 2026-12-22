@@ -39,7 +39,7 @@ export default function DesignHAbout() {
         crumb="わたしたち"
         en="About us"
         title={["この町の、", "訪問看護師です。"]}
-        lead="ルミナ訪問看護ステーションは、看護師とリハビリ職あわせて18名のステーションです。地域のかかりつけ医やケアマネジャーと手を取り合い、在宅での療養を支えています。"
+        lead="タックス訪問看護ステーションは、看護師とリハビリ職あわせて18名のステーションです。地域のかかりつけ医やケアマネジャーと手を取り合い、在宅での療養を支えています。"
         img="/images/nursing-real/scene-team.svg"
         alt="ステーションのスタッフ3人（イメージ・架空の人物）"
         color="var(--ochre)"
@@ -148,7 +148,7 @@ export default function DesignHAbout() {
                 <path d="M270 80 c -14 0 -22 10 -22 22 c 0 16 22 34 22 34 s 22 -18 22 -34 c 0 -12 -8 -22 -22 -22 Z" />
                 <circle cx="270" cy="102" r="7" fill="#fffaf2" />
               </g>
-              <text x="296" y="96">ルミナ</text>
+              <text x="296" y="96">タックス</text>
               <text x="40" y="130">デモ駅</text>
               <rect x="40" y="138" width="60" height="16" rx="4" className={s.mapStation} />
               <text x="60" y="200">徒歩8分</text>

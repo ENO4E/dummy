@@ -14,7 +14,7 @@ export default function DesignALayout({ children }: { children: React.ReactNode 
       <DemoBar current="a" />
       <header className={s.header}>
         <Link href="/hp/nursing/a/" className={s.logo}>
-          ルミナ<small>訪問看護ステーション</small>
+          タックス<small>訪問看護ステーション</small>
         </Link>
         <NavLinks />
       </header>
@@ -27,7 +27,7 @@ export default function DesignALayout({ children }: { children: React.ReactNode 
           <Link href="/hp/nursing/a/about/#access">アクセス</Link>
           <Link href="/hp/nursing/recruit/">採用情報</Link>
         </nav>
-        <p className={s.footerLogo}>ルミナ訪問看護ステーション</p>
+        <p className={s.footerLogo}>タックス訪問看護ステーション</p>
         <p>{station.address}　TEL {station.tel}</p>
         <p>{station.hours}</p>
         <p className={s.footerNote}>※デモ用の架空の事業所です</p>

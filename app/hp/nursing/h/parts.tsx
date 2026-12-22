@@ -171,7 +171,7 @@ export function PageHero({
       <Wash color={color} className={`${s.heroWash} ${s.hw1}`} />
       <Wash color="var(--sage)" className={`${s.heroWash} ${s.hw3}`} />
       <div className={s.pageHeroText}>
-        <p className={s.crumb}><Link href="/hp/nursing/h/">ルミナ</Link>　›　{crumb}</p>
+        <p className={s.crumb}><Link href="/hp/nursing/h/">タックス</Link>　›　{crumb}</p>
         <p className={s.heroEn}>{en}</p>
         <h1 className={s.heroTitle}>
           {title.map((t, i) => (

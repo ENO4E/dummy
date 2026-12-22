@@ -43,7 +43,7 @@ export default function DesignE() {
         <div className={s.heroBottom}>
           <p className={`${s.heroJp} ${s.late1}`}>看護師が、<br />家に来る。</p>
           <p className={`${s.heroLead} ${s.late2}`}>
-            ルミナは、看護師・理学療法士・作業療法士がご自宅を訪問し、医療的ケア・リハビリ・看取りまでを行う訪問看護ステーションです。
+            タックスは、看護師・理学療法士・作業療法士がご自宅を訪問し、医療的ケア・リハビリ・看取りまでを行う訪問看護ステーションです。
           </p>
           <div className={s.heroPhotoWrap}>
             <div className={s.wipe}>
@@ -119,7 +119,7 @@ export default function DesignE() {
         </ol>
       </section>
 
-      <ScrollWord words={["CARE", "AT HOME", "24H / 365D", "LUMINA"]} accent="AT HOME" />
+      <ScrollWord words={["CARE", "AT HOME", "24H / 365D", "TAX"]} accent="AT HOME" />
 
       <section id="news" className={s.section}>
         <SecHead no={4} jp="お知らせ" en="News" href="/hp/nursing/e/news/" />

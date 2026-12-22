@@ -130,7 +130,7 @@ export default function DesignG() {
                   <b>{f.step}・{f.title}</b>
                   {f.text}
                 </p>
-                <span className={`${s.chatAvatar} ${s.chatAvatarL}`} aria-hidden="true">L</span>
+                <span className={`${s.chatAvatar} ${s.chatAvatarL}`} aria-hidden="true">T</span>
               </Reveal>
             </div>
           ))}

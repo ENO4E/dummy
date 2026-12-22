@@ -34,7 +34,7 @@ export default function DesignJLayout({ children }: { children: React.ReactNode 
         <div className={s.footerGrid}>
           <div>
             <Link href="/hp/nursing/j/" className={s.logo}>
-              <i className={s.logoDot} aria-hidden="true" />LUMINA<small>Home Nursing</small>
+              <i className={s.logoDot} aria-hidden="true" />TAX<small>Home Nursing</small>
             </Link>
             <p className={s.footerText}>{station.name}<br />{station.address}<br />訪問エリア：{station.area}</p>
           </div>
@@ -51,9 +51,9 @@ export default function DesignJLayout({ children }: { children: React.ReactNode 
             <p className={s.footerText}>{station.hours}</p>
           </div>
         </div>
-        <p className={s.footerGiant} aria-hidden="true">LUMINA</p>
+        <p className={s.footerGiant} aria-hidden="true">TAX</p>
         <div className={s.footerBottom}>
-          <span className={s.en}>© LUMINA Home Nursing — Aurora Glass</span>
+          <span className={s.en}>© TAX Home Nursing — Aurora Glass</span>
           <span>※デモ用の架空の事業所です。人物はすべて架空のイラストです</span>
         </div>
       </footer>

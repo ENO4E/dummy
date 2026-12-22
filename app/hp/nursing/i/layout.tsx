@@ -23,7 +23,7 @@ export default function DesignILayout({ children }: { children: React.ReactNode 
           <span className={s.issueHide}>The journal of home nursing</span>
         </p>
         <Link href="/hp/nursing/i/" className={s.logo}>
-          LUMINA<small>ルミナ訪問看護ステーション</small>
+          TAX<small>タックス訪問看護ステーション</small>
         </Link>
         <NavLinks />
         <Progress />
@@ -31,7 +31,7 @@ export default function DesignILayout({ children }: { children: React.ReactNode 
       {children}
       <footer className={s.footer}>
         <div className={s.footerTop}>
-          <p className={s.footerLogo}>LUMINA</p>
+          <p className={s.footerLogo}>TAX</p>
           <p className={s.footerTag}>The journal of home nursing — Vol.12 Winter 2026</p>
         </div>
         <div className={s.footerGrid}>

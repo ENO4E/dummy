@@ -8,7 +8,7 @@ export default function DesignETemplate({ children }: { children: React.ReactNod
       <div className={s.curtain} aria-hidden="true">
         <span className={s.curtainInk} />
         <span className={s.curtainBlue}>
-          <b>LUMINA®</b>
+          <b>TAX®</b>
           <span className={s.curtainCount} />
           <span className={s.curtainBar} />
         </span>

@@ -50,7 +50,7 @@ export default function DesignH() {
             <path d="M4 15 C 50 6, 95 20, 150 12 S 250 6, 296 13" pathLength={1} />
           </svg>
           <p className={s.heroLead}>
-            看護師とリハビリの専門職が、ご自宅に伺います。病気や障がいがあっても、季節を感じながら、いつもの台所といつもの窓辺で過ごせるように。ルミナ訪問看護ステーションは、暮らしの色を大切にする訪問看護です。
+            看護師とリハビリの専門職が、ご自宅に伺います。病気や障がいがあっても、季節を感じながら、いつもの台所といつもの窓辺で過ごせるように。タックス訪問看護ステーションは、暮らしの色を大切にする訪問看護です。
           </p>
           <div className={s.heroBtns}>
             <Link href="/hp/nursing/h/#contact" className={s.btn}>相談してみる</Link>
@@ -78,7 +78,7 @@ export default function DesignH() {
       {/* はじめに */}
       <section className={s.intro}>
         <Reveal variant="fade" className={s.introInner}>
-          <p className={s.introHand}>はじめまして、ルミナです。</p>
+          <p className={s.introHand}>はじめまして、タックスです。</p>
           <p>
             病院の白い天井ではなく、見慣れた天井を見上げて目を覚ます。好きな器でお茶を飲む。そんな「あたりまえ」を、できるだけ長く続けてほしい。私たちはそう願って、毎日いろいろなお宅に伺っています。
           </p>
@@ -107,7 +107,7 @@ export default function DesignH() {
 
       {/* 数字：にじんだ円の中で数え上がる */}
       <section className={`${s.section} ${s.tinted}`}>
-        <Title en="In numbers" color="var(--sage)" center>数字で見るルミナ</Title>
+        <Title en="In numbers" color="var(--sage)" center>数字で見るタックス</Title>
         <div className={s.numGrid}>
           {numbers.map((n, i) => (
             <Paint key={n.label} className={s.num} style={{ transitionDelay: `${i * 140}ms` }}>

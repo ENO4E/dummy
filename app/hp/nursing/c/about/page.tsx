@@ -38,7 +38,7 @@ export default function DesignCAbout() {
         chapter="CHAPTER 02"
         crumb="ステーション"
         lines={["まちの夜にも、", "灯りをともす。"]}
-        lead="ルミナは、看護師とリハビリ職が集まる小さなステーションです。日が暮れてからも、電話の向こうで誰かが待っています。"
+        lead="タックスは、看護師とリハビリ職が集まる小さなステーションです。日が暮れてからも、電話の向こうで誰かが待っています。"
         photo="夜、明かりのついたステーション（全画面写真）"
         code="21:08:44"
       />
@@ -108,7 +108,7 @@ export default function DesignCAbout() {
               <path className={u.mapRoute} d="M184 120 H300 V220 H430" />
               <circle className={u.mapPulse} cx="430" cy="220" r="14" />
               <circle className={u.mapPin} cx="430" cy="220" r="8" />
-              <text className={u.mapLabel} x="448" y="208">LUMINA</text>
+              <text className={u.mapLabel} x="448" y="208">TAX</text>
             </svg>
           </Reveal>
           <Reveal variant="fade" delay={300}>

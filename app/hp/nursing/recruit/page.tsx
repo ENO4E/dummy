@@ -51,7 +51,7 @@ export default function Recruit() {
       <DemoBar />
       <header className={styles.header}>
         <Link href="/hp/nursing/recruit/" className={styles.logo}>
-          <span className={styles.logoEn}>LUMINA</span>
+          <span className={styles.logoEn}>TAX</span>
           <span className={styles.logoJa}>採用サイト</span>
         </Link>
         <nav className={styles.nav} aria-label="採用ページのメニュー">
@@ -76,7 +76,7 @@ export default function Recruit() {
         <section className={styles.hero}>
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
-              <p className={styles.heroEyebrow}>訪問看護ステーション ルミナ ｜ 採用情報</p>
+              <p className={styles.heroEyebrow}>訪問看護ステーション タックス ｜ 採用情報</p>
               <h1 className={`${styles.heroTitle} ${hand.className}`}>
                 <span>家で、</span>
                 <span>ひとりに、</span>
@@ -99,7 +99,7 @@ export default function Recruit() {
           <div className={styles.marquee} aria-hidden="true">
             <div className={styles.marqueeTrack}>
               {Array.from({ length: 2 }).map((_, i) => (
-                <span key={i}>HOME NURSING ・ JOIN OUR TEAM ・ LUMINA RECRUIT ・&nbsp;</span>
+                <span key={i}>HOME NURSING ・ JOIN OUR TEAM ・ TAX RECRUIT ・&nbsp;</span>
               ))}
             </div>
           </div>
@@ -140,7 +140,7 @@ export default function Recruit() {
               <span className={styles.secEn}>About</span>私たちについて
             </h2>
             <p>
-              ルミナは、看護師・リハビリ職・ケアマネジャーが同じ事務所で働く訪問看護ステーションです。職種の垣根なく相談しあい、利用者さんの「家で過ごしたい」を支えています。
+              タックスは、看護師・リハビリ職・ケアマネジャーが同じ事務所で働く訪問看護ステーションです。職種の垣根なく相談しあい、利用者さんの「家で過ごしたい」を支えています。
             </p>
             <dl className={styles.stats}>
               {recruitStats.map((s) => (
@@ -165,7 +165,7 @@ export default function Recruit() {
         {/* 3つのポイント */}
         <section id="points" className={styles.points}>
           <h2 className={styles.secTitle}>
-            <span className={styles.secEn}>Point</span>ルミナで働く、3つのポイント
+            <span className={styles.secEn}>Point</span>タックスで働く、3つのポイント
           </h2>
           <div className={styles.pointGrid}>
             {recruitPointsV2.map((p) => (

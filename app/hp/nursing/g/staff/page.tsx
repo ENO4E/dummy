@@ -30,7 +30,7 @@ export default function DesignGStaff() {
         <Orbs />
         <div className={s.heroText}>
           <p className={s.chip}><span className={s.chipDot} />Staff</p>
-          <h1 className={s.pageTitle}>はじめまして、<br /><span className={s.grad}>ルミナ</span>のメンバーです。</h1>
+          <h1 className={s.pageTitle}>はじめまして、<br /><span className={s.grad}>タックス</span>のメンバーです。</h1>
           <p className={s.heroLead}>病院から来た看護師、こどもが得意な看護師、暮らしを見るリハビリの先生。いろんな得意を持ったメンバーが、チームで伺います。</p>
         </div>
         <div className={s.pageArt}>
@@ -106,7 +106,7 @@ export default function DesignGStaff() {
           <Orbs />
           <Reveal variant="left" className={s.recruitText}>
             <p className={s.en}>Join us</p>
-            <h2 className={s.h2}>あなたも、ルミナの仲間に。</h2>
+            <h2 className={s.h2}>あなたも、タックスの仲間に。</h2>
             <p>訪問看護がはじめての方も、ブランクのある方も歓迎。同行訪問でひとり立ちまで伴走します。</p>
             <Link href="/hp/nursing/recruit/" className={s.puffy}>採用情報を見る</Link>
           </Reveal>

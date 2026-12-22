@@ -34,14 +34,14 @@ const issues = [
   { vol: "04", title: "冬のおうちの、乾燥と転倒", month: "2026 Winter" },
   { vol: "03", title: "在宅酸素と、夏のお出かけ", month: "2026 Summer" },
   { vol: "02", title: "はじめての訪問看護 Q&A", month: "2026 Spring" },
-  { vol: "01", title: "ルミナのスタッフ紹介", month: "2025 Winter" },
+  { vol: "01", title: "タックスのスタッフ紹介", month: "2025 Winter" },
 ];
 
 export default function DesignENews() {
   const pick = items[0];
   return (
     <>
-      <PageHead no="05" en="NEWS" jp="お知らせ" lead="訪問体制のご案内、採用、地域での活動など、ルミナからのお知らせをまとめています。掲載している内容はすべてデモ用の架空のものです。" />
+      <PageHead no="05" en="NEWS" jp="お知らせ" lead="訪問体制のご案内、採用、地域での活動など、タックスからのお知らせをまとめています。掲載している内容はすべてデモ用の架空のものです。" />
 
       <section className={u.pick}>
         <Reveal variant="clip" className={u.pickPhoto}>
@@ -69,7 +69,7 @@ export default function DesignENews() {
         <NewsFilter items={items} tabs={["お知らせ", "採用", "地域活動"]} />
       </section>
 
-      <ScrollWord words={["COMMUNITY", "地域とともに", "LUMINA", "REPORT"]} accent="地域とともに" />
+      <ScrollWord words={["COMMUNITY", "地域とともに", "TAX", "REPORT"]} accent="地域とともに" />
 
       <section className={s.section}>
         <div className={s.secHead}>

@@ -122,7 +122,7 @@ export default function DesignIPeople() {
         </div>
         <Columns>
           <p className={s.dropcap}>
-            ルミナでは、看護師・理学療法士・作業療法士を募集しています。訪問看護が初めての方も、ブランクのある方も、同行訪問から一緒に始めましょう。見学だけでも歓迎です。
+            タックスでは、看護師・理学療法士・作業療法士を募集しています。訪問看護が初めての方も、ブランクのある方も、同行訪問から一緒に始めましょう。見学だけでも歓迎です。
           </p>
         </Columns>
         <p className={s.more}><Link href="/hp/nursing/recruit/" className={s.readMore}>採用情報を見る — P.46</Link></p>
