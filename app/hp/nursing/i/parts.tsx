@@ -133,7 +133,7 @@ export function Opener({
       </div>
       <div className={s.openerText}>
         <p className={s.openerMeta}>
-          <Link href="/hp/nursing/i/">LUMINA</Link> / Feature P.{no} — {label}
+          <Link href="/hp/nursing/i/">TAX</Link> / Feature P.{no} — {label}
         </p>
         <Flip as="h1" text={title} className={s.openerTitle} delay={500} />
         <p className={s.openerLead}>{lead}</p>
@@ -174,7 +174,7 @@ export function BackCover() {
       </div>
       <div className={s.barcode} aria-hidden="true">
         <span />
-        <small>LUMINA JOURNAL VOL.12</small>
+        <small>TAX JOURNAL VOL.12</small>
       </div>
     </section>
   );

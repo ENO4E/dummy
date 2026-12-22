@@ -6,7 +6,7 @@ export default function DesignITemplate({ children }: { children: React.ReactNod
     <>
       <div className={s.turn} aria-hidden="true">
         <span className={s.turnSheet}>
-          <b>LUMINA</b>
+          <b>TAX</b>
           <small>Vol.12 — Winter 2026</small>
         </span>
         <span className={s.turnShadow} />

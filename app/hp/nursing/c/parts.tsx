@@ -81,7 +81,7 @@ export function PageHero({
       <Rec code={code} />
       <div className={s.pageHeroBody}>
         <p className={s.time}>
-          <Link href="/hp/nursing/c/">LUMINA</Link>　/　{crumb}　—　{chapter}
+          <Link href="/hp/nursing/c/">TAX</Link>　/　{crumb}　—　{chapter}
         </p>
         <TitleLines lines={lines} className={s.pageTitle} />
         <p className={s.heroLead}>{lead}</p>

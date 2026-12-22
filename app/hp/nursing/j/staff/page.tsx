@@ -38,7 +38,7 @@ export default function StaffPage() {
           </Reveal>
           <Reveal variant="up" delay={300} className={u.teamCaption}>
             <div className={s.glassCard}>
-              <p className={s.eyebrow}><i aria-hidden="true" />Team Lumina</p>
+              <p className={s.eyebrow}><i aria-hidden="true" />Team Tax</p>
               <h2 className={u.cardTitle}>毎朝のミーティングで、<br />全員が全員を知っている。</h2>
               <p className={u.muted}>担当以外のご利用者のことも共有しているから、急な代わりの訪問でも「はじめまして」になりません。</p>
             </div>

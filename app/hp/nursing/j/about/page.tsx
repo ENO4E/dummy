@@ -59,7 +59,7 @@ export default function AboutPage() {
               <p className={s.eyebrow}><i aria-hidden="true" />Message</p>
               <h2 className={u.messageTitle}>家に帰る、を<br /><span className={s.auroraText}>あきらめない</span>地域に。</h2>
               <p className={u.muted}>病棟で働いていたころ、「家に帰りたい」という声を何度も聞きました。けれど、夜の不安や家族の負担を考えると、帰れない方がたくさんいました。</p>
-              <p className={u.muted}>ルミナは、その夜の不安を少しでも軽くするために始めたステーションです。電話一本で看護師につながる安心を、これからも地域に届けていきます。</p>
+              <p className={u.muted}>タックスは、その夜の不安を少しでも軽くするために始めたステーションです。電話一本で看護師につながる安心を、これからも地域に届けていきます。</p>
               <p className={u.sign}>管理者・看護師 Sさん（架空の人物）</p>
             </div>
           </Reveal>
@@ -147,7 +147,7 @@ export default function AboutPage() {
                 <circle cx="205" cy="170" r="70" className={u.mapRing} />
                 <circle cx="205" cy="170" r="120" className={`${u.mapRing} ${u.mapRing2}`} />
                 <circle cx="205" cy="170" r="7" className={u.mapPin} />
-                <text x="218" y="165" className={u.mapLabel}>LUMINA</text>
+                <text x="218" y="165" className={u.mapLabel}>TAX</text>
                 <text x="70" y="110" className={u.mapLabel}>サンプル区</text>
                 <text x="270" y="250" className={u.mapLabel}>デモ市</text>
               </svg>

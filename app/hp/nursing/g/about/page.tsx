@@ -34,7 +34,7 @@ export default function DesignGAbout() {
         <div className={s.heroText}>
           <p className={s.chip}><span className={s.chipDot} />About</p>
           <h1 className={s.pageTitle}>まちの<span className={s.grad}>保健室</span>みたいな<br />ステーションです。</h1>
-          <p className={s.heroLead}>ふらっと相談できて、必要なときはすぐ駆けつける。ルミナ訪問看護ステーションは、そんな存在を目指しています。</p>
+          <p className={s.heroLead}>ふらっと相談できて、必要なときはすぐ駆けつける。タックス訪問看護ステーションは、そんな存在を目指しています。</p>
         </div>
         <div className={s.pageArt}>
           <Photo src="scene-consult" alt="ご家族と相談する看護師" className={s.pagePhoto} pos="50% 40%" />
@@ -112,7 +112,7 @@ export default function DesignGAbout() {
             <div className={s.map} role="img" aria-label="訪問エリアのイメージ地図">
               <span className={`${s.mapBlob} ${s.mapB1}`}>サンプル区</span>
               <span className={`${s.mapBlob} ${s.mapB2}`}>デモ市</span>
-              <span className={s.mapPin}>L</span>
+              <span className={s.mapPin}>T</span>
               <Bubble className={s.mapBubble} tone="white">ここにいます</Bubble>
             </div>
             <p className={s.note}>※地図はイメージです</p>

@@ -16,7 +16,7 @@ export default function DesignELayout({ children }: { children: React.ReactNode 
       <span className={s.progress} aria-hidden="true" />
       <Cursor />
       <header className={s.header}>
-        <Link href="/hp/nursing/e/" className={s.logo}>LUMINA®</Link>
+        <Link href="/hp/nursing/e/" className={s.logo}>TAX®</Link>
         <span className={s.meta}>訪問看護ステーション</span>
         <NavLinks />
       </header>
@@ -45,9 +45,9 @@ export default function DesignELayout({ children }: { children: React.ReactNode 
             <p className={s.footerSub}>訪問エリア：{station.area}</p>
           </div>
         </div>
-        <p className={s.footerGiant} aria-hidden="true">LUMINA<span>®</span></p>
+        <p className={s.footerGiant} aria-hidden="true">TAX<span>®</span></p>
         <div className={s.footerBottom}>
-          <span>© LUMINA Home Nursing</span>
+          <span>© TAX Home Nursing</span>
           <span>※デモ用の架空の事業所です</span>
         </div>
       </footer>

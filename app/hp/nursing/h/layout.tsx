@@ -22,7 +22,7 @@ export default function DesignHLayout({ children }: { children: React.ReactNode 
       <header className={s.header}>
         <Link href="/hp/nursing/h/" className={s.logo}>
           <span className={s.logoDot} aria-hidden="true" style={{ filter: "url(#hBleed)" }} />
-          ルミナ
+          タックス
           <small>訪問看護ステーション</small>
         </Link>
         <NavLinks />
@@ -34,8 +34,8 @@ export default function DesignHLayout({ children }: { children: React.ReactNode 
         </svg>
         <div className={s.footerInner}>
           <div>
-            <p className={s.footerLogo}>ルミナ訪問看護ステーション</p>
-            <p className={s.footerEn}>LUMINA Home Nursing</p>
+            <p className={s.footerLogo}>タックス訪問看護ステーション</p>
+            <p className={s.footerEn}>TAX Home Nursing</p>
             <p>{station.address}</p>
             <p>TEL {station.tel}　{station.hours}</p>
             <p>訪問エリア：{station.area}</p>

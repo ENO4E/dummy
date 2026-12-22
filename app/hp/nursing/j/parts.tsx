@@ -81,7 +81,7 @@ export function PageHead({ no, en, jp, lead, img, imgAlt, pos }: { no: string; e
   return (
     <section className={s.pageHead}>
       <div className={s.crumb}>
-        <Link href="/hp/nursing/j/">LUMINA</Link>
+        <Link href="/hp/nursing/j/">TAX</Link>
         <span aria-hidden="true">/</span>
         <span>{en}</span>
         <span className={s.crumbNo}>{no} / 0{pages.length}</span>

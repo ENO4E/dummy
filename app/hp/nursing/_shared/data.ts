@@ -1,7 +1,7 @@
 // デモ用の架空の訪問看護ステーションのデータ。実在の事業所・人物・連絡先ではない
 export const station = {
-  name: "ルミナ訪問看護ステーション",
-  nameEn: "LUMINA Home Nursing",
+  name: "タックス訪問看護ステーション",
+  nameEn: "TAX Home Nursing",
   address: "〒000-0000 東京都サンプル区デモ町4-5-6 デモビル2階",
   tel: "03-0000-0000",
   hours: "平日 8:30〜17:30（緊急時は24時間対応）",

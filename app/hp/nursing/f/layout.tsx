@@ -18,8 +18,8 @@ export default function DesignFLayout({ children }: { children: React.ReactNode 
         <Link href="/hp/nursing/f/" className={s.logo}>
           <Leaf className={s.logoLeaf} />
           <span>
-            <small>LUMINA HOME NURSING</small>
-            ルミナ訪問看護
+            <small>TAX HOME NURSING</small>
+            タックス訪問看護
           </span>
         </Link>
         <NavLinks />

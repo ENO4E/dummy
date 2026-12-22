@@ -120,7 +120,7 @@ export default function ContactPage() {
                 <text x="112" y="232" className={u.mapLabel}>サンプル駅</text>
                 <circle cx="272" cy="110" r="7" className={u.mapPin} />
                 <circle cx="272" cy="110" r="22" className={u.mapRing} />
-                <text x="286" y="104" className={u.mapLabel}>LUMINA</text>
+                <text x="286" y="104" className={u.mapLabel}>TAX</text>
                 <text x="190" y="170" className={u.mapLabel}>徒歩6分</text>
               </svg>
               <p className={u.mapNote}><Icon name="map" />駅から事業所までの道（架空の模式図です）</p>

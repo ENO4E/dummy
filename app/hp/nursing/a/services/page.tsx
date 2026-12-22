@@ -177,7 +177,7 @@ export default function DesignAServices() {
             <path id="a-cta-seal" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" />
           </defs>
           <text>
-            <textPath href="#a-cta-seal">HOME NURSING STATION · LUMINA · CARE AT HOME ·</textPath>
+            <textPath href="#a-cta-seal">HOME NURSING STATION · TAX · CARE AT HOME ·</textPath>
           </text>
         </svg>
         <Reveal variant="fade" style={slow}>

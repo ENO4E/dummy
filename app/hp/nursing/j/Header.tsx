@@ -28,7 +28,7 @@ export default function Header({ pages }: { pages: Page[] }) {
     <header className={`${s.header} ${scrolled ? s.headerScrolled : ""}`}>
       <div className={s.headerInner}>
         <Link href="/hp/nursing/j/" className={s.logo}>
-          <i className={s.logoDot} aria-hidden="true" />LUMINA<small>Home Nursing</small>
+          <i className={s.logoDot} aria-hidden="true" />TAX<small>Home Nursing</small>
         </Link>
         <nav className={`${s.nav} ${open ? s.navOpen : ""}`} aria-label="メインナビ">
           {pages.map((p) => (

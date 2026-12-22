@@ -35,8 +35,8 @@ export default function DesignI() {
     <>
       {/* 表紙 */}
       <section className={s.cover}>
-        <h1 className={s.masthead} aria-label="LUMINA">
-          {Array.from("LUMINA").map((c, i) => (
+        <h1 className={s.masthead} aria-label="TAX">
+          {Array.from("TAX").map((c, i) => (
             <span key={i} aria-hidden="true" style={{ animationDelay: `${700 + i * 90}ms` }}>{c}</span>
           ))}
         </h1>
@@ -63,7 +63,7 @@ export default function DesignI() {
             <path id="iSealPath" d="M100 100 m -78 0 a 78 78 0 1 1 156 0 a 78 78 0 1 1 -156 0" />
           </defs>
           <text>
-            <textPath href="#iSealPath">HOME NURSING • 24 HOURS • SINCE 2018 • LUMINA •</textPath>
+            <textPath href="#iSealPath">HOME NURSING • 24 HOURS • SINCE 2018 • TAX •</textPath>
           </text>
           <circle cx="100" cy="100" r="44" />
         </svg>
@@ -116,7 +116,7 @@ export default function DesignI() {
         </div>
         <Columns>
           <p className={s.dropcap}>
-            朝の光が差し込むリビング。テーブルの上には、使い込まれた湯のみと、孫の写真。ルミナの看護師が伺うのは、病院の病室ではなく、その人が何十年も暮らしてきた家です。
+            朝の光が差し込むリビング。テーブルの上には、使い込まれた湯のみと、孫の写真。タックスの看護師が伺うのは、病院の病室ではなく、その人が何十年も暮らしてきた家です。
           </p>
           <p>
             血圧を測り、薬を確かめ、傷の手当てをする。やっていることは病院と変わりません。けれど、ここでは主役が入れ替わります。ケアの計画は、その人の「こうしたい」から始まるのです。
@@ -125,7 +125,7 @@ export default function DesignI() {
             「もう一度、自分で台所に立ちたい」「最期は、この部屋で」。そんな願いを、主治医やケアマネジャー、ご家族と一緒にかたちにしていく。それが私たちの考える訪問看護です。
           </p>
           <p>
-            {services.map((v) => v.title).join("・")}。ルミナでは4つの柱で、赤ちゃんからお年寄りまで、地域の在宅療養を支えています。
+            {services.map((v) => v.title).join("・")}。タックスでは4つの柱で、赤ちゃんからお年寄りまで、地域の在宅療養を支えています。
           </p>
         </Columns>
         <Pull by="管理者 Mさん（架空の人物）">家に伺うと、その人の人生が見えてくる。看護は、そこから始まります。</Pull>

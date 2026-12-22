@@ -16,9 +16,9 @@ export default function DesignGLayout({ children }: { children: React.ReactNode 
       <div className={s.headerWrap}>
         <header className={s.header}>
           <Link href="/hp/nursing/g/" className={s.logo}>
-            <span className={s.logoMark} aria-hidden="true">L</span>
+            <span className={s.logoMark} aria-hidden="true">T</span>
             <span>
-              lumina<b>.</b>
+              tax<b>.</b>
               <small>訪問看護ステーション</small>
             </span>
           </Link>
@@ -29,7 +29,7 @@ export default function DesignGLayout({ children }: { children: React.ReactNode 
       <footer className={s.footer}>
         <div className={s.footerInner}>
           <div>
-            <p className={s.footerLogo}>lumina<b>.</b></p>
+            <p className={s.footerLogo}>tax<b>.</b></p>
             <p>{station.name}</p>
             <p>{station.address}</p>
             <p>TEL {station.tel}</p>

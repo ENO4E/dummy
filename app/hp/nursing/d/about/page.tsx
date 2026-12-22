@@ -30,7 +30,7 @@ export default function DesignDAbout() {
             <span className={s.u2}>おうちの</span>看護室。
           </h1>
           <p className={s.heroLead}>
-            ルミナは、看護師とリハビリの先生があつまる小さなステーションです。朝のミーティングで利用者さんのことを話し合ってから、それぞれのおうちへ出発します。
+            タックスは、看護師とリハビリの先生があつまる小さなステーションです。朝のミーティングで利用者さんのことを話し合ってから、それぞれのおうちへ出発します。
           </p>
         </div>
         <div className={u.pageArt}>
@@ -60,7 +60,7 @@ export default function DesignDAbout() {
       </section>
 
       <section className={`${s.section} ${u.numSection}`}>
-        <h2 className={s.h2}><span>数字で見るるみな</span></h2>
+        <h2 className={s.h2}><span>数字で見るたっくす</span></h2>
         <ul className={u.numbers}>
           {numbers.map((n, i) => (
             <li key={n.label} style={{ background: n.color, animationDelay: `${i * -1.1}s` }}>
@@ -101,7 +101,7 @@ export default function DesignDAbout() {
             <span className={u.road3} />
             <span className={u.park}>デモ公園</span>
             <span className={u.station}>デモ駅</span>
-            <span className={u.pin}><i>るみな</i></span>
+            <span className={u.pin}><i>たっくす</i></span>
           </div>
           <dl className={u.info}>
             <div><dt>なまえ</dt><dd>{station.name}</dd></div>
