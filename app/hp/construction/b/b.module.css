@@ -102,7 +102,7 @@
 .scrollHint { font-family: var(--inter); font-size: 0.72rem; letter-spacing: 0.24em; color: var(--sub); margin-bottom: 60px !important; }
 .scrollHint span { display: inline-block; animation: nudge 2.4s ease-in-out infinite; }
 @keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
-.gallery { display: flex; gap: 40px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 max(56px, calc((100vw - 1240px) / 2 + 56px)) 24px; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
+.gallery { display: flex; gap: 40px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 max(56px, calc((100vw - 1240px) / 2 + 56px)) 24px; }
 .work { flex: 0 0 380px; margin: 0; scroll-snap-align: start; }
 .site .workPhoto { height: 460px; margin: 0; background: var(--pale); }
 .workPhoto img { filter: grayscale(0.85); transition: transform 2.6s cubic-bezier(0.2, 0.6, 0.2, 1), filter 1.2s; }

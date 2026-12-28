@@ -44,3 +44,63 @@ body {
   font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
   line-height: 1.6;
 }
+
+/* ================================================================
+スクロールバー(TPNet と同じ見た目。TaxPlan-org/React の packages/styles/scss/mixins.scss の scroll-bar の写し。2026-12-28 ユーザーの指示)
+・幅 6px・角丸・つまみは半透明の黒(ダーク表示は白)・溝は透明・増減の矢印は出さない
+・要素に scrollbar-width / scrollbar-color を書かない(Chrome 121 以降は、それがあると下の ::-webkit-scrollbar を無視して標準のバーになる)
+================================================================ */
+:root {
+  --scroll: rgba(0, 0, 0, 0.5);
+  --scroll-hover: rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --scroll: rgba(255, 255, 255, 0.5);
+    --scroll-hover: rgba(255, 255, 255, 0.6);
+  }
+}
+
+::-webkit-scrollbar {
+  display: block;
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-hover);
+}
+
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-button:single-button,
+::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment,
+::-webkit-scrollbar-button:vertical:start,
+::-webkit-scrollbar-button:vertical:end,
+::-webkit-scrollbar-button:horizontal:start,
+::-webkit-scrollbar-button:horizontal:end {
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+
+/* ::-webkit-scrollbar に対応しないブラウザ(Firefox)だけ、標準のプロパティで細いバーにする */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll) transparent;
+  }
+}
